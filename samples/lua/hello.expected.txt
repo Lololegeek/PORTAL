@@ -1,0 +1,3 @@
+PORTAL runtime initialized
+GMod hook compatibility works
+Timer executed

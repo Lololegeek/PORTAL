@@ -1,0 +1,6 @@
+t=10 salary paid, 2 left
+t=15 pausing
+time left: -5
+t=65 salary paid, 1 left
+t=75 salary paid, 0 left
+exists: false

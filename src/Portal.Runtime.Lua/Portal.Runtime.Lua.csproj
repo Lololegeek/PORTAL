@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- The engine assembly does not carry its package version. -->
+    <AssemblyMetadata Include="LuaEngineVersion" Value="$(LuaCSharpVersion)" />
+    <PackageReference Include="LuaCSharp" />
+    <ProjectReference Include="../Portal.Runtime.Abstractions/Portal.Runtime.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

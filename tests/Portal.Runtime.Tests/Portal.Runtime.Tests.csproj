@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/Portal.Runtime.Lua/Portal.Runtime.Lua.csproj" />
+  </ItemGroup>
+</Project>

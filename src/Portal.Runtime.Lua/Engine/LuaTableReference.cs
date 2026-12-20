@@ -9,6 +9,8 @@ internal sealed class LuaTableReference(LuaTable table, LuaValueConverter values
 {
     public LuaTable Table { get; } = table;
 
+    public int Length => Table.ArrayLength;
+
     public ScriptValue this[ScriptValue key]
     {
         get => values.ToScript(Table[LuaValueConverter.ToEngine(key)]);

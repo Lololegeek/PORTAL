@@ -21,6 +21,9 @@ public enum ScriptValueKind
     /// <summary>A callable function.</summary>
     Function,
 
-    /// <summary>A value only the engine understands, such as userdata or a coroutine.</summary>
+    /// <summary>A host object.</summary>
+    UserData,
+
+    /// <summary>A value only the engine understands, such as a coroutine.</summary>
     Opaque,
 }

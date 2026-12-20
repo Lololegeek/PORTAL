@@ -27,6 +27,15 @@ public static class LuaExecutionContextExtensions
         }
     }
 
+    /// <summary>Writes a line to the captured output.</summary>
+    /// <param name="context">The environment.</param>
+    /// <param name="text">The text, without a final line terminator.</param>
+    public static void WriteLine(this ILuaExecutionContext context, string text)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        context.Write(text + '\n');
+    }
+
     private static ILuaTable GetOrCreateLibrary(ILuaExecutionContext context, string name)
     {
         if (context.GetGlobal(name).TryGetTable(out var existing))

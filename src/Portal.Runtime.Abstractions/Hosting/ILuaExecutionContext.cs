@@ -9,6 +9,11 @@ public interface ILuaExecutionContext
     /// <summary>Creates an empty table.</summary>
     ILuaTable CreateTable();
 
+    /// <summary>Wraps a host object so that Lua code can hold it.</summary>
+    /// <param name="value">The object.</param>
+    /// <param name="metatable">The metatable that defines what Lua code can do with it.</param>
+    ScriptValue CreateUserData(object value, ILuaTable metatable);
+
     /// <summary>Exposes a host function to Lua.</summary>
     /// <param name="name">The name used in error messages.</param>
     /// <param name="function">The implementation.</param>
@@ -42,8 +47,8 @@ public interface ILuaExecutionContext
     T RunAs<T>(ILuaScript? script, Func<T> action);
 
     /// <summary>Writes to the captured output.</summary>
-    /// <param name="text">The text, without a final line terminator.</param>
-    void WriteLine(string text);
+    /// <param name="text">The text. Nothing is added to it.</param>
+    void Write(string text);
 
     /// <summary>Records an error that does not stop the execution.</summary>
     /// <param name="error">The error.</param>

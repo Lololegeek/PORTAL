@@ -52,7 +52,7 @@ public sealed class SandboxTests
             "_G _VERSION __lua_mathematics_library_random_instance assert coroutine coroutine.create coroutine.resume coroutine.running coroutine.status "
             + "coroutine.wrap coroutine.yield error getmetatable ipairs math math.abs math.acos math.asin math.atan "
             + "math.atan2 math.ceil math.cos math.cosh math.deg math.exp math.floor math.fmod math.frexp math.huge "
-            + "math.ldexp math.log math.max math.min math.modf math.pi math.pow math.rad math.random "
+            + "math.ldexp math.log math.log10 math.max math.min math.modf math.pi math.pow math.rad math.random "
             + "math.randomseed math.sin math.sinh math.sqrt math.tan math.tanh next os os.clock os.date os.difftime "
             + "os.time pairs pcall print rawequal rawget rawset select setmetatable string string.byte string.char "
             + "string.find string.format string.gmatch string.gsub string.len string.lower string.match string.rep "

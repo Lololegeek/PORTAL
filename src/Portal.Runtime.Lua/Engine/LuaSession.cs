@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Lua;
 using Lua.Platforms;
+using Lua.Runtime;
 using Portal.Runtime.Abstractions;
 using Portal.Runtime.Lua.Limits;
 using Portal.Runtime.Lua.Sandbox;
@@ -19,6 +20,7 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
     private ExecutionBudget? _budget;
     private OutputBuffer _output;
     private int _hostCallDepth;
+    private bool _isInstalling;
 
     public LuaSession(LuaExecutionLimits limits, ILuaSourceTransformer? sourceTransformer)
     {
@@ -34,6 +36,25 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
     }
 
     public ILuaScript? CurrentScript { get; private set; }
+
+    /// <summary>Installs trusted libraries. The limits for scripts do not apply, but a bug cannot hang the host.</summary>
+    public void Install(IEnumerable<ILuaLibrary> libraries)
+    {
+        _isInstalling = true;
+        _budget = new ExecutionBudget(LuaExecutionLimits.Default);
+        try
+        {
+            foreach (var library in libraries)
+            {
+                library.Install(this);
+            }
+        }
+        finally
+        {
+            _budget = null;
+            _isInstalling = false;
+        }
+    }
 
     public LuaExecutionResult Execute(ILuaScript? script, Func<ScriptValue[]> action)
     {
@@ -76,12 +97,15 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
 
     public ILuaTable CreateTable() => new LuaTableReference(new LuaTable(), _values);
 
+    public ScriptValue CreateUserData(object value, ILuaTable metatable) => ScriptValue.FromUserData(
+        new LuaUserDataReference(value, LuaValueConverter.ToEngine(ScriptValue.FromTable(metatable)).Read<LuaTable>()));
+
     public ILuaFunction CreateFunction(string name, HostFunction function) =>
         new LuaFunctionReference(CreateEngineFunction(name, function), this);
 
     public ILuaFunction Compile(string name, string source)
     {
-        if (source.Length > _limits.MaxSourceLength)
+        if (!_isInstalling && source.Length > _limits.MaxSourceLength)
         {
             throw new LuaExecutionException(new LuaError(
                 LuaErrorKind.Syntax,
@@ -94,7 +118,10 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
         {
             // The engine encodes the source and the chunk name as byte strings itself.
             var closure = _mainState.Load(engineSource, "@" + name);
-            return new LuaFunctionReference(closure, this);
+            var repaired = OpenVarArgRepair.Apply(closure.Proto);
+            return new LuaFunctionReference(
+                ReferenceEquals(repaired, closure.Proto) ? closure : new LuaClosure(_mainState, repaired),
+                this);
         }
         catch (Exception exception) when (LuaErrorMapper.IsSyntaxError(exception))
         {
@@ -124,9 +151,9 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
         }
     }
 
-    public void WriteLine(string text)
+    public void Write(string text)
     {
-        if (!_output.TryWriteLine(text))
+        if (!_output.TryWrite(text))
         {
             RequireBudget().Exceed($"output limit of {_limits.MaxOutputCharacters} characters exceeded");
         }

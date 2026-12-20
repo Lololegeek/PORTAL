@@ -1,6 +1,7 @@
 using Lua;
 using Lua.Standard;
 using Portal.Runtime.Abstractions;
+using Portal.Runtime.Lua.Standard;
 
 namespace Portal.Runtime.Lua.Sandbox;
 
@@ -43,12 +44,16 @@ internal static class StandardLibraryInstaller
         state.OpenStringLibrary();
         state.OpenTableLibrary();
 
+        IntegerArguments.Install(state.Environment);
+
         // Lua 5.1 and GLua expose unpack as a global; Lua 5.2 moved it to the table library.
         var unpack = state.Environment["table"].Read<LuaTable>()["unpack"];
         Prune(state.Environment);
         state.Environment["unpack"] = unpack;
 
+        NumberText.Install(state.Environment, context);
         InstallPrint(context);
+        context.Register("math.log10", arguments => [ScriptValue.FromNumber(Math.Log10(arguments.GetNumber(0)))]);
         InstallBoundedRep(context, limits.MaxRepeatedStringLength);
     }
 

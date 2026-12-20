@@ -43,15 +43,17 @@ public sealed class HostCallArguments
         }
 
         return value.TryGetNumber(out var number)
-            ? number.ToString("G14", CultureInfo.InvariantCulture)
+            ? LuaNumber.Format(number)
             : throw BadArgument(index, "string");
     }
 
-    /// <summary>Gets a required number.</summary>
+    /// <summary>Gets a required number. Numeric strings are converted, as Lua does.</summary>
     /// <param name="index">The zero-based position.</param>
     /// <exception cref="LuaExecutionException">The argument is not a number.</exception>
     public double GetNumber(int index) =>
-        this[index].TryGetNumber(out var number) ? number : throw BadArgument(index, "number");
+        this[index].TryGetNumber(out var number) || TryParseNumber(this[index], out number)
+            ? number
+            : throw BadArgument(index, "number");
 
     /// <summary>Gets an optional number.</summary>
     /// <param name="index">The zero-based position.</param>
@@ -80,5 +82,13 @@ public sealed class HostCallArguments
         return new LuaExecutionException(
             LuaErrorKind.Runtime,
             $"bad argument #{index + 1} to '{_functionName}' ({expected} expected, got {actual})");
+    }
+
+    private static bool TryParseNumber(ScriptValue value, out double number)
+    {
+        number = 0;
+        return value.TryGetByteString(out var text)
+            && double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out number)
+            && double.IsFinite(number);
     }
 }

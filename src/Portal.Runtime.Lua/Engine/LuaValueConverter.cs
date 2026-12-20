@@ -1,5 +1,6 @@
 using Lua;
 using Portal.Runtime.Abstractions;
+using ILuaUserData = Lua.ILuaUserData;
 
 namespace Portal.Runtime.Lua.Engine;
 
@@ -14,6 +15,8 @@ internal sealed class LuaValueConverter(LuaSession session)
         LuaValueType.String => ScriptValue.FromByteString(value.Read<string>()),
         LuaValueType.Table => ScriptValue.FromTable(new LuaTableReference(value.Read<LuaTable>(), this)),
         LuaValueType.Function => ScriptValue.FromFunction(new LuaFunctionReference(value.Read<LuaFunction>(), session)),
+        LuaValueType.UserData when value.Read<ILuaUserData>() is LuaUserDataReference reference =>
+            ScriptValue.FromUserData(reference),
         _ => ScriptValue.FromOpaque(value),
     };
 
@@ -48,6 +51,13 @@ internal sealed class LuaValueConverter(LuaSession session)
         if (value.TryGetFunction(out var function))
         {
             return function is LuaFunctionReference reference ? reference.Function : throw ForeignValue(nameof(value));
+        }
+
+        if (value.TryGetUserData(out var userData))
+        {
+            return userData is LuaUserDataReference reference
+                ? LuaValue.FromUserData(reference)
+                : throw ForeignValue(nameof(value));
         }
 
         if (value.TryGetOpaque(out var opaque))

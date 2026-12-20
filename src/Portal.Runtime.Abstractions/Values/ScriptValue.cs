@@ -44,6 +44,7 @@ public readonly struct ScriptValue : IEquatable<ScriptValue>
         ScriptValueKind.String => "string",
         ScriptValueKind.Table => "table",
         ScriptValueKind.Function => "function",
+        ScriptValueKind.UserData => "userdata",
         _ => "userdata",
     };
 
@@ -81,6 +82,14 @@ public readonly struct ScriptValue : IEquatable<ScriptValue>
     {
         ArgumentNullException.ThrowIfNull(function);
         return new(ScriptValueKind.Function, 0, function);
+    }
+
+    /// <summary>Creates a userdata value.</summary>
+    /// <param name="userData">The userdata.</param>
+    public static ScriptValue FromUserData(ILuaUserData userData)
+    {
+        ArgumentNullException.ThrowIfNull(userData);
+        return new(ScriptValueKind.UserData, 0, userData);
     }
 
     /// <summary>Wraps an engine-specific reference that host code can only pass around.</summary>
@@ -123,6 +132,24 @@ public readonly struct ScriptValue : IEquatable<ScriptValue>
         return table is not null;
     }
 
+    /// <summary>Reads a host object.</summary>
+    /// <typeparam name="T">The expected type of the object.</typeparam>
+    /// <param name="value">The object, or <see langword="null"/>.</param>
+    public bool TryGetHostObject<T>([NotNullWhen(true)] out T? value)
+        where T : class
+    {
+        value = Kind == ScriptValueKind.UserData ? ((ILuaUserData)_reference!).Value as T : null;
+        return value is not null;
+    }
+
+    /// <summary>Reads a userdata.</summary>
+    /// <param name="userData">The userdata, or <see langword="null"/>.</param>
+    public bool TryGetUserData([NotNullWhen(true)] out ILuaUserData? userData)
+    {
+        userData = Kind == ScriptValueKind.UserData ? (ILuaUserData)_reference! : null;
+        return userData is not null;
+    }
+
     /// <summary>Reads an engine-specific reference.</summary>
     /// <param name="reference">The reference, or <see langword="null"/>.</param>
     public bool TryGetOpaque([NotNullWhen(true)] out object? reference)
@@ -155,7 +182,7 @@ public readonly struct ScriptValue : IEquatable<ScriptValue>
     public override string ToString() => Kind switch
     {
         ScriptValueKind.Boolean => IsTruthy ? "true" : "false",
-        ScriptValueKind.Number => _number.ToString("G14", CultureInfo.InvariantCulture),
+        ScriptValueKind.Number => LuaNumber.Format(_number),
         ScriptValueKind.String => LuaText.Decode((string)_reference!),
         _ => TypeName,
     };

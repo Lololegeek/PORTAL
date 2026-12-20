@@ -22,6 +22,20 @@ API can change. It is confined to `Portal.Runtime.Lua` for that reason.
 
 A native engine would be faster and closer to GLua, but a bug in it would corrupt the host process.
 
+### Corrections to the engine
+
+Where Lua-CSharp 0.5.8 differs from Lua or LuaJIT, `Portal.Runtime.Lua` corrects it:
+
+| Problem | Correction |
+| --- | --- |
+| After other statements, `f(...)`, `{...}` and `return ...` can pass leftover values as extra arguments | `OpenVarArgRepair` rewrites the compiled functions |
+| `string.format` ignores C rules for `%g`, `%e`, `%x`, flags and rounding | Own implementation, `StringFormatter` |
+| `tostring` and `table.concat` write up to 17 digits instead of 14 | `NumberText` |
+| Fractions are refused as positions and counts, such as `string.sub(s, 1, 2.5)` | `IntegerArguments` drops them, as LuaJIT does |
+
+Check each one when upgrading the engine. The tests that cover them are `VariableArgumentTests`, `StringFormatTests`,
+`NumberTextTests` and `IntegerArgumentTests`.
+
 ## Life cycle
 
 `LuaRuntimeFactory` creates an `ILuaRuntime`, which owns one Lua state.
@@ -50,6 +64,11 @@ as a failing timer. `LuaErrorKind` separates syntax, runtime, unsupported API, l
 
 Host functions throw `LuaExecutionException`. Lua sees a normal error with a position, and `pcall` can catch it.
 Error objects such as tables cross host calls unchanged.
+
+## Host objects
+
+`ILuaExecutionContext.CreateUserData` wraps a C# object in a Lua userdata with a metatable. Lua code can only use it
+through that metatable. `Vector` and `Angle` work this way, and entities are planned to.
 
 ## Host calls into Lua
 

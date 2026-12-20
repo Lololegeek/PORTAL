@@ -98,11 +98,7 @@ internal sealed class LuaRuntime : ILuaRuntime
     private LuaSession CreateSession()
     {
         var session = new LuaSession(_options.Limits, _options.SourceTransformer);
-        foreach (var library in _options.Libraries)
-        {
-            library.Install(session);
-        }
-
+        session.Install(_options.Libraries);
         return session;
     }
 

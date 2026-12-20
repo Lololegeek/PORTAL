@@ -1,0 +1,16 @@
+using Portal.Runtime.Abstractions;
+
+namespace Portal.GMod.API;
+
+/// <summary>Configures the Garry's Mod compatibility layer of one runtime.</summary>
+public sealed record GModEnvironmentOptions
+{
+    /// <summary>The server tick interval. Garry's Mod defaults to about 66 ticks per second.</summary>
+    public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(15);
+
+    /// <summary>Whether scripts may call <c>timer.Advance</c>, which does not exist in Garry's Mod.</summary>
+    public bool AllowSimulation { get; init; }
+
+    /// <summary>Finds the files requested by <c>include</c>. Without it, every <c>include</c> fails.</summary>
+    public ILuaModuleResolver? ModuleResolver { get; init; }
+}

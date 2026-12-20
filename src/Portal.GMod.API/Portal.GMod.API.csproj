@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="../../compatibility/gmod-api/catalog.json" LogicalName="gmod-api-catalog.json" />
+    <ProjectReference Include="../Portal.GMod.Hooks/Portal.GMod.Hooks.csproj" />
+    <ProjectReference Include="../Portal.GMod.Timers/Portal.GMod.Timers.csproj" />
+    <ProjectReference Include="../Portal.Runtime.Abstractions/Portal.Runtime.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

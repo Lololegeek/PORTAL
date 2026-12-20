@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <None Include="../../docs/compatibility/status.md" Link="status.md" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/Portal.GMod.API/Portal.GMod.API.csproj" />
+    <ProjectReference Include="../../src/Portal.Runtime.Lua/Portal.Runtime.Lua.csproj" />
+  </ItemGroup>
+</Project>

@@ -7,6 +7,7 @@
 | `Portal.Runtime.Abstractions` | Engine-neutral contracts: runtime, scripts, values, limits, errors, host libraries |
 | `Portal.Runtime.Lua` | Implements the contracts with Lua-CSharp; in-process limits and library allowlist |
 | `Portal.Runtime.Sandbox` | Runs a script in a separate process and kills it when needed |
+| `Portal.GMod.Syntax` | Translates GLua syntax to standard Lua |
 | `Portal.GMod.Hooks` | Hook registry, dispatch and the `hook` library |
 | `Portal.GMod.Timers` | Virtual clock, timer scheduler, the `timer` library and time functions |
 | `Portal.GMod.API` | Assembles the compatibility layer; API catalog, `IsValid`, `include`, unsupported functions |
@@ -17,7 +18,8 @@
 
 ```
 Portal.CLI ──> Portal.Core ──> Portal.GMod.API ──> Portal.GMod.Hooks ───┐
-    │               │                 └──────────> Portal.GMod.Timers ──┤
+    │               │                 ├──────────> Portal.GMod.Timers ──┤
+    │               │                 └──────────> Portal.GMod.Syntax ──┤
     │               └────────> Portal.Runtime.Sandbox ──────────────────┤
     └────────────────────────> Portal.Runtime.Lua ──────────────────────┴──> Portal.Runtime.Abstractions
 ```

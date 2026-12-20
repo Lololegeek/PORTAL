@@ -1,21 +1,31 @@
 # GLua compatibility
 
-PORTAL runs Lua 5.2, not GLua. This page lists the differences. The status of each function is in the
-[API table](../compatibility/status.md).
+PORTAL runs GLua on a Lua 5.2 engine. This page lists the differences with Garry's Mod. The status of each function
+is in the [API table](../compatibility/status.md).
 
 ## Syntax
 
-These GLua extensions are not supported. Most are syntax errors:
+`Portal.GMod.Syntax` translates the GLua extensions to standard Lua before compilation. Line numbers do not change,
+so errors point to the original source.
 
-| GLua | Lua |
+| GLua | Translation |
 | --- | --- |
 | `a != b` | `a ~= b` |
 | `!a` | `not a` |
 | `a && b`, `a \|\| b` | `a and b`, `a or b` |
-| `// comment`, `/* comment */` | `-- comment`, `--[[ comment ]]` |
-| `continue` | `goto` |
+| `// comment`, `/* comment */` | Removed |
+| `continue` | `goto` to the end of the loop body |
 
-Supporting them is the next step of the runtime.
+Limits:
+
+- In a `repeat` loop, `continue` is refused when the `until` condition uses a local variable of the body. The error
+  says so.
+- A variable cannot be named `continue`. Fields and Lua 5.2 labels can.
+- Syntax errors found by the engine quote the translated code, such as `near 'and'` for `&&`.
+
+In December 2026, all 937 Lua files of the public [Garry's Mod](https://github.com/Facepunch/garrysmod) and
+[DarkRP](https://github.com/FPtje/DarkRP) repositories compiled. Without the translation, 436 did. This covers the
+syntax only: most of these files call functions that PORTAL does not provide.
 
 ## Language
 

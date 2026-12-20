@@ -9,11 +9,7 @@ internal sealed class GModFixture : IDisposable
     public GModFixture(GModEnvironmentOptions? options = null, LuaExecutionLimits? limits = null)
     {
         Environment = new GModEnvironment(options ?? new GModEnvironmentOptions { AllowSimulation = true });
-        Runtime = new LuaRuntimeFactory().Create(new LuaRuntimeOptions
-        {
-            Limits = limits ?? LuaExecutionLimits.Default,
-            Libraries = Environment.Libraries,
-        });
+        Runtime = new LuaRuntimeFactory().Create(Environment.CreateRuntimeOptions(limits ?? LuaExecutionLimits.Default));
     }
 
     public GModEnvironment Environment { get; }

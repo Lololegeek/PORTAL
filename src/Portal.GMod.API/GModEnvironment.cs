@@ -1,6 +1,7 @@
 using Portal.GMod.API.Catalog;
 using Portal.GMod.API.Libraries;
 using Portal.GMod.Hooks;
+using Portal.GMod.Syntax;
 using Portal.GMod.Timers;
 using Portal.Runtime.Abstractions;
 
@@ -10,6 +11,7 @@ namespace Portal.GMod.API;
 public sealed class GModEnvironment
 {
     private readonly HookLibrary _hooks = new();
+    private readonly IReadOnlyList<ILuaLibrary> _libraries;
 
     /// <summary>Creates the compatibility layer.</summary>
     /// <param name="options">The configuration.</param>
@@ -18,7 +20,7 @@ public sealed class GModEnvironment
         ArgumentNullException.ThrowIfNull(options);
 
         Timers = new TimerScheduler(options.TickInterval);
-        Libraries =
+        _libraries =
         [
             new UnsupportedApiLibrary(ApiCatalog.Default),
             new ValidityLibrary(),
@@ -35,6 +37,12 @@ public sealed class GModEnvironment
     /// <summary>The timers and the virtual clock.</summary>
     public TimerScheduler Timers { get; }
 
-    /// <summary>The libraries to pass to the runtime.</summary>
-    public IReadOnlyList<ILuaLibrary> Libraries { get; }
+    /// <summary>Configures a runtime that understands GLua syntax and provides the Garry's Mod libraries.</summary>
+    /// <param name="limits">The limits applied to each execution.</param>
+    public LuaRuntimeOptions CreateRuntimeOptions(LuaExecutionLimits limits) => new()
+    {
+        Limits = limits,
+        SourceTransformer = new GLuaTranslator(),
+        Libraries = _libraries,
+    };
 }

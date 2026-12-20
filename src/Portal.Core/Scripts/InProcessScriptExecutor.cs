@@ -27,11 +27,7 @@ public sealed class InProcessScriptExecutor(ILuaRuntimeFactory runtimeFactory) :
             AllowSimulation = true,
             ModuleResolver = request.IncludeRoot is { } root ? new DirectoryModuleResolver(root) : null,
         });
-        using var runtime = runtimeFactory.Create(new LuaRuntimeOptions
-        {
-            Limits = request.Limits,
-            Libraries = environment.Libraries,
-        });
+        using var runtime = runtimeFactory.Create(environment.CreateRuntimeOptions(request.Limits));
 
         var result = runtime.Run(request.Name, request.Source);
         if (result.Status != LuaExecutionStatus.Completed || request.AdvanceSeconds <= 0)

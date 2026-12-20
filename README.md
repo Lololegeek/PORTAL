@@ -17,11 +17,11 @@ the first pieces of a Garry's Mod compatibility layer. That runtime is the base 
 | `hook` library | Tested |
 | `timer` library on a deterministic virtual clock | Tested |
 | `CurTime`, `FrameTime`, `IsValid`, `include` | Working, see [status](docs/compatibility/status.md) |
-| GLua syntax (`!=`, `!`, `&&`, `\|\|`, `//`, `/* */`, `continue`) | Not started |
+| GLua syntax (`!=`, `!`, `&&`, `\|\|`, `//`, `/* */`, `continue`) | Tested |
 | Entities, players, networking, files | Not started: calls raise an explicit error |
 | Analyzer, scanner, DarkRP, maps, assets, s&box generation | Not started |
 
-Most real addons use GLua syntax, so they do not load yet.
+Real addons compile, but few can run: most call functions of the Garry's Mod API that do not exist yet.
 
 ## Getting started
 

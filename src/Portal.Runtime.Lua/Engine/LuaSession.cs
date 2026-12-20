@@ -11,6 +11,7 @@ namespace Portal.Runtime.Lua.Engine;
 internal sealed class LuaSession : ILuaExecutionContext, IDisposable
 {
     private readonly LuaExecutionLimits _limits;
+    private readonly ILuaSourceTransformer? _sourceTransformer;
     private readonly LuaState _mainState;
     private readonly LuaValueConverter _values;
     private readonly List<LuaError> _nonFatalErrors = [];
@@ -19,9 +20,10 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
     private OutputBuffer _output;
     private int _hostCallDepth;
 
-    public LuaSession(LuaExecutionLimits limits)
+    public LuaSession(LuaExecutionLimits limits, ILuaSourceTransformer? sourceTransformer)
     {
         _limits = limits;
+        _sourceTransformer = sourceTransformer;
         _output = new OutputBuffer(limits.MaxOutputCharacters);
         _values = new LuaValueConverter(this);
         _mainState = LuaState.Create(CreatePlatform());
@@ -87,10 +89,11 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
                 name));
         }
 
+        var engineSource = _sourceTransformer?.Transform(name, source) ?? source;
         try
         {
             // The engine encodes the source and the chunk name as byte strings itself.
-            var closure = _mainState.Load(source, "@" + name);
+            var closure = _mainState.Load(engineSource, "@" + name);
             return new LuaFunctionReference(closure, this);
         }
         catch (Exception exception) when (LuaErrorMapper.IsSyntaxError(exception))

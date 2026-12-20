@@ -6,27 +6,20 @@ namespace Portal.GMod.Tests.Api;
 
 public sealed class IncludeTests : IDisposable
 {
-    private readonly DirectoryInfo _temp = Directory.CreateTempSubdirectory("portal-include-");
+    private readonly TemporaryLuaDirectory _temp = new();
     private readonly string _root;
 
     public IncludeTests()
     {
-        _root = Path.Combine(_temp.FullName, "lua");
-        Write("lua/shared.lua", "print('root shared')");
-        Write("lua/addon/init.lua", "print(include('shared.lua'))");
-        Write("lua/addon/shared.lua", "return 'addon shared'");
-        Write("lua/broken.lua", "local = 1");
-        Write("lua/loop.lua", "include('loop.lua')");
-        Write("lua/data.txt", "print('not lua')");
-        Write("secret.lua", "print('secret')");
-        Write("lua-other/secret.lua", "print('secret')");
-    }
-
-    private void Write(string path, string content)
-    {
-        var file = new FileInfo(Path.Combine(_temp.FullName, path));
-        file.Directory!.Create();
-        File.WriteAllText(file.FullName, content);
+        _root = Path.Combine(_temp.FullPath, "lua");
+        _temp.Write("lua/shared.lua", "print('root shared')");
+        _temp.Write("lua/addon/init.lua", "print(include('shared.lua'))");
+        _temp.Write("lua/addon/shared.lua", "return 'addon shared'");
+        _temp.Write("lua/broken.lua", "local = 1");
+        _temp.Write("lua/loop.lua", "include('loop.lua')");
+        _temp.Write("lua/data.txt", "print('not lua')");
+        _temp.Write("secret.lua", "print('secret')");
+        _temp.Write("lua-other/secret.lua", "print('secret')");
     }
 
     private LuaExecutionResult Run(string source)
@@ -93,5 +86,5 @@ public sealed class IncludeTests : IDisposable
         Assert.Contains("file not found", fixture.Run("include('a.lua')").Error?.Message, StringComparison.Ordinal);
     }
 
-    public void Dispose() => _temp.Delete(recursive: true);
+    public void Dispose() => _temp.Dispose();
 }

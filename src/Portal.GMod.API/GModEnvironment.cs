@@ -1,5 +1,6 @@
 using Portal.GMod.API.Catalog;
 using Portal.GMod.API.Libraries;
+using Portal.GMod.API.Modules;
 using Portal.GMod.Hooks;
 using Portal.GMod.Syntax;
 using Portal.GMod.Timers;
@@ -14,6 +15,7 @@ namespace Portal.GMod.API;
 public sealed class GModEnvironment
 {
     private readonly HookLibrary _hooks = new();
+    private readonly ClientFileLibrary _clientFiles;
     private readonly IReadOnlyList<ILuaLibrary> _libraries;
 
     /// <summary>Creates the compatibility layer.</summary>
@@ -24,8 +26,11 @@ public sealed class GModEnvironment
 
         Timers = new TimerScheduler(options.TickInterval);
         var metaTables = new MetaTableRegistry();
+        var files = new FileTracker();
+        _clientFiles = new ClientFileLibrary(options.Realm, options.ModuleResolver, files);
         _libraries =
         [
+            new RealmLibrary(options.Realm),
             new MetaTableLibrary(metaTables),
             new GeometryLibrary(metaTables),
             new BitLibrary(),
@@ -34,7 +39,8 @@ public sealed class GModEnvironment
             new TimeLibrary(Timers),
             new TimerLibrary(Timers, options.AllowSimulation),
             _hooks,
-            new IncludeLibrary(options.ModuleResolver),
+            new IncludeLibrary(options.ModuleResolver, files),
+            _clientFiles,
             new ScriptLibrary(),
             new UnsupportedApiLibrary(ApiCatalog.Default, metaTables),
         ];
@@ -42,6 +48,9 @@ public sealed class GModEnvironment
 
     /// <summary>The hooks registered by scripts.</summary>
     public HookRegistry Hooks => _hooks.Registry;
+
+    /// <summary>The files that <c>AddCSLuaFile</c> marked for clients, in order.</summary>
+    public IReadOnlyList<string> ClientFiles => _clientFiles.Names;
 
     /// <summary>The timers and the virtual clock.</summary>
     public TimerScheduler Timers { get; }

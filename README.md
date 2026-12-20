@@ -16,7 +16,7 @@ the first pieces of a Garry's Mod compatibility layer. That runtime is the base 
 | Process isolation for untrusted scripts | Tested |
 | `hook` library | Tested |
 | `timer` library on a deterministic virtual clock | Tested |
-| `CurTime`, `FrameTime`, `IsValid`, `include` | Working, see [status](docs/compatibility/status.md) |
+| `SERVER`, `CLIENT`, `AddCSLuaFile`, `include`, `CurTime`, `FrameTime`, `IsValid` | Working, see [status](docs/compatibility/status.md) |
 | GLua syntax (`!=`, `!`, `&&`, `\|\|`, `//`, `/* */`, `continue`) | Tested |
 | `Vector`, `Angle`, `Color` and custom metatables | Tested |
 | `bit`, GMod's additions to `string`, `table` and `math`, helpers such as `istable` | Tested |
@@ -57,6 +57,8 @@ In the table, `portal` stands for `dotnet run --project src/Portal.CLI --`.
 | `portal runtime test <directory>` | Run every Lua file of a directory as a test |
 | `portal compatibility list` | List the known Garry's Mod functions and their status |
 | `portal compatibility inspect <api>` | Show the status of one function |
+
+`runtime run` and `runtime test` run scripts as a server. Use `--realm client` for client code.
 
 Every command accepts `--json`, `--verbose` and `--help`. Exit codes: `0` success, `1` the script or check failed,
 `2` invalid usage, `3` stopped by the sandbox, `4` internal error.

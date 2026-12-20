@@ -11,8 +11,9 @@ internal static class RuntimeTestCommand
     public static Command Create()
     {
         var directory = new Argument<DirectoryInfo>("directory") { Description = "The directory to search." };
+        var realm = RealmOption.Create();
         var limits = new LimitOptions();
-        var command = new Command("test", "Run every Lua file of a directory as a test.") { directory };
+        var command = new Command("test", "Run every Lua file of a directory as a test.") { directory, realm };
         limits.AddTo(command);
 
         command.Handle(async (parseResult, context, cancellationToken) =>
@@ -24,7 +25,11 @@ internal static class RuntimeTestCommand
             }
 
             var runner = new ScriptTestRunner(limits.CreateSandbox(parseResult));
-            var outcomes = await runner.RunAsync(root.FullName, limits.GetLimits(parseResult), cancellationToken);
+            var outcomes = await runner.RunAsync(
+                root.FullName,
+                parseResult.GetValue(realm),
+                limits.GetLimits(parseResult),
+                cancellationToken);
             if (outcomes.Count == 0)
             {
                 throw new CliException($"directory '{root.FullName}' contains no Lua file");

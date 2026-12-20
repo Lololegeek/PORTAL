@@ -12,11 +12,13 @@ public sealed class ScriptTestRunner(IScriptExecutor executor)
 {
     /// <summary>Runs the tests in alphabetical order.</summary>
     /// <param name="directory">The directory, searched recursively. Scripts can include files from it.</param>
+    /// <param name="realm">The side the scripts run on.</param>
     /// <param name="limits">The limits applied to each script.</param>
     /// <param name="cancellationToken">Cancels the run.</param>
     /// <exception cref="DirectoryNotFoundException">The directory does not exist.</exception>
     public async Task<IReadOnlyList<ScriptTestOutcome>> RunAsync(
         string directory,
+        ScriptRealm realm,
         LuaExecutionLimits limits,
         CancellationToken cancellationToken)
     {
@@ -27,7 +29,7 @@ public sealed class ScriptTestRunner(IScriptExecutor executor)
         var outcomes = new List<ScriptTestOutcome>(files.Length);
         foreach (var file in files)
         {
-            outcomes.Add(await RunFileAsync(root, file, limits, cancellationToken));
+            outcomes.Add(await RunFileAsync(root, file, realm, limits, cancellationToken));
         }
 
         return outcomes;
@@ -36,6 +38,7 @@ public sealed class ScriptTestRunner(IScriptExecutor executor)
     private async Task<ScriptTestOutcome> RunFileAsync(
         string root,
         string file,
+        ScriptRealm realm,
         LuaExecutionLimits limits,
         CancellationToken cancellationToken)
     {
@@ -44,6 +47,7 @@ public sealed class ScriptTestRunner(IScriptExecutor executor)
             Name = Path.GetRelativePath(root, file).Replace('\\', '/'),
             Source = await File.ReadAllTextAsync(file, cancellationToken),
             IncludeRoot = root,
+            Realm = realm,
             Limits = limits,
         };
         var result = await executor.ExecuteAsync(request, cancellationToken);

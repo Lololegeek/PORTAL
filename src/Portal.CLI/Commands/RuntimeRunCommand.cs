@@ -21,6 +21,7 @@ internal static partial class RuntimeRunCommand
         {
             Description = "Directory that include() may read. Defaults to the directory of the script.",
         };
+        var realm = RealmOption.Create();
         var inProcess = new Option<bool>("--in-process")
         {
             Description = "Run without process isolation. Only for scripts you trust.",
@@ -36,7 +37,7 @@ internal static partial class RuntimeRunCommand
         var limits = new LimitOptions();
         var command = new Command("run", "Run a Lua script in an isolated process.")
         {
-            script, advance, includeRoot, inProcess,
+            script, realm, advance, includeRoot, inProcess,
         };
         limits.AddTo(command);
 
@@ -49,6 +50,7 @@ internal static partial class RuntimeRunCommand
                 Name = GetScriptName(file, root),
                 Source = await ReadSourceAsync(file, cancellationToken),
                 IncludeRoot = root,
+                Realm = parseResult.GetValue(realm),
                 AdvanceSeconds = parseResult.GetValue(advance),
                 Limits = limits.GetLimits(parseResult),
             };

@@ -1,6 +1,6 @@
 [
   {"name": "AccessorFunc", "status": "tested"},
-  {"name": "AddCSLuaFile", "status": "notStarted"},
+  {"name": "AddCSLuaFile", "status": "partial", "notes": "Lists the file for the host. Nothing is sent yet."},
   {"name": "Angle", "status": "tested"},
   {"name": "Angle:Add", "status": "tested"},
   {"name": "Angle:Div", "status": "tested"},
@@ -173,7 +173,7 @@
   {"name": "hook.Run", "status": "tested", "notes": "The gamemode is read from the GAMEMODE global on every call."},
   {"name": "http.Fetch", "status": "notStarted"},
   {"name": "http.Post", "status": "notStarted"},
-  {"name": "include", "status": "partial", "notes": "Searches next to the requesting file, then from the include root. Realms are not handled."},
+  {"name": "include", "status": "partial", "notes": "Searches next to the requesting file, then from the include root."},
   {"name": "isangle", "status": "tested"},
   {"name": "isbool", "status": "tested"},
   {"name": "isentity", "status": "partial", "notes": "Always false, since entities do not exist yet."},

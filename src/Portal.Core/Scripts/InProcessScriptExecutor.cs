@@ -24,6 +24,7 @@ public sealed class InProcessScriptExecutor(ILuaRuntimeFactory runtimeFactory) :
     {
         var environment = new GModEnvironment(new GModEnvironmentOptions
         {
+            Realm = request.Realm,
             AllowSimulation = true,
             ModuleResolver = request.IncludeRoot is { } root ? new DirectoryModuleResolver(root) : null,
         });

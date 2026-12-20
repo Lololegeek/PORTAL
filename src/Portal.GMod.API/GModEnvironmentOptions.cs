@@ -5,6 +5,9 @@ namespace Portal.GMod.API;
 /// <summary>Configures the Garry's Mod compatibility layer of one runtime.</summary>
 public sealed record GModEnvironmentOptions
 {
+    /// <summary>The side scripts run on. It sets the <c>SERVER</c> and <c>CLIENT</c> globals.</summary>
+    public ScriptRealm Realm { get; init; } = ScriptRealm.Server;
+
     /// <summary>The server tick interval. Garry's Mod defaults to about 66 ticks per second.</summary>
     public TimeSpan TickInterval { get; init; } = TimeSpan.FromMilliseconds(15);
 

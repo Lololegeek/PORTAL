@@ -20,7 +20,7 @@ them raises a standard "attempt to call a nil value" error.
 | Function | Status | Notes |
 | --- | --- | --- |
 | `AccessorFunc` | Tested | - |
-| `AddCSLuaFile` | Not started | - |
+| `AddCSLuaFile` | Partially implemented | Lists the file for the host. Nothing is sent yet. |
 | `Angle` | Tested | - |
 | `Angle:Add` | Tested | - |
 | `Angle:Div` | Tested | - |
@@ -193,7 +193,7 @@ them raises a standard "attempt to call a nil value" error.
 | `hook.Run` | Tested | The gamemode is read from the GAMEMODE global on every call. |
 | `http.Fetch` | Not started | - |
 | `http.Post` | Not started | - |
-| `include` | Partially implemented | Searches next to the requesting file, then from the include root. Realms are not handled. |
+| `include` | Partially implemented | Searches next to the requesting file, then from the include root. |
 | `isangle` | Tested | - |
 | `isbool` | Tested | - |
 | `isentity` | Partially implemented | Always false, since entities do not exist yet. |

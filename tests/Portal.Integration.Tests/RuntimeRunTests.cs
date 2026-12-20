@@ -59,6 +59,16 @@ public sealed class RuntimeRunTests
         Assert.Equal("included\n", (await CliRunner.RunAsync("runtime", "run", script.FilePath)).Output);
     }
 
+    [Theory]
+    [InlineData("server", "true\tfalse\n")]
+    [InlineData("client", "false\ttrue\n")]
+    public async Task Realm_option_reaches_the_isolated_script(string realm, string expected)
+    {
+        using var script = new TemporaryScript("print(SERVER, CLIENT)");
+
+        Assert.Equal(expected, (await CliRunner.RunAsync("runtime", "run", script.FilePath, "--realm", realm)).Output);
+    }
+
     [Fact]
     public async Task Verbose_logs_stay_out_of_the_output()
     {
@@ -73,6 +83,7 @@ public sealed class RuntimeRunTests
     [InlineData("runtime", "run")]
     [InlineData("runtime", "run", "missing.lua")]
     [InlineData("runtime", "run", "missing.lua", "--timeout", "0")]
+    [InlineData("runtime", "run", "missing.lua", "--realm", "menu")]
     [InlineData("runtime", "test", "missing-directory")]
     [InlineData("compatibility", "inspect", "unknown.Function")]
     [InlineData("migrate", "server")]

@@ -14,6 +14,9 @@ public sealed record ScriptRequest
     /// <summary>The directory <c>include</c> may read from, or <see langword="null"/> to refuse includes.</summary>
     public string? IncludeRoot { get; init; }
 
+    /// <summary>The side the script runs on.</summary>
+    public ScriptRealm Realm { get; init; } = ScriptRealm.Server;
+
     /// <summary>The virtual time, in seconds, to let timers run after the script.</summary>
     public double AdvanceSeconds { get; init; }
 

@@ -12,7 +12,7 @@
 | `Portal.GMod.Timers` | Virtual clock, timer scheduler, the `timer` library and time functions |
 | `Portal.GMod.Types` | Metatable registry, `Vector` and `Angle` |
 | `Portal.GMod.Utilities` | `Color`, `bit`, console functions, additions to `string`, `table` and `math` |
-| `Portal.GMod.API` | Assembles the compatibility layer; API catalog, `IsValid`, `include`, unsupported functions |
+| `Portal.GMod.API` | Assembles the compatibility layer; API catalog, realms, `IsValid`, `include`, unsupported functions |
 | `Portal.Core` | Use cases: run a script, run a directory of tests, check the installation |
 | `Portal.CLI` | Command line |
 

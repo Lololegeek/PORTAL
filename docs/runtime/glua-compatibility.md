@@ -35,8 +35,19 @@ syntax only: most of these files call functions that PORTAL does not provide.
 - The `..` operator writes numbers with up to 17 digits, where Garry's Mod writes 14: `0.1 + 0.2 .. ""` gives
   `0.30000000000000004` instead of `0.3`. It is part of the engine. `tostring`, `print`, `string.format` and
   `table.concat` give the same text as Garry's Mod.
-- The `SERVER` and `CLIENT` globals are not defined, so both read as `nil`. Code that depends on the realm takes the
-  wrong branch without an error.
+
+## Realms
+
+A runtime is either a server or a client. The host chooses with `GModEnvironmentOptions.Realm`, and the command line
+with `--realm`. `SERVER` and `CLIENT` are `true` or `false` accordingly. `GAME_DLL` is only defined on the server and
+`CLIENT_DLL` on the client. The menu state does not exist.
+
+On the server, `AddCSLuaFile` finds the file like `include` does and adds it to `GModEnvironment.ClientFiles`. A file
+that is missing or empty is reported as a non-fatal error. On the client, the function does nothing. Differences:
+
+- Nothing is sent, as there is no network yet. A client runtime can include any file below its root, even one that
+  the server did not add.
+- Garry's Mod also sends some directories automatically, such as `lua/autorun/client`. They are not in the list.
 
 ## Types
 

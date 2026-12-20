@@ -1,0 +1,78 @@
+# PORTAL
+
+[![CI](https://github.com/Lololegeek/PORTAL/actions/workflows/ci.yml/badge.svg)](https://github.com/Lololegeek/PORTAL/actions/workflows/ci.yml)
+
+PORTAL aims to migrate Garry's Mod servers to s&box with as little manual work as possible: gamemodes, addons,
+jobs, entities, maps, permissions and player data.
+
+**It is an early prototype and cannot migrate a server yet.** Today it is a sandboxed, managed Lua runtime with
+the first pieces of a Garry's Mod compatibility layer. That runtime is the base for everything else.
+
+## What works today
+
+| Area | State |
+| --- | --- |
+| Lua 5.2 runtime with instruction, time, allocation and output limits | Tested |
+| Process isolation for untrusted scripts | Tested |
+| `hook` library | Tested |
+| `timer` library on a deterministic virtual clock | Tested |
+| `CurTime`, `FrameTime`, `IsValid`, `include` | Working, see [status](docs/compatibility/status.md) |
+| GLua syntax (`!=`, `!`, `&&`, `\|\|`, `//`, `/* */`, `continue`) | Not started |
+| Entities, players, networking, files | Not started: calls raise an explicit error |
+| Analyzer, scanner, DarkRP, maps, assets, s&box generation | Not started |
+
+Most real addons use GLua syntax, so they do not load yet.
+
+## Getting started
+
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+```shell
+git clone https://github.com/Lololegeek/PORTAL.git
+cd PORTAL
+dotnet build
+dotnet test
+dotnet run --project src/Portal.CLI -- runtime run samples/lua/hello.lua
+```
+
+The last command prints:
+
+```
+PORTAL runtime initialized
+GMod hook compatibility works
+Timer executed
+```
+
+## Commands
+
+In the table, `portal` stands for `dotnet run --project src/Portal.CLI --`.
+
+| Command | Purpose |
+| --- | --- |
+| `portal doctor` | Check that PORTAL works on this machine |
+| `portal runtime info` | Show the Lua engine and the default limits |
+| `portal runtime run <script.lua>` | Run a script in an isolated process |
+| `portal runtime test <directory>` | Run every Lua file of a directory as a test |
+| `portal compatibility list` | List the known Garry's Mod functions and their status |
+| `portal compatibility inspect <api>` | Show the status of one function |
+
+Every command accepts `--json`, `--verbose` and `--help`. Exit codes: `0` success, `1` the script or check failed,
+`2` invalid usage, `3` stopped by the sandbox, `4` internal error.
+
+`portal analyze`, `portal scan` and `portal migrate` are planned and do not exist yet.
+
+## Documentation
+
+- [Architecture](docs/architecture/overview.md)
+- [Runtime design and engine choice](docs/runtime/design.md)
+- [GLua compatibility](docs/runtime/glua-compatibility.md)
+- [Sandbox security](docs/runtime/security.md)
+- [API status](docs/compatibility/status.md)
+- [Building](docs/development/building.md)
+- [Contributing](CONTRIBUTING.md) and [reporting a vulnerability](SECURITY.md)
+
+## License
+
+No license has been chosen yet. Until one is added, the source is visible but default copyright applies.
+
+PORTAL is not affiliated with Facepunch Studios. Garry's Mod and s&box belong to their owners.

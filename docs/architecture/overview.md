@@ -1,0 +1,35 @@
+# Architecture
+
+## Projects
+
+| Project | Responsibility |
+| --- | --- |
+| `Portal.Runtime.Abstractions` | Engine-neutral contracts: runtime, scripts, values, limits, errors, host libraries |
+| `Portal.Runtime.Lua` | Implements the contracts with Lua-CSharp; in-process limits and library allowlist |
+| `Portal.Runtime.Sandbox` | Runs a script in a separate process and kills it when needed |
+| `Portal.GMod.Hooks` | Hook registry, dispatch and the `hook` library |
+| `Portal.GMod.Timers` | Virtual clock, timer scheduler, the `timer` library and time functions |
+| `Portal.GMod.API` | Assembles the compatibility layer; API catalog, `IsValid`, `include`, unsupported functions |
+| `Portal.Core` | Use cases: run a script, run a directory of tests, check the installation |
+| `Portal.CLI` | Command line |
+
+## Dependencies
+
+```
+Portal.CLI ──> Portal.Core ──> Portal.GMod.API ──> Portal.GMod.Hooks ───┐
+    │               │                 └──────────> Portal.GMod.Timers ──┤
+    │               └────────> Portal.Runtime.Sandbox ──────────────────┤
+    └────────────────────────> Portal.Runtime.Lua ──────────────────────┴──> Portal.Runtime.Abstractions
+```
+
+Two rules keep the engine and the game replaceable:
+
+- Only `Portal.Runtime.Lua` references the Lua engine. The Garry's Mod layer sees `ScriptValue`, `ILuaFunction` and
+  `ILuaTable`.
+- No project references s&box. Functions that need a game engine will go through interfaces, with s&box as one
+  adapter.
+
+## Adding projects
+
+Other areas, such as the analyzer, the addon scanner, DarkRP and the server generator, get a project when they have
+code. There are no empty placeholders.

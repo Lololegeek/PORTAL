@@ -1,0 +1,17 @@
+bin/
+obj/
+artifacts/
+TestResults/
+*.trx
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+.zed/
+.claude/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

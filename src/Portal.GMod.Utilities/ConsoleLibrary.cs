@@ -3,7 +3,8 @@ using Portal.Runtime.Abstractions;
 namespace Portal.GMod.Utilities;
 
 /// <summary>Provides the functions that write to the console or report errors without stopping.</summary>
-public sealed class ConsoleLibrary : ILuaLibrary
+/// <param name="realm">The side scripts run on. Only a server has <c>ServerLog</c>.</param>
+public sealed class ConsoleLibrary(ScriptRealm realm) : ILuaLibrary
 {
     private static readonly ScriptValue _metaName = ScriptValue.FromText("Color");
 
@@ -19,6 +20,11 @@ public sealed class ConsoleLibrary : ILuaLibrary
         context.Register("MsgN", arguments => Write(context, Join(arguments.From(0)) + '\n'));
         context.Register("MsgC", arguments =>
             Write(context, Join(arguments.From(0).Where(value => !IsColor(context, value)))));
+
+        if (realm == ScriptRealm.Server)
+        {
+            context.Register("ServerLog", arguments => Write(context, "ServerLog: " + Join(arguments.From(0).Take(1))));
+        }
 
         foreach (var name in (string[])["Error", "ErrorNoHalt", "ErrorNoHaltWithStack"])
         {

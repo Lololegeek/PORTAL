@@ -47,12 +47,17 @@ public sealed class EntitySearchTests
         var output = GModFixture.Output(
             """
             ents.Create("a") player.CreateNextBot("Bob")
-            for i, ent in ents.Iterator() do print(i, ent) end
-            print(#ents.GetAll(), ents.GetByIndex(17))
+            local n = 0
+            for _, ent in ents.Iterator() do
+                if ent:GetClass() ~= "predicted_viewmodel" then n = n + 1 print(n, ent:GetClass()) end
+            end
+            local a = ents.FindByClass("a")[1]
+            print(a:GetClass(), ents.GetByIndex(a:EntIndex()) == a)
             """);
 
+        // The three view models of the player are skipped: they only exist to hold the hands and weapons.
         Assert.Equal(
-            ["1\tEntity [0][worldspawn]", "2\tPlayer [1][Bob]", "3\tEntity [17][a]", "3\tEntity [17][a]"],
+            ["1\tworldspawn", "2\tplayer", "3\ta", "a\ttrue"],
             output);
     }
 }

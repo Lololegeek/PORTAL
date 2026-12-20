@@ -23,8 +23,14 @@ crate:CallOnRemove("refund", function(entity, amount)
     owner:ChatPrint("You got " .. amount .. " back")
 end, 25)
 
-print(crate, crate:GetOwner())
-print(#ents.FindInSphere(alice:GetPos(), 60) .. " entities near Alice")
+print(crate:GetClass(), crate:GetOwner())
+
+-- The view models of players are not counted: they only hold what the player sees.
+local near = 0
+for _, entity in ipairs(ents.FindInSphere(alice:GetPos(), 60)) do
+    if entity:GetClass() ~= "predicted_viewmodel" then near = near + 1 end
+end
+print(near .. " entities near Alice")
 
 -- Entities are removed on the next tick, and then become NULL.
 crate:Remove()

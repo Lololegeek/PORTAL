@@ -35,6 +35,44 @@ internal sealed class AppearanceMethods(EntityTypes types) : ILuaLibrary
             return [];
         });
 
+        types.AddMethod("GetBodygroup", (entity, arguments) =>
+            [ScriptValue.FromNumber(entity.Body.GetBodygroup(EngineInteger.From(arguments.GetNumber(1))))]);
+        types.AddMethod("SetBodygroup", (entity, arguments) =>
+        {
+            entity.Body.SetBodygroup(
+                EngineInteger.From(arguments.GetNumber(1)),
+                EngineInteger.From(arguments.GetNumber(2)));
+            return [];
+        });
+
+        // One digit per body group, from the first. Other characters leave their group unchanged.
+        types.AddMethod("SetBodyGroups", (entity, arguments) =>
+        {
+            var digits = LuaText.Decode(arguments.GetString(1));
+            for (var group = 0; group < digits.Length; group++)
+            {
+                if (char.IsAsciiDigit(digits[group]))
+                {
+                    entity.Body.SetBodygroup(group, digits[group] - '0');
+                }
+            }
+
+            return [];
+        });
+
+        types.AddMethod("GetRenderMode", (entity, _) => [ScriptValue.FromNumber(entity.Body.RenderMode)]);
+        types.AddMethod("SetRenderMode", (entity, arguments) =>
+        {
+            entity.Body.RenderMode = EngineInteger.From(arguments.GetNumber(1));
+            return [];
+        });
+        types.AddMethod("GetRenderFX", (entity, _) => [ScriptValue.FromNumber(entity.Body.RenderFx)]);
+        types.AddMethod("SetRenderFX", (entity, arguments) =>
+        {
+            entity.Body.RenderFx = EngineInteger.From(arguments.GetNumber(1));
+            return [];
+        });
+
         types.AddMethod("GetColor4Part", (entity, _) => ToNumbers(entity.Body.Color));
         types.AddMethod("SetColor4Part", (entity, arguments) =>
         {

@@ -4,11 +4,12 @@ using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Entities.Libraries;
 
-/// <summary>Exposes entities to Lua as the <c>Entity</c> and <c>Player</c> types.</summary>
+/// <summary>Exposes entities to Lua as the <c>Entity</c>, <c>Player</c> and <c>Weapon</c> types.</summary>
 internal sealed class EntityTypes(MetaTableRegistry registry, ScriptRealm realm)
 {
     private const string EntityName = "Entity";
     private const string PlayerName = "Player";
+    private const string WeaponName = "Weapon";
 
     /// <summary>Garry's Mod gives every kind of entity the same number.</summary>
     private const int TypeId = 9;
@@ -18,6 +19,7 @@ internal sealed class EntityTypes(MetaTableRegistry registry, ScriptRealm realm)
     private ILuaExecutionContext? _context;
     private ILuaTable? _entityTable;
     private ILuaTable? _playerTable;
+    private ILuaTable? _weaponTable;
 
     /// <summary>The <c>NULL</c> entity.</summary>
     public ScriptValue Null { get; private set; }
@@ -29,12 +31,16 @@ internal sealed class EntityTypes(MetaTableRegistry registry, ScriptRealm realm)
         _context = context;
         _entityTable = context.CreateTable();
         _playerTable = context.CreateTable();
+        _weaponTable = context.CreateTable();
         registry.AddHostType(EntityName, TypeId, _entityTable);
         registry.AddHostType(PlayerName, TypeId, _playerTable);
+        registry.AddHostType(WeaponName, TypeId, _weaponTable);
         _playerTable[ScriptValue.FromText("MetaBaseClass")] = ScriptValue.FromTable(_entityTable);
+        _weaponTable[ScriptValue.FromText("MetaBaseClass")] = ScriptValue.FromTable(_entityTable);
 
         AddFunction(_entityTable, "__index", arguments => [GetEntityMember(arguments)]);
         AddFunction(_playerTable, "__index", arguments => [GetPlayerMember(arguments)]);
+        AddFunction(_weaponTable, "__index", arguments => [GetWeaponMember(arguments)]);
         AddSharedMetamethod("__newindex", SetMember);
         AddSharedMetamethod("__tostring", arguments => [ScriptValue.FromText(Describe(GetOptional(arguments, 0)))]);
         AddSharedMetamethod("__eq", arguments => [ScriptValue.FromBoolean(AreEqual(arguments[0], arguments[1]))]);
@@ -44,8 +50,12 @@ internal sealed class EntityTypes(MetaTableRegistry registry, ScriptRealm realm)
     }
 
     /// <summary>Gives an entity the object and the table that scripts use.</summary>
-    public void Bind(GameEntity entity) => entity.Bind(
-        _context!.CreateUserData(entity.Reference, entity is GamePlayer ? _playerTable! : _entityTable!),
+    /// <param name="entity">The entity.</param>
+    /// <param name="isWeapon">Whether the entity is a weapon, which has the methods of weapons.</param>
+    public void Bind(GameEntity entity, bool isWeapon = false) => entity.Bind(
+        _context!.CreateUserData(
+            entity.Reference,
+            entity is GamePlayer ? _playerTable! : isWeapon ? _weaponTable! : _entityTable!),
         _context.CreateTable());
 
     /// <summary>Gets the Lua value of an entity, or <c>NULL</c>.</summary>
@@ -122,10 +132,15 @@ internal sealed class EntityTypes(MetaTableRegistry registry, ScriptRealm realm)
         }
     }
 
+    /// <summary>Adds a method to weapons. Its first argument is the weapon.</summary>
+    public void AddWeaponMethod(string name, Func<GameEntity, HostCallArguments, ScriptValue[]> method) =>
+        AddFunction(_weaponTable!, name, arguments => method(Get(arguments, 0), arguments));
+
     private static string Describe(GameEntity? entity) => entity switch
     {
         null => "[NULL Entity]",
         GamePlayer player => $"Player [{player.Index}][{player.Profile.Name}]",
+        { IsWeaponObject: true } => $"Weapon [{entity.Index}][{entity.ClassName}]",
         _ => $"Entity [{entity.Index}][{entity.ClassName}]",
     };
 
@@ -162,6 +177,14 @@ internal sealed class EntityTypes(MetaTableRegistry registry, ScriptRealm realm)
     private ScriptValue GetPlayerMember(HostCallArguments arguments) =>
         GetFirst(arguments[1], _playerTable, _entityTable, GetOptional(arguments, 0)?.Fields);
 
+    private ScriptValue GetWeaponMember(HostCallArguments arguments)
+    {
+        var key = arguments[1];
+        var entity = GetOptional(arguments, 0);
+        var value = GetFirst(key, _weaponTable, _entityTable, entity?.Fields);
+        return value.IsNil && entity is not null && key == _ownerField ? ToValue(entity.Owner) : value;
+    }
+
     /// <summary>Garry's Mod ignores what scripts store on <c>NULL</c>.</summary>
     private ScriptValue[] SetMember(HostCallArguments arguments)
     {
@@ -184,6 +207,7 @@ internal sealed class EntityTypes(MetaTableRegistry registry, ScriptRealm realm)
         var value = ScriptValue.FromFunction(_context!.CreateFunction(name, function));
         _entityTable![ScriptValue.FromText(name)] = value;
         _playerTable![ScriptValue.FromText(name)] = value;
+        _weaponTable![ScriptValue.FromText(name)] = value;
     }
 
     private void AddFunction(ILuaTable table, string name, HostFunction function) =>

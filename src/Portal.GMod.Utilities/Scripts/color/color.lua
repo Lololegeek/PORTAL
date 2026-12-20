@@ -31,7 +31,9 @@ function ColorRand(randomAlpha)
     return Color(random(0, 255), random(0, 255), random(0, 255), randomAlpha && random(0, 255) || 255)
 end
 
+-- Lua-CSharp also calls __eq when the other value is not a table.
 function meta.__eq(a, b)
+    if !istable(a) || !istable(b) then return false end
     return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a
 end
 

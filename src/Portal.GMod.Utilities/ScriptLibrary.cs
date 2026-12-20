@@ -12,6 +12,7 @@ public sealed class ScriptLibrary : ILuaLibrary
     private static readonly string[] _scripts =
     [
         "types.lua",
+        "module.lua",
         "math/numbers.lua",
         "math/angles.lua",
         "math/curves.lua",
@@ -32,6 +33,8 @@ public sealed class ScriptLibrary : ILuaLibrary
         "geometry.lua",
         "globals.lua",
         "util.lua",
+        "assets.lua",
+        "physenv.lua",
         "list.lua",
         "baseclass.lua",
     ];

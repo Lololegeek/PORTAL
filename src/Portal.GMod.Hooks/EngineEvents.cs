@@ -17,7 +17,8 @@ public sealed class EngineEvents
     /// <summary>Runs a hook. Like the engine, it calls <c>hook.Call</c>, which administration mods replace.</summary>
     /// <param name="eventName">The name of the event.</param>
     /// <param name="arguments">The arguments of the hook.</param>
-    public void Fire(string eventName, params ScriptValue[] arguments) =>
+    /// <returns>The first value that a hook or the gamemode returned, or <c>nil</c>.</returns>
+    public ScriptValue Fire(string eventName, params ScriptValue[] arguments) =>
         CallLibrary("hook", "Call", [ScriptValue.FromText(eventName), Context.GetGlobal("GAMEMODE"), .. arguments]);
 
     /// <summary>Calls a function of a global library, if it exists.</summary>

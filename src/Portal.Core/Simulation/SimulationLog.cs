@@ -44,6 +44,10 @@ internal sealed class SimulationLog(LuaExecutionLimits limits)
             clientName is null ? source : source with { Message = $"[{clientName}] {source.Message}" };
     }
 
+    /// <summary>Adds a line about the simulation itself.</summary>
+    /// <param name="message">The message.</param>
+    public void Warn(string message) => _output.Add($"warning: {message}");
+
     /// <summary>Stops a simulation whose many short executions exceed the limits of a single one.</summary>
     public void CheckLimits()
     {

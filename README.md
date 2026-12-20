@@ -25,10 +25,10 @@ the first pieces of a Garry's Mod compatibility layer. That runtime is the base 
 | Scripted entities, `NetworkVar`, gamemodes and the loading of a server directory | Tested |
 | `net` library, between a server and simulated clients | Tested |
 | Physics, firing weapons, console variables, `sql` | Not started: calls raise an explicit error |
-| Analyzer, scanner, DarkRP, maps, assets, s&box generation | Not started |
+| DarkRP 2.7.0 on a real server directory: it loads, spawns players and weapons, and reads the BSP entities | Working, see [DarkRP](docs/runtime/glua-compatibility.md#darkrp) |
+| Analyzer, scanner, assets, s&box generation | Not started |
 
-Real addons compile, but few can run: most call functions of the Garry's Mod API that do not exist yet.
-DarkRP [does not start yet](docs/runtime/glua-compatibility.md#darkrp): most of its files load up to a missing function.
+Real addons compile and many load, but traces, physics, body groups and drawing still raise explicit errors.
 
 ## Getting started
 

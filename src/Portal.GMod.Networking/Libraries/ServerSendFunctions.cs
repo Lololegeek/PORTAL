@@ -3,6 +3,7 @@ using Portal.GMod.Entities.Management;
 using Portal.GMod.Entities.Model;
 using Portal.GMod.Networking.Messages;
 using Portal.GMod.Networking.Transport;
+using Portal.GMod.Networking.UserMessages;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Networking.Libraries;
@@ -36,12 +37,20 @@ internal sealed class ServerSendFunctions(
             });
     }
 
-    /// <summary>Gets a player, or the players of a table. Other values in the table are ignored.</summary>
+    /// <summary>
+    /// Gets a player, the players of a <c>CRecipientFilter</c>, or the players of a table. Other values in the table are
+    /// ignored.
+    /// </summary>
     private static IEnumerable<GamePlayer> GetPlayers(HostCallArguments arguments)
     {
         if (EntityLibrary.FindPlayer(arguments[0]) is { } player)
         {
             return [player];
+        }
+
+        if (RecipientFilterType.Find(arguments[0]) is { } filter)
+        {
+            return filter.Players.ToArray();
         }
 
         return arguments[0].TryGetTable(out var table)
@@ -50,6 +59,6 @@ internal sealed class ServerSendFunctions(
                 .OfType<GamePlayer>()
                 .Distinct()
                 .OrderBy(recipient => recipient.Index)
-            : throw arguments.BadArgument(0, "Player or table");
+            : throw arguments.BadArgument(0, "Player, CRecipientFilter or table");
     }
 }

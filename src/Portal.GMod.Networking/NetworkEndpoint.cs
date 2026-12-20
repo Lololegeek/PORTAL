@@ -2,6 +2,7 @@ using Portal.GMod.Entities.Model;
 using Portal.GMod.Hooks;
 using Portal.GMod.Networking.Messages;
 using Portal.GMod.Networking.Transport;
+using Portal.GMod.Networking.UserMessages;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Networking;
@@ -11,11 +12,13 @@ public sealed class NetworkEndpoint
 {
     private readonly MessageState _state;
     private readonly EngineEvents _events;
+    private readonly UserMessageReaderType? _userMessages;
 
-    internal NetworkEndpoint(MessageState state, EngineEvents events)
+    internal NetworkEndpoint(MessageState state, EngineEvents events, UserMessageReaderType? userMessages)
     {
         _state = state;
         _events = events;
+        _userMessages = userMessages;
     }
 
     /// <summary>Processes a message. Call it while the runtime executes. Lua errors are reported.</summary>
@@ -24,6 +27,18 @@ public sealed class NetworkEndpoint
     public void Receive(NetworkMessage message, GamePlayer? sender = null)
     {
         ArgumentNullException.ThrowIfNull(message);
+        if (message.Channel == NetworkChannel.UserMessage)
+        {
+            // Only a server sends user messages.
+            if (sender is not null || _userMessages is null)
+            {
+                throw new ArgumentException("Only a client receives user messages.", nameof(message));
+            }
+
+            _userMessages.Receive(message);
+            return;
+        }
+
         _state.Reader = new BitReader(message.Data, message.BitCount);
         try
         {

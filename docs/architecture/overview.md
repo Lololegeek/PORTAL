@@ -16,6 +16,8 @@
 | `Portal.GMod.Entities` | Entities, scripted classes, players, teams, network variables, and the interfaces of the game behind them |
 | `Portal.GMod.Networking` | The `net` library, message names, and the transport between a server and its clients |
 | `Portal.GMod.Gamemodes` | Gamemodes, the files of entities and weapons, and the start of a server |
+| `Portal.GMod.Commands` | ConVars, `concommand`, `cvars`, and the command line and console of a simulated server |
+| `Portal.GMod.Database` | The `sql` library and `PData` over an in-memory SQLite database, with an authorizer that refuses `ATTACH` and `PRAGMA` |
 | `Portal.GMod.Utilities` | `Color`, `list`, `baseclass`, `bit`, console functions, additions to `string`, `table` and `math` |
 | `Portal.GMod.API` | Assembles the compatibility layer; API catalog, realms, `IsValid`, `include`, unsupported functions |
 | `Portal.Core` | Use cases: run a script, simulate a server with its clients, start a server directory, run a directory of tests, check the installation |

@@ -11,6 +11,13 @@ internal static class EntityKind
 
     public static bool IsRagdoll(string className) => className == "prop_ragdoll";
 
+    /// <summary>
+    /// The classes of the Source SDK that derive from its constraint class. The wiki notes that <c>phys_spring</c>,
+    /// <c>phys_slideconstraint</c>, <c>phys_torque</c> and <c>logic_collision_pair</c> are not among them.
+    /// </summary>
+    public static bool IsConstraint(string className) => className is "phys_constraint" or "phys_hinge"
+        or "phys_ballsocket" or "phys_ragdollconstraint" or "phys_lengthconstraint" or "phys_pulleyconstraint";
+
     private static bool HasPrefix(string className, string prefix) =>
         className.StartsWith(prefix, StringComparison.Ordinal);
 }

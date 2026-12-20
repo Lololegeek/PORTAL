@@ -16,6 +16,9 @@ public sealed class SimulatedWorld : IWorld
     public bool IsDedicated => true;
 
     /// <inheritdoc />
+    public bool IsMounted(string game) => false;
+
+    /// <inheritdoc />
     public IEntityBody CreateBody(string className) => new SimulatedBody();
 
     /// <inheritdoc />

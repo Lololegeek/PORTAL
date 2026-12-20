@@ -15,6 +15,7 @@ public sealed class PlayerManager
     private const int MaxUserId = 32766;
     private const int DefaultHealth = 100;
     private const string DefaultModel = "models/player.mdl";
+    private const string ViewModelClass = "predicted_viewmodel";
 
     private readonly IWorld _world;
     private readonly EntityManager _entities;
@@ -123,7 +124,14 @@ public sealed class PlayerManager
     public void Disconnect(GamePlayer player)
     {
         ArgumentNullException.ThrowIfNull(player);
-        _entities.ScheduleRemoval(player, () => Fire("PlayerDisconnected", player.Value));
+        _entities.ScheduleRemoval(player, () =>
+        {
+            Fire("PlayerDisconnected", player.Value);
+            foreach (var viewModel in player.ViewModels.OfType<GameEntity>().Where(entity => !entity.IsRemoved))
+            {
+                _entities.RemoveTree(viewModel);
+            }
+        });
     }
 
     /// <summary>Spawns a player, or spawns it again.</summary>
@@ -136,6 +144,8 @@ public sealed class PlayerManager
         player.MaxHealth = DefaultHealth;
         player.Armor = 0;
         player.Body.Spawn();
+        CreateViewModels(player);
+        MoveToSpawnPoint(player);
         Fire("PlayerSpawn", player.Value, ScriptValue.FromBoolean(false));
     }
 
@@ -178,7 +188,48 @@ public sealed class PlayerManager
         var player = _entities.CreatePlayer(index, userId, profile);
         player.Body.Model = DefaultModel;
         player.Team = UnassignedTeam;
+
+        // MOVETYPE_WALK.
+        player.RenderState.MoveType = 2;
         return player;
+    }
+
+    /// <summary>Gives the player the view models that the wiki documents, once.</summary>
+    private void CreateViewModels(GamePlayer player)
+    {
+        if (!_isServer)
+        {
+            return;
+        }
+
+        for (var i = 0; i < player.ViewModels.Length; i++)
+        {
+            if (player.ViewModels[i] is { IsRemoved: false })
+            {
+                continue;
+            }
+
+            player.ViewModels[i] = _entities.Create(ViewModelClass);
+            if (player.ViewModels[i] is { } viewModel)
+            {
+                viewModel.Owner = player;
+            }
+        }
+    }
+
+    /// <summary>Places the player where the gamemode chooses, facing the same way as the spawn point.</summary>
+    private void MoveToSpawnPoint(GamePlayer player)
+    {
+        if (!_isServer
+            || EntityLibrary.FindEntity(_events.Fire("PlayerSelectSpawn", player.Value, ScriptValue.FromBoolean(false)))
+                is not { } spot)
+        {
+            return;
+        }
+
+        var place = spot.WorldTransform;
+        player.EyeAngles = place.Angles;
+        player.MoveTo(place with { Angles = new System.Numerics.Vector3(0, place.Angles.Y, 0) });
     }
 
     /// <summary>Runs one of the hooks that only exist on the server.</summary>

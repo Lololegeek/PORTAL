@@ -2,6 +2,7 @@ using Portal.GMod.API;
 using Portal.GMod.API.Modules;
 using Portal.GMod.Entities.Worlds;
 using Portal.GMod.Files.Mounts;
+using Portal.GMod.Gamemodes;
 using Portal.GMod.Networking;
 using Portal.GMod.Networking.Transport;
 using Portal.Runtime.Abstractions;
@@ -21,6 +22,7 @@ internal sealed class SimulatedMachine : IDisposable
     /// <param name="realm">The side scripts run on.</param>
     /// <param name="luaFiles">The files that scripts can read.</param>
     /// <param name="transport">The connection to the other side.</param>
+    /// <param name="gamemodes">The gamemodes of the server.</param>
     /// <param name="strings">The message names of the server, or <see langword="null"/> to start a new list.</param>
     public SimulatedMachine(
         ILuaRuntimeFactory runtimeFactory,
@@ -28,6 +30,7 @@ internal sealed class SimulatedMachine : IDisposable
         ScriptRealm realm,
         IFileMount luaFiles,
         INetworkTransport transport,
+        IReadOnlyList<GamemodeInfo> gamemodes,
         NetworkStringTable? strings = null)
     {
         _request = request;
@@ -44,6 +47,7 @@ internal sealed class SimulatedMachine : IDisposable
             DataFiles = dataDirectory is null ? new MemoryFileMount() : new WritableDirectoryMount(dataDirectory),
             NetworkTransport = transport,
             NetworkStrings = strings ?? new NetworkStringTable(),
+            InstalledGamemodes = gamemodes,
         });
         _runtime = runtimeFactory.Create(Environment.CreateRuntimeOptions(request.Limits));
     }

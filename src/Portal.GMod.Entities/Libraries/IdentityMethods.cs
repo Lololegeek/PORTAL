@@ -22,6 +22,9 @@ internal sealed class IdentityMethods(EntityTypes types) : ILuaLibrary
             "GetTable",
             entity => entity is null ? ScriptValue.Nil : ScriptValue.FromTable(entity.Fields));
 
+        types.AddServerMethod(
+            "IsConstraint",
+            (entity, _) => [ScriptValue.FromBoolean(EntityKind.IsConstraint(entity.ClassName))]);
         types.AddMethod("GetClass", (entity, _) => [ScriptValue.FromText(entity.ClassName)]);
         types.AddMethod("GetCreationID", (entity, _) => [ScriptValue.FromNumber(entity.CreationId)]);
         types.AddMethod(

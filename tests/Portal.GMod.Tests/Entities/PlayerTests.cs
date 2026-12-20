@@ -15,7 +15,7 @@ public sealed class PlayerTests
         fixture.Run(
             """
             hook.Add("PlayerConnect", "log", function(name, ip) print("connect", name, ip, player.GetCount()) end)
-            hook.Add("OnEntityCreated", "log", function(ent) print("created", ent) end)
+            hook.Add("OnEntityCreated", "log", function(ent) if ent:GetClass() ~= "predicted_viewmodel" then print("created", ent) end end)
             hook.Add("PlayerAuthed", "log", function(ply, id, unique) print("authed", id, type(unique)) end)
             hook.Add("PlayerInitialSpawn", "log", function(ply) print("initial", ply:Alive(), ply:Team()) end)
             hook.Add("PlayerSpawn", "log", function(ply) print("spawn", ply:Alive(), ply:Health()) end)
@@ -94,9 +94,9 @@ public sealed class PlayerTests
         using var fixture = new GModFixture(new() { World = new SimulatedWorld { MaxPlayers = 2 } });
 
         var output = fixture.Run(
-            "for i = 1, 3 do print(player.CreateNextBot('Bot' .. i)) end print(ents.Create('a'))").ThrowIfFailed().Output;
+            "for i = 1, 3 do print(player.CreateNextBot('Bot' .. i)) end print(ents.Create('a'):GetClass())").ThrowIfFailed().Output;
 
-        Assert.Equal(["Player [1][Bot1]", "Player [2][Bot2]", "[NULL Entity]", "Entity [3][a]"], output);
+        Assert.Equal(["Player [1][Bot1]", "Player [2][Bot2]", "[NULL Entity]", "a"], output);
     }
 
     [Fact]
@@ -124,7 +124,7 @@ public sealed class PlayerTests
         var output = GModFixture.Output(
             """
             hook.Add("PlayerDisconnected", "log", function(ply) print("left", ply:Nick()) end)
-            hook.Add("EntityRemoved", "log", function(ent) print("removed", ent) end)
+            hook.Add("EntityRemoved", "log", function(ent) if ent:GetClass() ~= "predicted_viewmodel" then print("removed", ent) end end)
             local ply = player.CreateNextBot("Bob")
             ply:Kick("bye")
             print(IsValid(ply))

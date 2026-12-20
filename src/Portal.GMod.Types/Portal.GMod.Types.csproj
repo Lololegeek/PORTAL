@@ -2,4 +2,7 @@
   <ItemGroup>
     <ProjectReference Include="../Portal.Runtime.Abstractions/Portal.Runtime.Abstractions.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Enums/enums.txt" LogicalName="enums.txt" />
+  </ItemGroup>
 </Project>

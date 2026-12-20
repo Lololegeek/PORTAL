@@ -12,6 +12,9 @@ public sealed class GamePlayer : GameEntity
     /// <summary>The height of the eyes of a standing player.</summary>
     private static readonly Vector3 _viewOffset = new(0, 0, 64);
 
+    private GameEntity? _observerTarget;
+    private GameEntity? _hands;
+
     internal GamePlayer(
         int index,
         int creationId,
@@ -49,6 +52,55 @@ public sealed class GamePlayer : GameEntity
 
     /// <summary>The armor of an undamaged player.</summary>
     public int MaxArmor { get; set; } = 100;
+
+    /// <summary>How fast the player moves.</summary>
+    public PlayerMovement Movement { get; } = new();
+
+    /// <summary>The weapons and the ammunition.</summary>
+    public PlayerInventory Inventory { get; } = new();
+
+    /// <summary>
+    /// The console variables that the client shares with the server (<c>FCVAR_USERINFO</c>), by name. A host fills it.
+    /// </summary>
+    public Dictionary<string, string> UserInfo { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The player class chosen by <c>player_manager</c>, as a number.</summary>
+    public int ClassId { get; set; }
+
+    /// <summary>The <c>OBS_MODE_*</c> constant: 0 when the player plays.</summary>
+    public int ObserverMode { get; set; }
+
+    /// <summary>The entity the player watches.</summary>
+    public GameEntity? ObserverTarget
+    {
+        get => _observerTarget is { IsRemoved: false } ? _observerTarget : null;
+        set => _observerTarget = value;
+    }
+
+    /// <summary>The entity that shows the hands in first person.</summary>
+    public GameEntity? Hands
+    {
+        get => _hands is { IsRemoved: false } ? _hands : null;
+        set => _hands = value;
+    }
+
+    /// <summary>The entities that show the weapon in first person. The server creates three at the first spawn.</summary>
+    internal GameEntity?[] ViewModels { get; } = new GameEntity?[3];
+
+    /// <summary>The color of the player model, with components from 0 to 1.</summary>
+    public Vector3 PlayerColor { get; set; } = Vector3.One;
+
+    /// <summary>The color of the weapons, with components from 0 to 1.</summary>
+    public Vector3 WeaponColor { get; set; } = Vector3.One;
+
+    /// <summary>Whether other players see the weapon in the hands of the player.</summary>
+    public bool DrawsWorldModel { get; set; } = true;
+
+    /// <summary>Whether the player sees the weapon in first person.</summary>
+    public bool DrawsViewModel { get; set; } = true;
+
+    /// <summary>Whether the crosshair is shown.</summary>
+    public bool IsCrosshairEnabled { get; set; } = true;
 
     /// <summary>The pitch, yaw and roll of the view.</summary>
     public Vector3 EyeAngles { get; set; }

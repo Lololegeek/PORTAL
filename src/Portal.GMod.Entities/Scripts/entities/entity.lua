@@ -64,6 +64,10 @@ if SERVER then
         return tonumber(self:GetKeyValues().spawnflags) || 0
     end
 
+    function entityMeta:HasSpawnFlags(flags)
+        return bit.band(self:GetSpawnFlags(), flags) == flags
+    end
+
     function entityMeta:SetSpawnFlags(flags)
         self:SetKeyValue("spawnflags", flags)
     end

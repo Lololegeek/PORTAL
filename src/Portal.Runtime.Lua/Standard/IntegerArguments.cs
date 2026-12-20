@@ -36,8 +36,6 @@ internal static class IntegerArguments
 
             return TableLibrary.Instance.Insert(context, token);
         });
-
-        Wrap(environment["math"].Read<LuaTable>(), "random", MathematicsLibrary.Instance.Random, 0, 1);
     }
 
     private static void Wrap(LuaTable library, string name, EngineFunction function, int first, int last) =>

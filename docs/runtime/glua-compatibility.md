@@ -32,7 +32,8 @@ syntax only: most of these files call functions that PORTAL does not provide.
 
 - `setfenv`, `getfenv`, `module`, `package` and `loadstring` do not exist.
 - `goto` is a keyword. LuaJIT also accepts it as a name.
-- The `jit` and `debug` libraries are missing.
+- The `jit` library is missing. `debug` has only `getinfo` and `traceback`; `getinfo` drops `func` and `activelines`.
+- `math.random` follows LuaJIT: its bounds keep their fraction, and it is seeded with `math.randomseed`.
 - The `..` operator writes numbers with up to 17 digits, where Garry's Mod writes 14: `0.1 + 0.2 .. ""` gives
   `0.30000000000000004` instead of `0.3`. It is part of the engine. `tostring`, `print`, `string.format` and
   `table.concat` give the same text as Garry's Mod.
@@ -164,15 +165,28 @@ Differences:
 
 ### DarkRP
 
-In December 2026, PORTAL found and loaded the files of DarkRP 2.7.0 and of the gamemodes it derives from, `sandbox` and
-`base`. DarkRP starts without its features: 45 files stop at a missing function. The main reasons are:
+DarkRP 2.7.0 loads on a real server directory, with its `base` and `sandbox` gamemodes, from the command line:
 
-- `libraries/interfaceloader.lua` calls `module("DarkRP", package.seeall)`. The gamemode stops there, so the `DarkRP`
-  table does not exist and 14 entities and weapons fail.
-- `Sound`, `Model` and `Material` do not exist, which stops 19 more files.
-- The `ACT_` constants, `numpad`, `cvars`, `cleanup` and `GetConVarString` do not exist.
+```
+dotnet run --project src/Portal.CLI -- runtime server <server>/garrysmod --gamemode darkrp --player Al --advance 5 --script probe.lua
+```
 
-With `--clients`, the client side stops for similar reasons: `module`, `killicon`, `Model` and console variables.
+With that run, `Al` joins as team 1 "Habitant" with 3500 money and the walk and run speeds of the job. The gamemode
+spawns its six starting weapons, the map entities come from the BSP of the server, and the addons `darkrpmodification`
+and `rive` load. `--clients` also runs the client side; it stops at the drawing functions, which raise an explicit
+error (see below).
+
+Still missing, each raising an explicit compatibility error:
+
+- `util.PointContents` and `util.TraceLine`, which need the world geometry. DarkRP uses the first to place players and
+  `rive` uses the second for its world checks.
+- `Entity:GetSolid`, `Entity:GetInternalVariable` (the sky entities), `Entity:LookupSequence`, and
+  `Entity:GetNumBodyGroups` (the body groups of a model).
+- `Player:EnterVehicle`, and every drawing, panel and input function on the client (`surface`, `vgui`, `render`, `cam`,
+  `derma`, `gui`, `input`, `mesh`, `CreateMaterial`).
+
+The `rive` self test does not finish yet: its checks on NPCs, weapons and vehicles fail, and it stops at a missing
+NPC that needs the traces above. It is not counted as passing.
 
 ## Network messages
 

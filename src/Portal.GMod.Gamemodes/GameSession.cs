@@ -4,10 +4,11 @@ using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Gamemodes;
 
-/// <summary>Starts a game the way Garry's Mod does: autorun files, gamemode, weapons, entities, then events.</summary>
+/// <summary>Starts a game the way Garry's Mod does: modules, autorun files, gamemode, weapons, entities, then events.</summary>
 public sealed class GameSession
 {
     private readonly IScriptFiles _files;
+    private readonly OfficialModules _modules;
     private readonly GamemodeLoader _gamemodes;
     private readonly ScriptedClassLoader _classes;
     private readonly EngineEvents _events;
@@ -24,6 +25,7 @@ public sealed class GameSession
         ScriptRealm realm)
     {
         _files = files;
+        _modules = new OfficialModules(files, events, realm);
         _gamemodes = gamemodes;
         _classes = classes;
         _events = events;
@@ -51,6 +53,7 @@ public sealed class GameSession
         }
 
         IsStarted = true;
+        _modules.Load(_context!);
         _gamemodes.Load(GamemodeLoader.BaseName);
         RunAutorunFiles("autorun");
         RunAutorunFiles(_autorunDirectory);

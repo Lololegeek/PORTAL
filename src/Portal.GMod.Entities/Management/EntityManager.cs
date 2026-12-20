@@ -155,7 +155,9 @@ public sealed class EntityManager
     private T Add<T>(T entity, ScriptedClass? definition = null)
         where T : GameEntity
     {
-        _types.Bind(entity);
+        var isWeapon = definition?.Kind == ScriptedKind.Weapon || EntityKind.IsWeapon(entity.ClassName);
+        entity.IsWeaponObject = isWeapon;
+        _types.Bind(entity, isWeapon);
         _registry.Add(entity);
         if (definition is not null)
         {
@@ -209,6 +211,10 @@ public sealed class EntityManager
         _registry.Remove(entity);
         entity.Reference.Clear();
         entity.Body.Destroy();
+        foreach (var other in entity.DeletedWithThis.Where(other => !other.IsRemoved && other is not GamePlayer).ToArray())
+        {
+            RemoveTree(other);
+        }
     }
 
     private IEntityBody CreateRequiredBody(string className) => _world.CreateBody(className)

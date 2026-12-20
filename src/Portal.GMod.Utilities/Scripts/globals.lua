@@ -27,13 +27,6 @@ function IsTableOfEntitiesValid(entities)
     return true
 end
 
-FORCE_STRING = 1
-FORCE_NUMBER = 2
-FORCE_BOOL = 3
-FORCE_ANGLE = 4
-FORCE_COLOR = 5
-FORCE_VECTOR = 6
-
 local converters = {
     [FORCE_STRING] = tostring,
     [FORCE_NUMBER] = function(value) return tonumber(value) end,

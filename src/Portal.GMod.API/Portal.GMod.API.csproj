@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <EmbeddedResource Include="../../compatibility/gmod-api/catalog.json" LogicalName="gmod-api-catalog.json" />
+    <ProjectReference Include="../Portal.GMod.Commands/Portal.GMod.Commands.csproj" />
+    <ProjectReference Include="../Portal.GMod.Database/Portal.GMod.Database.csproj" />
     <ProjectReference Include="../Portal.GMod.Entities/Portal.GMod.Entities.csproj" />
     <ProjectReference Include="../Portal.GMod.Files/Portal.GMod.Files.csproj" />
     <ProjectReference Include="../Portal.GMod.Gamemodes/Portal.GMod.Gamemodes.csproj" />

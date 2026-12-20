@@ -20,6 +20,15 @@ public sealed class ApiCatalogTests
             AllowSimulation = true,
         });
 
+        if (name.EndsWith(".*", StringComparison.Ordinal))
+        {
+            // A whole library: any member it lacks must raise the compatibility error.
+            var library = name[..^2];
+            var probe = fixture.Run($"local f = {library}.PortalProbe f()").Error;
+            Assert.Equal(LuaErrorKind.UnsupportedApi, probe?.Kind);
+            return;
+        }
+
         var expression = name.Split(':') is [var type, var method] ? $"FindMetaTable('{type}').{method}" : name;
         Assert.Equal(["function"], fixture.Run($"print(type({expression}))").Output);
         var error = fixture.Run($"local f = {expression} f()").Error;

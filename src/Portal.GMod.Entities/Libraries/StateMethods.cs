@@ -1,11 +1,11 @@
+using Portal.GMod.Entities.Management;
 using Portal.GMod.Entities.Model;
-using Portal.GMod.Entities.Scripting;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Entities.Libraries;
 
 /// <summary>Provides the methods about the health, the owner, the names and the flags of an entity.</summary>
-internal sealed class StateMethods(EntityTypes types, ScriptedEntities scripts) : ILuaLibrary
+internal sealed class StateMethods(EntityTypes types, KeyValueWriter keyValues) : ILuaLibrary
 {
     public void Install(ILuaExecutionContext context)
     {
@@ -44,22 +44,7 @@ internal sealed class StateMethods(EntityTypes types, ScriptedEntities scripts) 
 
         types.AddMethod("SetKeyValue", (entity, arguments) =>
         {
-            var key = arguments.GetString(1);
-            var value = arguments.GetString(2);
-            ScriptValue[] pair = [ScriptValue.FromByteString(key), ScriptValue.FromByteString(value)];
-            if (scripts.Call(entity, "KeyValue", pair).IsTruthy)
-            {
-                // The entity handled the value itself.
-                return [];
-            }
-
-            scripts.Call(entity, "SetNetworkKeyValue", pair);
-            entity.KeyValues[key] = pair[1];
-            if (key.Equals("targetname", StringComparison.OrdinalIgnoreCase))
-            {
-                entity.TargetName = value;
-            }
-
+            keyValues.Write(entity, arguments.GetString(1), arguments.GetString(2));
             return [];
         });
         types.AddServerMethod("GetKeyValues", (entity, _) =>

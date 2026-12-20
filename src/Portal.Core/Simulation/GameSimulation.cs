@@ -1,6 +1,8 @@
+using Portal.Core.Maps;
 using Portal.Core.Servers;
 using Portal.GMod.Entities.Model;
 using Portal.GMod.Files.Mounts;
+using Portal.GMod.Gamemodes;
 using Portal.GMod.Networking;
 using Portal.Runtime.Abstractions;
 using Portal.Runtime.Sandbox;
@@ -21,6 +23,7 @@ internal sealed class GameSimulation : IDisposable
     private readonly NetworkStringTable _strings = new();
     private readonly SimulatedMachine _host;
     private readonly List<SimulatedClient> _clients = [];
+    private readonly IReadOnlyList<GamemodeInfo> _gamemodes;
 
     /// <summary>Creates a simulation.</summary>
     /// <param name="runtimeFactory">Creates the Lua states.</param>
@@ -36,10 +39,11 @@ internal sealed class GameSimulation : IDisposable
         _request = request;
         _log = new SimulationLog(request.Limits);
         _luaFiles = CreateLuaMount(request);
+        _gamemodes = request.Server is { } server ? GamemodeManifests.Read(server.Directory) : [];
         var transport = request.SimulateClients
             ? _network.ServerSide
             : new GMod.Networking.Transport.DisconnectedTransport();
-        _host = new SimulatedMachine(runtimeFactory, request, request.Realm, _luaFiles, transport, _strings);
+        _host = new SimulatedMachine(runtimeFactory, request, request.Realm, _luaFiles, transport, _gamemodes, _strings);
     }
 
     /// <summary>Runs everything. Call it once.</summary>
@@ -47,12 +51,21 @@ internal sealed class GameSimulation : IDisposable
     {
         if (_request.Server is { } server)
         {
-            _log.Add(_host.Execute(() => _host.Environment.Game.Start(server.Gamemode)));
+            var map = ReadMap(server);
+            _log.Add(_host.Execute(() => _host.Environment.Game.Start(
+                server.Gamemode,
+                () => _host.Environment.LoadMap(map))));
         }
 
         if (_log.CanContinue)
         {
             _log.Add(_host.RunScript());
+        }
+
+        // A server runs before anyone can join it: what the game delays to its first tick happens first.
+        if (_log.CanContinue && _request.Server is not null)
+        {
+            _log.Add(_host.Execute(() => _host.Environment.Timers.Advance(_host.Environment.Timers.TickInterval.TotalSeconds)));
         }
 
         for (var i = 0; i < _request.Players.Count && _log.CanContinue; i++)
@@ -81,6 +94,27 @@ internal sealed class GameSimulation : IDisposable
         { IncludeRoot: { } root } => new DirectoryFileMount(root, ".lua"),
         _ => new EmptyFileMount(),
     };
+
+    /// <summary>Reads the entities of the map, if the server has it. Without them, the map is empty.</summary>
+    private IReadOnlyList<MapEntity> ReadMap(ServerRequest server)
+    {
+        var mapName = _host.Environment.MapName;
+        if (ServerDirectory.FindMap(server.Directory, mapName) is not { } path)
+        {
+            _log.Warn($"the server does not have the map '{mapName}': it has no entities");
+            return [];
+        }
+
+        try
+        {
+            return BspEntityReader.Read(path);
+        }
+        catch (Exception exception) when (exception is InvalidDataException or IOException)
+        {
+            _log.Warn($"the entities of the map '{mapName}' cannot be read: {exception.Message}");
+            return [];
+        }
+    }
 
     private void Connect(PlayerProfile profile) => _log.Add(_host.Execute(() =>
     {
@@ -149,6 +183,7 @@ internal sealed class GameSimulation : IDisposable
                 ScriptRealm.Client,
                 _luaFiles,
                 _network.CreateClientSide(player),
+                _gamemodes,
                 _strings);
             var client = new SimulatedClient(player, machine, _log);
             _clients.Add(client);

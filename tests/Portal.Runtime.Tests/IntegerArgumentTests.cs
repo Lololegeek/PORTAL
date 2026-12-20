@@ -14,9 +14,18 @@ public sealed class IntegerArgumentTests
     [InlineData("table.remove({ 1, 2, 3 }, 1.5)", "1")]
     [InlineData("unpack({ 1, 2, 3 }, 1.5, 2.5)", "1\t2")]
     [InlineData("table.concat({ 1, 2, 3 }, ',', 1.5, 2.5)", "1,2")]
-    [InlineData("math.random(1, 1.5), math.random(1.5)", "1\t1")]
     public void Fraction_is_dropped(string expression, string expected) =>
         Assert.Equal([expected], RuntimeFixture.Run($"print({expression})").ThrowIfFailed().Output);
+
+    /// <summary>
+    /// Like LuaJIT, the bounds of math.random keep their fraction: the formula gives floor(r * (high - low + 1)) + low,
+    /// so math.random(1.5) can return 2.
+    /// </summary>
+    [Fact]
+    public void Random_bounds_keep_their_fraction() =>
+        Assert.Equal(["true\ttrue"], RuntimeFixture.Run(
+            "local r = math.random(1, 1.5) local s = math.random(1.5) print(r >= 1 and r <= 2, s >= 1 and s <= 2)")
+            .ThrowIfFailed().Output);
 
     [Fact]
     public void Insert_only_changes_the_position() =>

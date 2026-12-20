@@ -13,6 +13,7 @@ public class GameEntity
     private readonly List<GameEntity> _children = [];
     private GameEntity? _owner;
     private Transform _local;
+    private WeaponState? _weapon;
 
     internal GameEntity(int index, int creationId, TimeSpan creationTime, string className, IEntityBody body)
     {
@@ -51,6 +52,12 @@ public class GameEntity
     /// <summary>Whether the entity will be removed on the next tick.</summary>
     public bool IsMarkedForDeletion => Flags.HasFlag(EntityFlags.KillMe);
 
+    /// <summary>The order of the entity in the map file, or -1 if the map did not create it.</summary>
+    public int MapCreationId { get; internal set; } = -1;
+
+    /// <summary>The virtual time at which the fire set by <c>Ignite</c> goes out.</summary>
+    public TimeSpan BurnsUntil { get; set; }
+
     /// <summary>The health.</summary>
     public int Health { get; set; }
 
@@ -84,6 +91,12 @@ public class GameEntity
 
     internal ScriptedKind ScriptedKind { get; set; }
 
+    /// <summary>Whether scripts see the entity as a <c>Weapon</c>.</summary>
+    internal bool IsWeaponObject { get; set; }
+
+    /// <summary>The state of a weapon, created on first use.</summary>
+    internal WeaponState Weapon => _weapon ??= new WeaponState();
+
     /// <summary>Whether a scripted entity was initialized.</summary>
     internal bool HasSpawned { get; set; }
 
@@ -92,6 +105,9 @@ public class GameEntity
     internal EntityReference Reference { get; }
 
     internal EntityFlags Flags { get; set; }
+
+    /// <summary>The engine flags (<c>EFL_*</c>) that scripts set.</summary>
+    internal int EngineFlags { get; set; }
 
     /// <summary>The name that other entities of the map use to refer to this one, as a byte string.</summary>
     internal string TargetName { get; set; } = string.Empty;
@@ -102,6 +118,12 @@ public class GameEntity
     internal Dictionary<string, ScriptValue> KeyValues { get; } = new(StringComparer.OrdinalIgnoreCase);
 
     internal List<RemovalCallback> RemovalCallbacks { get; } = [];
+
+    /// <summary>The engine state that scripts set and read back.</summary>
+    internal EntityRenderState RenderState { get; } = new();
+
+    /// <summary>The entities removed with this one (<c>DeleteOnRemove</c>).</summary>
+    internal List<GameEntity> DeletedWithThis { get; } = [];
 
     internal NetworkVariables NetworkVariables { get; } = new();
 

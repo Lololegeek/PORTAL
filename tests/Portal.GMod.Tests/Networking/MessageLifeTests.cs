@@ -115,8 +115,8 @@ public sealed class MessageLifeTests
     [Theory]
     [InlineData("net.Start('unknown')", "unpooled message name 'unknown'")]
     [InlineData("net.WriteBit(true)", "net.WriteBit was called without net.Start")]
-    [InlineData("util.AddNetworkString('a') net.Start('a') net.Send(nil)", "Player or table expected")]
-    [InlineData("util.AddNetworkString('a') net.Start('a') net.Send(ents.Create('prop'))", "Player or table expected")]
+    [InlineData("util.AddNetworkString('a') net.Start('a') net.Send(nil)", "Player, CRecipientFilter or table")]
+    [InlineData("util.AddNetworkString('a') net.Start('a') net.Send(ents.Create('prop'))", "Player, CRecipientFilter or table")]
     public void Misuse_is_an_error(string source, string message)
     {
         using var fixture = new GModFixture();

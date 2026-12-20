@@ -1,5 +1,6 @@
 using Portal.GMod.Entities.Worlds;
 using Portal.GMod.Files.Mounts;
+using Portal.GMod.Gamemodes;
 using Portal.GMod.Networking;
 using Portal.GMod.Networking.Transport;
 using Portal.Runtime.Abstractions;
@@ -35,4 +36,7 @@ public sealed record GModEnvironmentOptions
 
     /// <summary>The data directory of the <c>file</c> library. By default, it is empty and stays in memory.</summary>
     public IWritableFileMount DataFiles { get; init; } = new MemoryFileMount();
+
+    /// <summary>The gamemodes that <c>engine.GetGamemodes</c> lists.</summary>
+    public IReadOnlyList<GamemodeInfo> InstalledGamemodes { get; init; } = [];
 }

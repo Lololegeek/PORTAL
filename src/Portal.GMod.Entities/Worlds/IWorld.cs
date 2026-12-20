@@ -12,6 +12,10 @@ public interface IWorld
     /// <summary>Whether the server has no local player.</summary>
     bool IsDedicated { get; }
 
+    /// <summary>Whether the content of another Source game is available, such as <c>cstrike</c>.</summary>
+    /// <param name="game">The folder name of the game.</param>
+    bool IsMounted(string game);
+
     /// <summary>Creates what represents an entity in the game.</summary>
     /// <param name="className">The entity class. The map is <c>worldspawn</c> and players are <c>player</c>.</param>
     /// <returns>The body, or <see langword="null"/> if the class does not exist.</returns>

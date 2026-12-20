@@ -32,7 +32,7 @@ public sealed class RuntimeServerTests : IDisposable
             ]);
 
         Assert.Equal(
-            new CliResult(0, "money\nscript\trp\nwelcome Al\nprinting\nprinting\n", string.Empty),
+            new CliResult(0, "warning: the server does not have the map 'gm_construct': it has no entities\nmoney\nscript\trp\nwelcome Al\nprinting\nprinting\n", string.Empty),
             result);
     }
 
@@ -52,14 +52,14 @@ public sealed class RuntimeServerTests : IDisposable
             "runtime", "server", _server.FullName, "--gamemode", "rp", "--player", "Al", "--clients");
 
         Assert.Equal(
-            new CliResult(0, "[Al] initialize\tfalse\n[Al] entities\ttrue\n[Al] hi\tPlayer [1][Al]\n", string.Empty),
+            new CliResult(0, "warning: the server does not have the map 'gm_construct': it has no entities\n[Al] initialize\tfalse\n[Al] entities\ttrue\n[Al] hi\tPlayer [1][Al]\n", string.Empty),
             result);
     }
 
     [Fact]
     public async Task Reports_what_fails()
     {
-        Write("gamemodes/rp/gamemode/init.lua", "sql.Query('x')");
+        Write("gamemodes/rp/gamemode/init.lua", "http.Fetch('x')");
 
         var result = await CliRunner.RunAsync("runtime", "server", _server.FullName, "--gamemode", "rp");
 

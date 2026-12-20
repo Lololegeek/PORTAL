@@ -58,9 +58,9 @@ public sealed class TeamTests
             team.SetSpawnPoint(1, "info_red") team.SetClass(1, { "soldier" })
             print(#team.GetSpawnPoints(1), team.GetSpawnPoint(1)[1], team.GetClass(1)[1])
             ents.Create("info_red")
-            print(team.GetSpawnPoints(1)[1])
+            print(team.GetSpawnPoints(1)[1]:GetClass())
             """);
 
-        Assert.Equal(["0\tinfo_red\tsoldier", "Entity [17][info_red]"], output);
+        Assert.Equal(["0\tinfo_red\tsoldier", "info_red"], output);
     }
 }

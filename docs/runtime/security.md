@@ -4,8 +4,8 @@ Imported scripts are untrusted. Two layers contain them.
 
 ## Layer 1: inside the runtime
 
-- **Allowlist.** Only reviewed library members exist. `io`, `debug`, `package`, `require`, `load`, `dofile`,
-  `collectgarbage`, `string.dump` and most of `os` are absent. A test compares the whole global environment with the
+- **Allowlist.** Only reviewed library members exist. `io`, `package`, `load`, `dofile`,
+  `collectgarbage`, `string.dump` and most of `os` are absent. `debug` keeps only `getinfo` and `traceback`. A test compares the whole global environment with the
   reviewed list, so an engine upgrade cannot add a function silently.
 - **Denied platform.** The engine's file system, standard streams, environment variables and exit function are
   replaced by versions that refuse every call, in case a library escapes the allowlist.

@@ -21,6 +21,7 @@ them raises a standard "attempt to call a nil value" error.
 | --- | --- | --- |
 | `AccessorFunc` | Tested | - |
 | `AddCSLuaFile` | Partially implemented | Lists the file for the host. Nothing is sent yet. |
+| `AddConsoleCommand` | Tested | - |
 | `Angle` | Tested | - |
 | `Angle:Add` | Tested | - |
 | `Angle:Div` | Tested | - |
@@ -41,6 +42,53 @@ them raises a standard "attempt to call a nil value" error.
 | `Angle:Up` | Tested | - |
 | `Angle:Zero` | Tested | - |
 | `AngleRand` | Tested | - |
+| `CEffectData:GetAngles` | Tested | - |
+| `CEffectData:GetAttachment` | Tested | - |
+| `CEffectData:GetColor` | Tested | - |
+| `CEffectData:GetDamageType` | Tested | - |
+| `CEffectData:GetEntIndex` | Tested | - |
+| `CEffectData:GetEntity` | Tested | - |
+| `CEffectData:GetFlags` | Tested | - |
+| `CEffectData:GetHitBox` | Tested | - |
+| `CEffectData:GetMagnitude` | Tested | - |
+| `CEffectData:GetMaterialIndex` | Tested | - |
+| `CEffectData:GetNormal` | Tested | - |
+| `CEffectData:GetOrigin` | Tested | - |
+| `CEffectData:GetRadius` | Tested | - |
+| `CEffectData:GetScale` | Tested | - |
+| `CEffectData:GetStart` | Tested | - |
+| `CEffectData:GetSurfaceProp` | Tested | - |
+| `CEffectData:SetAngles` | Tested | - |
+| `CEffectData:SetAttachment` | Tested | - |
+| `CEffectData:SetColor` | Tested | - |
+| `CEffectData:SetDamageType` | Tested | - |
+| `CEffectData:SetEntIndex` | Tested | - |
+| `CEffectData:SetEntity` | Tested | - |
+| `CEffectData:SetFlags` | Tested | - |
+| `CEffectData:SetHitBox` | Tested | - |
+| `CEffectData:SetMagnitude` | Tested | - |
+| `CEffectData:SetMaterialIndex` | Tested | - |
+| `CEffectData:SetNormal` | Tested | - |
+| `CEffectData:SetOrigin` | Tested | - |
+| `CEffectData:SetRadius` | Tested | - |
+| `CEffectData:SetScale` | Tested | - |
+| `CEffectData:SetStart` | Tested | - |
+| `CEffectData:SetSurfaceProp` | Tested | - |
+| `CRecipientFilter:AddAllPlayers` | Tested | - |
+| `CRecipientFilter:AddPAS` | Not started | - |
+| `CRecipientFilter:AddPVS` | Not started | - |
+| `CRecipientFilter:AddPlayer` | Tested | - |
+| `CRecipientFilter:AddPlayers` | Tested | - |
+| `CRecipientFilter:AddRecipientsByTeam` | Tested | - |
+| `CRecipientFilter:GetCount` | Tested | - |
+| `CRecipientFilter:GetPlayers` | Tested | - |
+| `CRecipientFilter:RemoveAllPlayers` | Tested | - |
+| `CRecipientFilter:RemoveMismatchedPlayers` | Tested | - |
+| `CRecipientFilter:RemovePAS` | Not started | - |
+| `CRecipientFilter:RemovePVS` | Not started | - |
+| `CRecipientFilter:RemovePlayer` | Tested | - |
+| `CRecipientFilter:RemovePlayers` | Tested | - |
+| `CRecipientFilter:RemoveRecipientsByTeam` | Tested | - |
 | `Color` | Tested | - |
 | `Color:AddBlackness` | Tested | - |
 | `Color:AddBrightness` | Tested | - |
@@ -74,30 +122,44 @@ them raises a standard "attempt to call a nil value" error.
 | `ColorRand` | Tested | - |
 | `ColorToHSL` | Tested | - |
 | `ColorToHSV` | Tested | - |
-| `CompileString` | Not started | - |
-| `CreateConVar` | Not started | - |
+| `CompileFile` | Tested | - |
+| `CompileString` | Tested | - |
+| `ConVarExists` | Tested | - |
+| `CreateClientConVar` | Tested | Client only. |
+| `CreateConVar` | Tested | - |
+| `CreateMaterial` | Not started | - |
 | `CurTime` | Tested | Virtual clock. |
 | `DeriveGamemode` | Tested | - |
+| `EffectData` | Tested | - |
 | `Either` | Tested | - |
 | `Entity` | Tested | - |
+| `Entity:AddEFlags` | Tested | The engine sets none of its own flags, except EFL_KILLME. |
+| `Entity:AddEffects` | Tested | Kept; the simulated world draws nothing. |
 | `Entity:AddFlags` | Tested | - |
+| `Entity:AddSolidFlags` | Tested | Kept; the simulated world has no collisions. |
 | `Entity:AddSpawnFlags` | Tested | - |
 | `Entity:CallOnRemove` | Tested | - |
-| `Entity:DeleteOnRemove` | Not started | - |
+| `Entity:CreatedByMap` | Tested | - |
+| `Entity:DeleteOnRemove` | Tested | - |
 | `Entity:DispatchTraceAttack` | Not started | - |
+| `Entity:DontDeleteOnRemove` | Tested | - |
 | `Entity:DrawModel` | Not started | - |
-| `Entity:DrawShadow` | Not started | - |
+| `Entity:DrawShadow` | Tested | Kept; the simulated world draws nothing. |
 | `Entity:DropToFloor` | Not started | - |
 | `Entity:EmitSound` | Not started | - |
 | `Entity:EntIndex` | Tested | - |
-| `Entity:Extinguish` | Not started | - |
+| `Entity:Extinguish` | Tested | - |
 | `Entity:EyeAngles` | Tested | - |
 | `Entity:EyePos` | Tested | - |
+| `Entity:FindBodygroupByName` | Not started | - |
 | `Entity:Fire` | Not started | - |
 | `Entity:FollowBone` | Not started | - |
 | `Entity:GetAngles` | Tested | - |
 | `Entity:GetAttachment` | Not started | - |
-| `Entity:GetBodygroup` | Not started | - |
+| `Entity:GetBodyGroups` | Not started | - |
+| `Entity:GetBodygroup` | Partially implemented | The simulated world has no models: any value is kept. |
+| `Entity:GetBodygroupCount` | Not started | - |
+| `Entity:GetBodygroupName` | Not started | - |
 | `Entity:GetBonePosition` | Not started | - |
 | `Entity:GetChildren` | Tested | - |
 | `Entity:GetClass` | Tested | - |
@@ -114,15 +176,18 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:GetDTInt` | Tested | - |
 | `Entity:GetDTString` | Tested | - |
 | `Entity:GetDTVector` | Tested | - |
+| `Entity:GetEFlags` | Tested | The engine sets none of its own flags, except EFL_KILLME. |
+| `Entity:GetEffects` | Tested | Kept; the simulated world draws nothing. |
 | `Entity:GetFlags` | Tested | - |
 | `Entity:GetForward` | Tested | - |
+| `Entity:GetInternalVariable` | Not started | - |
 | `Entity:GetKeyValues` | Tested | - |
 | `Entity:GetLocalAngles` | Tested | - |
 | `Entity:GetLocalPos` | Tested | - |
 | `Entity:GetMaterial` | Tested | - |
 | `Entity:GetMaxHealth` | Tested | - |
 | `Entity:GetModel` | Tested | - |
-| `Entity:GetMoveType` | Not started | - |
+| `Entity:GetMoveType` | Partially implemented | Kept; entities other than players start at MOVETYPE_NONE. |
 | `Entity:GetNW2Angle` | Tested | - |
 | `Entity:GetNW2Bool` | Tested | - |
 | `Entity:GetNW2Entity` | Tested | - |
@@ -144,24 +209,34 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:GetNWVector` | Tested | - |
 | `Entity:GetName` | Tested | - |
 | `Entity:GetNoDraw` | Not started | - |
+| `Entity:GetNumBodyGroups` | Not started | - |
 | `Entity:GetOwner` | Tested | - |
 | `Entity:GetParent` | Tested | - |
 | `Entity:GetPhysicsObject` | Not started | - |
 | `Entity:GetPos` | Tested | - |
+| `Entity:GetRenderFX` | Tested | Kept by the body; the simulated world draws nothing. |
+| `Entity:GetRenderMode` | Tested | Kept by the body; the simulated world draws nothing. |
 | `Entity:GetRight` | Tested | - |
 | `Entity:GetSkin` | Tested | - |
 | `Entity:GetSolid` | Not started | - |
+| `Entity:GetSolidFlags` | Tested | Kept; the simulated world has no collisions. |
 | `Entity:GetSpawnFlags` | Tested | - |
 | `Entity:GetTable` | Tested | - |
 | `Entity:GetUp` | Tested | - |
 | `Entity:GetVar` | Tested | - |
 | `Entity:GetVelocity` | Not started | - |
+| `Entity:HasSpawnFlags` | Tested | - |
 | `Entity:Health` | Tested | - |
-| `Entity:Ignite` | Not started | - |
+| `Entity:Ignite` | Partially implemented | Only the duration is kept: nothing burns and the radius is ignored. |
 | `Entity:InstallDataTable` | Tested | - |
+| `Entity:IsConstraint` | Tested | True for the constraint classes of the Source SDK. |
+| `Entity:IsEFlagSet` | Tested | The engine sets none of its own flags, except EFL_KILLME. |
+| `Entity:IsEffectActive` | Tested | Kept; the simulated world draws nothing. |
 | `Entity:IsFlagSet` | Tested | - |
+| `Entity:IsInWorld` | Partially implemented | Only the bounds of the map are checked, not its walls. |
 | `Entity:IsMarkedForDeletion` | Tested | - |
 | `Entity:IsNPC` | Partially implemented | Decided from the prefix of the class name. |
+| `Entity:IsOnFire` | Tested | - |
 | `Entity:IsPlayer` | Tested | - |
 | `Entity:IsRagdoll` | Partially implemented | Decided from the prefix of the class name. |
 | `Entity:IsScripted` | Tested | - |
@@ -174,6 +249,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:LookupAttachment` | Not started | - |
 | `Entity:LookupBone` | Not started | - |
 | `Entity:LookupSequence` | Not started | - |
+| `Entity:MapCreationID` | Tested | - |
 | `Entity:NextThink` | Partially implemented | Only scripted entities think. |
 | `Entity:OBBCenter` | Not started | - |
 | `Entity:OBBMaxs` | Not started | - |
@@ -182,11 +258,15 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:PhysicsInit` | Not started | - |
 | `Entity:Remove` | Partially implemented | Takes effect on the next tick of the virtual clock. |
 | `Entity:RemoveCallOnRemove` | Tested | - |
+| `Entity:RemoveEFlags` | Tested | The engine sets none of its own flags, except EFL_KILLME. |
+| `Entity:RemoveEffects` | Tested | Kept; the simulated world draws nothing. |
 | `Entity:RemoveFlags` | Tested | - |
+| `Entity:RemoveSolidFlags` | Tested | Kept; the simulated world has no collisions. |
 | `Entity:RemoveSpawnFlags` | Tested | - |
 | `Entity:ResetSequence` | Not started | - |
 | `Entity:SetAngles` | Tested | - |
-| `Entity:SetBodygroup` | Not started | - |
+| `Entity:SetBodyGroups` | Partially implemented | Digits only; the simulated world has no models. |
+| `Entity:SetBodygroup` | Partially implemented | The simulated world has no models: any value is kept. |
 | `Entity:SetCollisionGroup` | Not started | - |
 | `Entity:SetColor` | Tested | - |
 | `Entity:SetColor4Part` | Tested | - |
@@ -207,7 +287,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:SetMaxHealth` | Tested | - |
 | `Entity:SetModel` | Tested | - |
 | `Entity:SetModelScale` | Not started | - |
-| `Entity:SetMoveType` | Not started | - |
+| `Entity:SetMoveType` | Partially implemented | Kept; the simulated world does not move entities. |
 | `Entity:SetNW2Angle` | Tested | - |
 | `Entity:SetNW2Bool` | Tested | - |
 | `Entity:SetNW2Entity` | Tested | - |
@@ -227,13 +307,17 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:SetNWVector` | Tested | - |
 | `Entity:SetName` | Tested | - |
 | `Entity:SetNoDraw` | Not started | - |
+| `Entity:SetNotSolid` | Tested | Sets FSOLID_NOT_SOLID; the simulated world has no collisions. |
 | `Entity:SetOwner` | Tested | - |
 | `Entity:SetParent` | Tested | - |
 | `Entity:SetPos` | Tested | - |
-| `Entity:SetRenderMode` | Not started | - |
+| `Entity:SetRenderFX` | Tested | Kept by the body; the simulated world draws nothing. |
+| `Entity:SetRenderMode` | Tested | Kept by the body; the simulated world draws nothing. |
 | `Entity:SetSkin` | Tested | - |
 | `Entity:SetSolid` | Not started | - |
+| `Entity:SetSolidFlags` | Tested | Kept; the simulated world has no collisions. |
 | `Entity:SetSpawnFlags` | Tested | - |
+| `Entity:SetTransmitWithParent` | Tested | Kept; every entity is sent. |
 | `Entity:SetTrigger` | Not started | - |
 | `Entity:SetUseType` | Not started | - |
 | `Entity:SetVar` | Tested | - |
@@ -282,7 +366,9 @@ them raises a standard "attempt to call a nil value" error.
 | `FindMetaTable` | Partially implemented | Knows `Vector`, `Angle`, `Color` and registered types. |
 | `Format` | Tested | - |
 | `FrameTime` | Tested | Returns the configured tick interval. |
-| `GetConVar` | Not started | - |
+| `GetConVar` | Tested | - |
+| `GetConVarNumber` | Tested | - |
+| `GetConVarString` | Tested | - |
 | `GetGlobal2Angle` | Tested | - |
 | `GetGlobal2Bool` | Tested | - |
 | `GetGlobal2Entity` | Tested | - |
@@ -299,67 +385,97 @@ them raises a standard "attempt to call a nil value" error.
 | `GetGlobalString` | Tested | - |
 | `GetGlobalVar` | Tested | - |
 | `GetGlobalVector` | Tested | - |
+| `GetHostName` | Tested | - |
 | `HSLToColor` | Tested | - |
 | `HSVToColor` | Tested | - |
 | `HWBToColor` | Tested | - |
 | `HexToColor` | Tested | - |
+| `IncludeCS` | Tested | - |
 | `IsColor` | Tested | - |
 | `IsEntity` | Tested | - |
+| `IsMounted` | Tested | No other game is mounted in the simulated world. |
 | `IsTableOfEntitiesValid` | Tested | - |
 | `IsValid` | Tested | - |
 | `Lerp` | Tested | - |
 | `LerpAngle` | Tested | - |
 | `LerpVector` | Tested | - |
+| `LoadPresets` | Not started | - |
 | `LocalPlayer` | Tested | Client only. |
 | `LocalToWorld` | Tested | - |
+| `Material` | Partially implemented | The material only has a name. |
+| `Model` | Tested | Nothing is loaded without a game engine. |
 | `Msg` | Tested | - |
 | `MsgAll` | Not started | - |
 | `MsgC` | Partially implemented | Colors are dropped. |
 | `MsgN` | Tested | - |
+| `Particle` | Tested | Nothing is loaded without a game engine. |
 | `Player` | Tested | - |
 | `Player:AccountID` | Tested | - |
 | `Player:AddDeaths` | Tested | - |
 | `Player:AddFrags` | Tested | - |
 | `Player:Alive` | Tested | - |
+| `Player:AllowFlashlight` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:Armor` | Tested | - |
 | `Player:Ban` | Not started | - |
+| `Player:CanUseFlashlight` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:ChatPrint` | Partially implemented | In the simulated world, the message goes to the script output. |
-| `Player:ConCommand` | Not started | - |
+| `Player:ConCommand` | Tested | - |
+| `Player:CrosshairDisable` | Tested | Kept by the simulated world. |
+| `Player:CrosshairEnable` | Tested | Kept by the simulated world. |
 | `Player:Crouching` | Not started | - |
 | `Player:Deaths` | Tested | - |
+| `Player:DrawViewModel` | Tested | Kept by the simulated world. |
+| `Player:DrawWorldModel` | Tested | Kept by the simulated world. |
 | `Player:DropWeapon` | Not started | - |
 | `Player:EnterVehicle` | Not started | - |
 | `Player:ExitVehicle` | Not started | - |
 | `Player:Frags` | Tested | - |
 | `Player:Freeze` | Tested | - |
-| `Player:GetActiveWeapon` | Not started | - |
+| `Player:GetActiveWeapon` | Tested | - |
 | `Player:GetAimVector` | Tested | - |
-| `Player:GetAmmoCount` | Not started | - |
+| `Player:GetAmmoCount` | Tested | - |
+| `Player:GetAvoidPlayers` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:GetClassID` | Tested | - |
+| `Player:GetCrouchedWalkSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:GetDuckSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:GetEyeTrace` | Not started | - |
 | `Player:GetEyeTraceNoCursor` | Not started | - |
-| `Player:GetInfo` | Not started | - |
-| `Player:GetInfoNum` | Not started | - |
+| `Player:GetHands` | Tested | - |
+| `Player:GetHull` | Tested | - |
+| `Player:GetHullDuck` | Tested | - |
+| `Player:GetInfo` | Tested | Reads the values a host copies into the player. |
+| `Player:GetInfoNum` | Tested | Reads the values a host copies into the player. |
+| `Player:GetJumpPower` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:GetLadderClimbSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:GetMaxArmor` | Tested | - |
+| `Player:GetMaxSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:GetName` | Tested | - |
-| `Player:GetPData` | Not started | - |
+| `Player:GetNoCollideWithTeammates` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:GetObserverMode` | Tested | - |
+| `Player:GetObserverTarget` | Tested | - |
+| `Player:GetPData` | Tested | - |
+| `Player:GetPlayerColor` | Tested | - |
 | `Player:GetRagdollEntity` | Not started | - |
-| `Player:GetRunSpeed` | Not started | - |
+| `Player:GetRunSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:GetShootPos` | Tested | - |
+| `Player:GetSlowWalkSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:GetUnDuckSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:GetUserGroup` | Tested | - |
-| `Player:GetVehicle` | Not started | - |
+| `Player:GetVehicle` | Partially implemented | Always NULL: seating a player needs a game engine. |
 | `Player:GetViewEntity` | Not started | - |
-| `Player:GetViewModel` | Not started | - |
-| `Player:GetWalkSpeed` | Not started | - |
-| `Player:GetWeapon` | Not started | - |
-| `Player:GetWeapons` | Not started | - |
-| `Player:Give` | Not started | - |
-| `Player:GiveAmmo` | Not started | - |
+| `Player:GetViewModel` | Partially implemented | The server creates three predicted_viewmodel entities at the first spawn; on clients they are NULL. |
+| `Player:GetWalkSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:GetWeapon` | Tested | - |
+| `Player:GetWeaponColor` | Tested | - |
+| `Player:GetWeapons` | Tested | - |
+| `Player:Give` | Partially implemented | The weapon is created and equipped; no ammunition is given. |
+| `Player:GiveAmmo` | Partially implemented | Ammunition types are names or numbers, never converted. |
 | `Player:GodDisable` | Tested | - |
 | `Player:GodEnable` | Tested | - |
 | `Player:HasGodMode` | Tested | - |
-| `Player:HasWeapon` | Not started | - |
+| `Player:HasWeapon` | Tested | - |
 | `Player:IPAddress` | Tested | - |
-| `Player:InVehicle` | Not started | - |
+| `Player:InVehicle` | Partially implemented | Always false: seating a player needs a game engine. |
 | `Player:IsAdmin` | Tested | - |
 | `Player:IsBot` | Tested | - |
 | `Player:IsConnected` | Tested | - |
@@ -379,49 +495,70 @@ them raises a standard "attempt to call a nil value" error.
 | `Player:Nick` | Tested | - |
 | `Player:Ping` | Not started | - |
 | `Player:PrintMessage` | Partially implemented | In the simulated world, the message goes to the script output. |
-| `Player:RemoveAllAmmo` | Not started | - |
-| `Player:RemovePData` | Not started | - |
-| `Player:SelectWeapon` | Not started | - |
+| `Player:RemoveAllAmmo` | Tested | - |
+| `Player:RemoveAmmo` | Tested | - |
+| `Player:RemovePData` | Tested | - |
+| `Player:ResetHull` | Tested | - |
+| `Player:SelectWeapon` | Tested | - |
 | `Player:SendLua` | Not started | - |
-| `Player:SetAmmo` | Not started | - |
+| `Player:SetAmmo` | Tested | - |
 | `Player:SetArmor` | Tested | - |
+| `Player:SetAvoidPlayers` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:SetClassID` | Tested | - |
+| `Player:SetCrouchedWalkSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:SetDeaths` | Tested | - |
+| `Player:SetDuckSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:SetEyeAngles` | Tested | - |
 | `Player:SetFrags` | Tested | - |
-| `Player:SetHands` | Not started | - |
-| `Player:SetJumpPower` | Not started | - |
+| `Player:SetHands` | Tested | - |
+| `Player:SetHull` | Tested | - |
+| `Player:SetHullDuck` | Tested | - |
+| `Player:SetJumpPower` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:SetLadderClimbSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:SetMaxArmor` | Tested | - |
-| `Player:SetPData` | Not started | - |
-| `Player:SetRunSpeed` | Not started | - |
+| `Player:SetMaxSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:SetNoCollideWithTeammates` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:SetPData` | Tested | - |
+| `Player:SetPlayerColor` | Tested | - |
+| `Player:SetRunSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:SetSlowWalkSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:SetTeam` | Tested | - |
+| `Player:SetUnDuckSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:SetUserGroup` | Tested | - |
-| `Player:SetWalkSpeed` | Not started | - |
-| `Player:SetupHands` | Not started | - |
-| `Player:Spectate` | Not started | - |
-| `Player:SpectateEntity` | Not started | - |
+| `Player:SetWalkSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:SetWeaponColor` | Tested | - |
+| `Player:SetupHands` | Tested | - |
+| `Player:ShouldDropWeapon` | Tested | Kept by the simulated world; movement is not simulated. |
+| `Player:Spectate` | Tested | - |
+| `Player:SpectateEntity` | Tested | - |
 | `Player:SteamID` | Tested | - |
 | `Player:SteamID64` | Tested | - |
-| `Player:StripAmmo` | Not started | - |
-| `Player:StripWeapon` | Not started | - |
-| `Player:StripWeapons` | Not started | - |
+| `Player:StripAmmo` | Tested | - |
+| `Player:StripWeapon` | Tested | - |
+| `Player:StripWeapons` | Tested | - |
+| `Player:SwitchToDefaultWeapon` | Tested | - |
 | `Player:Team` | Tested | - |
 | `Player:TimeConnected` | Tested | - |
 | `Player:UnLock` | Not started | - |
-| `Player:UnSpectate` | Not started | - |
+| `Player:UnSpectate` | Tested | - |
 | `Player:UniqueID` | Tested | - |
 | `Player:UserID` | Tested | - |
 | `Player:ViewPunch` | Not started | - |
+| `PrecacheParticleSystem` | Tested | Nothing is loaded without a game engine. |
 | `PrintMessage` | Partially implemented | In the simulated world, the message goes to the script output. |
 | `PrintTable` | Tested | - |
 | `RandomPairs` | Tested | - |
 | `RealTime` | Partially implemented | Follows the virtual clock instead of real time. |
-| `RecipientFilter` | Not started | - |
+| `RecipientFilter` | Tested | - |
 | `RegisterMetaTable` | Tested | - |
-| `RunConsoleCommand` | Not started | - |
-| `RunString` | Not started | - |
+| `RunConsoleCommand` | Tested | - |
+| `RunString` | Tested | - |
+| `SQLStr` | Tested | - |
 | `STNDRD` | Tested | - |
 | `SafeRemoveEntity` | Tested | - |
 | `SafeRemoveEntityDelayed` | Tested | - |
+| `SavePresets` | Not started | - |
+| `ServerLog` | Tested | Written to the output; there is no log file. |
 | `SetGlobal2Angle` | Tested | - |
 | `SetGlobal2Bool` | Tested | - |
 | `SetGlobal2Entity` | Tested | - |
@@ -441,6 +578,7 @@ them raises a standard "attempt to call a nil value" error.
 | `SortedPairs` | Tested | - |
 | `SortedPairsByMemberValue` | Tested | - |
 | `SortedPairsByValue` | Tested | - |
+| `Sound` | Tested | Nothing is loaded without a game engine. |
 | `SysTime` | Implemented | Real time since the runtime was created or reset. |
 | `TimedCos` | Tested | - |
 | `TimedSin` | Tested | - |
@@ -481,9 +619,26 @@ them raises a standard "attempt to call a nil value" error.
 | `Vector:WithinAABox` | Tested | - |
 | `Vector:Zero` | Tested | - |
 | `VectorRand` | Tested | - |
+| `Weapon:GetHoldType` | Tested | - |
+| `Weapon:GetNextPrimaryFire` | Tested | - |
+| `Weapon:GetNextSecondaryFire` | Tested | - |
+| `Weapon:SetHoldType` | Tested | Calls SetWeaponHoldType; animations need a game engine. |
+| `Weapon:SetNextPrimaryFire` | Tested | - |
+| `Weapon:SetNextSecondaryFire` | Tested | - |
 | `WorldToLocal` | Tested | - |
 | `baseclass.Get` | Tested | - |
 | `baseclass.Set` | Tested | - |
+| `bf_read:ReadAngle` | Tested | - |
+| `bf_read:ReadBool` | Tested | - |
+| `bf_read:ReadChar` | Tested | - |
+| `bf_read:ReadEntity` | Tested | - |
+| `bf_read:ReadFloat` | Tested | - |
+| `bf_read:ReadLong` | Tested | - |
+| `bf_read:ReadShort` | Tested | - |
+| `bf_read:ReadString` | Tested | - |
+| `bf_read:ReadVector` | Tested | - |
+| `bf_read:ReadVectorNormal` | Tested | - |
+| `bf_read:Reset` | Tested | - |
 | `bit.arshift` | Tested | - |
 | `bit.band` | Tested | - |
 | `bit.bnot` | Tested | - |
@@ -496,8 +651,26 @@ them raises a standard "attempt to call a nil value" error.
 | `bit.rshift` | Tested | - |
 | `bit.tobit` | Tested | - |
 | `bit.tohex` | Tested | - |
-| `concommand.Add` | Not started | - |
+| `cam.*` | Not started | The whole library draws or reads input on a game client. |
+| `concommand.Add` | Tested | - |
+| `concommand.AutoComplete` | Tested | - |
+| `concommand.GetTable` | Tested | - |
+| `concommand.Remove` | Tested | - |
+| `concommand.Run` | Tested | - |
+| `cvars.AddChangeCallback` | Tested | - |
+| `cvars.Bool` | Tested | - |
+| `cvars.GetConVarCallbacks` | Tested | - |
+| `cvars.Number` | Tested | - |
+| `cvars.OnConVarChanged` | Tested | - |
+| `cvars.RemoveChangeCallback` | Tested | - |
+| `cvars.String` | Tested | - |
+| `debug.getinfo` | Partially implemented | The func and activelines fields are left out. |
+| `debug.traceback` | Tested | - |
+| `derma.*` | Not started | The whole library draws or reads input on a game client. |
 | `engine.ActiveGamemode` | Tested | - |
+| `engine.GetGamemodes` | Tested | Read from the description files of the server. |
+| `engine.IsPlayingDemo` | Tested | A simulated client plays no demo. |
+| `engine.IsRecordingDemo` | Tested | A simulated client records no demo. |
 | `ents.Create` | Partially implemented | In the simulated world, every class exists. |
 | `ents.FindAlongRay` | Not started | - |
 | `ents.FindByClass` | Tested | - |
@@ -511,6 +684,7 @@ them raises a standard "attempt to call a nil value" error.
 | `ents.GetAll` | Tested | - |
 | `ents.GetByIndex` | Tested | - |
 | `ents.GetCount` | Tested | - |
+| `ents.GetMapCreatedEntity` | Tested | - |
 | `ents.Iterator` | Tested | - |
 | `file.Append` | Tested | - |
 | `file.AsyncRead` | Not started | - |
@@ -525,8 +699,9 @@ them raises a standard "attempt to call a nil value" error.
 | `file.Size` | Tested | - |
 | `file.Time` | Tested | - |
 | `file.Write` | Tested | - |
+| `game.AddParticles` | Tested | Nothing is loaded without a game engine. |
 | `game.CleanUpMap` | Not started | - |
-| `game.ConsoleCommand` | Not started | - |
+| `game.ConsoleCommand` | Tested | - |
 | `game.GetMap` | Tested | - |
 | `game.GetWorld` | Tested | - |
 | `game.IsDedicated` | Tested | - |
@@ -536,6 +711,7 @@ them raises a standard "attempt to call a nil value" error.
 | `gamemode.Get` | Tested | - |
 | `gamemode.Register` | Tested | - |
 | `gmod.GetGamemode` | Tested | - |
+| `gui.*` | Not started | The whole library draws or reads input on a game client. |
 | `hook.Add` | Tested | - |
 | `hook.Call` | Tested | Hooks run in insertion order. Garry's Mod does not define an order. |
 | `hook.GetTable` | Partially implemented | Returns a copy: changing the table does not change the hooks. |
@@ -544,6 +720,7 @@ them raises a standard "attempt to call a nil value" error.
 | `http.Fetch` | Not started | - |
 | `http.Post` | Not started | - |
 | `include` | Partially implemented | Searches next to the requesting file, then from the include root. |
+| `input.*` | Not started | The whole library draws or reads input on a game client. |
 | `isangle` | Tested | - |
 | `isbool` | Tested | - |
 | `isentity` | Tested | - |
@@ -554,6 +731,8 @@ them raises a standard "attempt to call a nil value" error.
 | `isstring` | Tested | - |
 | `istable` | Tested | - |
 | `isvector` | Tested | - |
+| `language.Add` | Tested | - |
+| `language.GetPhrase` | Partially implemented | Only phrases added by scripts are known. |
 | `list.Add` | Tested | - |
 | `list.Contains` | Tested | - |
 | `list.Get` | Tested | - |
@@ -621,6 +800,8 @@ them raises a standard "attempt to call a nil value" error.
 | `math.ease.OutQuint` | Tested | - |
 | `math.ease.OutSine` | Tested | - |
 | `math.mod` | Tested | - |
+| `mesh.*` | Not started | The whole library draws or reads input on a game client. |
+| `module` | Tested | - |
 | `net.Abort` | Tested | - |
 | `net.Broadcast` | Tested | - |
 | `net.BytesLeft` | Tested | - |
@@ -670,6 +851,15 @@ them raises a standard "attempt to call a nil value" error.
 | `net.WriteUInt` | Tested | - |
 | `net.WriteUInt64` | Tested | - |
 | `net.WriteVector` | Tested | - |
+| `package.seeall` | Tested | - |
+| `physenv.AddSurfaceData` | Not started | - |
+| `physenv.GetAirDensity` | Tested | Kept; the simulated world has no physics. |
+| `physenv.GetGravity` | Tested | Kept; the simulated world has no physics. |
+| `physenv.GetLastSimulationTime` | Not started | - |
+| `physenv.GetPerformanceSettings` | Tested | Kept; the simulated world has no physics. |
+| `physenv.SetAirDensity` | Tested | Kept; the simulated world has no physics. |
+| `physenv.SetGravity` | Tested | Kept; the simulated world has no physics. |
+| `physenv.SetPerformanceSettings` | Tested | Kept; the simulated world has no physics. |
 | `player.CreateNextBot` | Tested | - |
 | `player.GetAll` | Tested | - |
 | `player.GetBots` | Tested | - |
@@ -681,8 +871,11 @@ them raises a standard "attempt to call a nil value" error.
 | `player.GetCount` | Tested | - |
 | `player.GetHumans` | Tested | - |
 | `player.Iterator` | Tested | - |
-| `resource.AddFile` | Not started | - |
-| `resource.AddWorkshop` | Not started | - |
+| `render.*` | Not started | The whole library draws or reads input on a game client. |
+| `require` | Tested | - |
+| `resource.AddFile` | Tested | The list is kept for the host; nothing is sent. |
+| `resource.AddSingleFile` | Tested | The list is kept for the host; nothing is sent. |
+| `resource.AddWorkshop` | Tested | The list is kept for the host; nothing is sent. |
 | `scripted_ents.Alias` | Tested | - |
 | `scripted_ents.Get` | Tested | - |
 | `scripted_ents.GetList` | Tested | - |
@@ -693,11 +886,15 @@ them raises a standard "attempt to call a nil value" error.
 | `scripted_ents.IsBasedOn` | Tested | - |
 | `scripted_ents.OnLoaded` | Tested | - |
 | `scripted_ents.Register` | Tested | - |
-| `sql.Query` | Not started | - |
-| `sql.QueryRow` | Not started | - |
-| `sql.QueryValue` | Not started | - |
-| `sql.SQLStr` | Not started | - |
-| `sql.TableExists` | Not started | - |
+| `sql.Begin` | Tested | - |
+| `sql.Commit` | Tested | - |
+| `sql.IndexExists` | Tested | - |
+| `sql.LastError` | Tested | - |
+| `sql.Query` | Tested | - |
+| `sql.QueryRow` | Tested | - |
+| `sql.QueryValue` | Tested | - |
+| `sql.SQLStr` | Tested | - |
+| `sql.TableExists` | Tested | - |
 | `string.CardinalToOrdinal` | Tested | - |
 | `string.Comma` | Tested | - |
 | `string.EndsWith` | Tested | - |
@@ -731,6 +928,10 @@ them raises a standard "attempt to call a nil value" error.
 | `string.TrimLeft` | Tested | - |
 | `string.TrimRight` | Tested | - |
 | `string.gfind` | Tested | - |
+| `surface.*` | Not started | The whole library draws or reads input on a game client. |
+| `system.IsLinux` | Tested | The system that runs PORTAL. |
+| `system.IsOSX` | Tested | The system that runs PORTAL. |
+| `system.IsWindows` | Tested | The system that runs PORTAL. |
 | `table.Add` | Tested | - |
 | `table.ClearKeys` | Tested | - |
 | `table.CollapseKeyValue` | Tested | - |
@@ -808,20 +1009,37 @@ them raises a standard "attempt to call a nil value" error.
 | `timer.Toggle` | Tested | - |
 | `timer.UnPause` | Tested | - |
 | `tobool` | Tested | - |
+| `umsg.Angle` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.Bool` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.Char` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.End` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.Entity` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.Float` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.Long` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.PoolString` | Tested | Strings are always sent whole. |
+| `umsg.Short` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.Start` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.String` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.Vector` | Tested | The bits are not those of the engine; the 256-byte limit is. |
+| `umsg.VectorNormal` | Tested | The bits are not those of the engine; the 256-byte limit is. |
 | `util.AddNetworkString` | Tested | - |
+| `util.CRC` | Tested | - |
 | `util.Compress` | Not started | - |
 | `util.Decompress` | Not started | - |
-| `util.Effect` | Not started | - |
+| `util.Effect` | Partially implemented | Dispatched effects are kept for the host; drawing them and scripted effects need a game engine. |
+| `util.IsInWorld` | Partially implemented | Only the bounds of the map are checked, not its walls. |
 | `util.JSONToTable` | Tested | - |
 | `util.NetworkIDToString` | Tested | - |
 | `util.NetworkStringToID` | Tested | - |
-| `util.PrecacheModel` | Not started | - |
-| `util.PrecacheSound` | Not started | - |
+| `util.PointContents` | Not started | - |
+| `util.PrecacheModel` | Tested | Nothing is loaded without a game engine. |
+| `util.PrecacheSound` | Tested | Nothing is loaded without a game engine. |
 | `util.SteamIDFrom64` | Tested | - |
 | `util.SteamIDTo64` | Tested | - |
 | `util.StringToType` | Tested | - |
 | `util.TableToJSON` | Tested | - |
 | `util.TraceLine` | Not started | - |
+| `vgui.*` | Not started | The whole library draws or reads input on a game client. |
 | `weapons.Get` | Tested | - |
 | `weapons.GetList` | Tested | - |
 | `weapons.GetStored` | Tested | - |

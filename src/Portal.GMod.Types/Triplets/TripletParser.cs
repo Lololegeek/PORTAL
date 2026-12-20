@@ -4,11 +4,13 @@ using System.Numerics;
 namespace Portal.GMod.Types.Triplets;
 
 /// <summary>Reads three numbers from text such as <c>1 2.5 -3</c>.</summary>
-internal static class TripletParser
+public static class TripletParser
 {
     private static readonly char[] _separators = [' ', '\t'];
 
     /// <summary>Parses the text. Components that are missing or not numbers are zero.</summary>
+    /// <param name="text">The text.</param>
+    /// <returns>The three numbers.</returns>
     public static Vector3 Parse(string text)
     {
         var parts = text.Split(_separators, StringSplitOptions.RemoveEmptyEntries);

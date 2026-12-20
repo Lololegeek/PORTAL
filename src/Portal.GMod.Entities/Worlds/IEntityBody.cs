@@ -24,6 +24,22 @@ public interface IEntityBody
     /// <summary>The color that tints the model.</summary>
     Color Color { get; set; }
 
+    /// <summary>How the model is drawn, as a <c>RENDERMODE_*</c> constant.</summary>
+    int RenderMode { get; set; }
+
+    /// <summary>The effect applied when drawing, as a <c>kRenderFx*</c> constant.</summary>
+    int RenderFx { get; set; }
+
+    /// <summary>Gets the sub model shown for a body group of the model.</summary>
+    /// <param name="group">The body group, from 0.</param>
+    /// <returns>The sub model, from 0.</returns>
+    int GetBodygroup(int group);
+
+    /// <summary>Chooses the sub model shown for a body group of the model.</summary>
+    /// <param name="group">The body group, from 0.</param>
+    /// <param name="subModel">The sub model, from 0.</param>
+    void SetBodygroup(int group, int subModel);
+
     /// <summary>Starts simulating the entity.</summary>
     void Spawn();
 

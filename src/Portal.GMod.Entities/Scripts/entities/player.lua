@@ -49,4 +49,25 @@ if SERVER then
     function playerMeta:GodDisable()
         self:RemoveFlags(FL_GODMODE)
     end
+
+    -- Replaces the hands of the player. The scripted gmod_hands entity sets itself up; spectators use the hands of
+    -- the player they watch.
+    function playerMeta:SetupHands(spectated)
+        local old = self:GetHands()
+        if IsValid(old) then old:Remove() end
+
+        local hands = ents.Create("gmod_hands")
+        if IsValid(hands) then
+            hands:DoSetup(self, spectated)
+            hands:Spawn()
+        end
+    end
+
+    -- The weapon that the client chose with cl_defaultweapon, if the player has it.
+    function playerMeta:SwitchToDefaultWeapon()
+        local class = self:GetInfo("cl_defaultweapon")
+        if self:HasWeapon(class) then
+            self:SelectWeapon(class)
+        end
+    end
 end

@@ -26,6 +26,7 @@ internal static class StandardLibraryInstaller
             "huge", "ldexp", "log", "log10", "max", "min", "modf", "pi", "pow", "rad", "random", "randomseed",
             "sin", "sinh", "sqrt", "tan", "tanh",
         ],
+        ["debug"] = ["getinfo", "traceback"],
         ["os"] = ["clock", "date", "difftime", "time"],
         ["string"] =
         [
@@ -43,6 +44,7 @@ internal static class StandardLibraryInstaller
         state.OpenOperatingSystemLibrary();
         state.OpenStringLibrary();
         state.OpenTableLibrary();
+        state.OpenDebugLibrary();
 
         IntegerArguments.Install(state.Environment);
 
@@ -50,6 +52,8 @@ internal static class StandardLibraryInstaller
         var unpack = state.Environment["table"].Read<LuaTable>()["unpack"];
         Prune(state.Environment);
         state.Environment["unpack"] = unpack;
+        DebugInfo.Install(state.Environment);
+        LuaJitRandom.Install(state.Environment);
 
         NumberText.Install(state.Environment, context);
         InstallPrint(context);
@@ -59,8 +63,7 @@ internal static class StandardLibraryInstaller
 
     private static void Prune(LuaTable environment)
     {
-        // The engine keeps its random generator in a hidden global that math.random needs.
-        KeepOnly(environment, [.. _globals, .. _libraries.Keys, MathematicsLibrary.RandomInstanceKey]);
+        KeepOnly(environment, [.. _globals, .. _libraries.Keys]);
         foreach (var (name, members) in _libraries)
         {
             KeepOnly(environment[name].Read<LuaTable>(), members);

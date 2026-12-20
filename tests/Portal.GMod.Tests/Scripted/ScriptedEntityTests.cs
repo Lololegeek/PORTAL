@@ -115,7 +115,7 @@ public sealed class ScriptedEntityTests
 
         var result = fixture.Run(
             """
-            scripted_ents.Register({ Type = "anim", Use = function(self, ...) print(self, ...) end }, "a")
+            scripted_ents.Register({ Type = "anim", Use = function(self, ...) print(self:GetClass(), ...) end }, "a")
             local ply = player.CreateNextBot("Bob")
             ents.Create("a"):Use(ply)
             ents.Create("a"):Use(ply, ply, USE_TOGGLE, 2)
@@ -124,8 +124,8 @@ public sealed class ScriptedEntityTests
 
         Assert.Equal(
             [
-                "Entity [17][a]\tPlayer [1][Bob]\t[NULL Entity]\t1\t0",
-                "Entity [18][a]\tPlayer [1][Bob]\tPlayer [1][Bob]\t3\t2",
+                "a\tPlayer [1][Bob]\t[NULL Entity]\t1\t0",
+                "a\tPlayer [1][Bob]\tPlayer [1][Bob]\t3\t2",
             ],
             result.Output);
         Assert.Equal(LuaErrorKind.UnsupportedApi, result.Error?.Kind);

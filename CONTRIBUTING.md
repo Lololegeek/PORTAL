@@ -2,8 +2,8 @@
 
 ## Before you start
 
-Open an issue for anything larger than a fix, so that the approach can be agreed on first. The project has no
-license yet; contributions from other people can only be merged once it has one.
+Open an issue for anything larger than a fix, so that the approach can be agreed on first. Contributions
+are accepted under the project's license, [GPL-3.0](LICENSE).
 
 See [building](docs/development/building.md) for the setup.
 

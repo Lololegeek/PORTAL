@@ -73,6 +73,7 @@ Every command accepts `--json`, `--verbose` and `--help`. Exit codes: `0` succes
 
 ## License
 
-No license has been chosen yet. Until one is added, the source is visible but default copyright applies.
+PORTAL is licensed under the [GNU General Public License v3.0](LICENSE). If you distribute a modified version, you
+must publish its source under the same license.
 
 PORTAL is not affiliated with Facepunch Studios. Garry's Mod and s&box belong to their owners.

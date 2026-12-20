@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Portal.GMod.API/Portal.GMod.API.csproj" />
+    <ProjectReference Include="../Portal.Runtime.Abstractions/Portal.Runtime.Abstractions.csproj" />
+    <ProjectReference Include="../Portal.Runtime.Sandbox/Portal.Runtime.Sandbox.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,6 @@
+Distance	500
+Direction	0.600000 0.800000 0.000000
+Yaw	53.13
+Citizen	#149614	true	true
+Police	#1919aa	true	true
+1,250,000	1 hour	a, b, c

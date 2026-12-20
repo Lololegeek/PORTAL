@@ -1,10 +1,11 @@
 using Portal.GMod.API.Catalog;
+using Portal.GMod.Types.MetaTables;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.API.Libraries;
 
 /// <summary>Makes known but unimplemented functions raise an explicit compatibility error.</summary>
-internal sealed class UnsupportedApiLibrary(ApiCatalog catalog) : ILuaLibrary
+internal sealed class UnsupportedApiLibrary(ApiCatalog catalog, MetaTableRegistry metaTables) : ILuaLibrary
 {
     public void Install(ILuaExecutionContext context)
     {
@@ -12,7 +13,24 @@ internal sealed class UnsupportedApiLibrary(ApiCatalog catalog) : ILuaLibrary
         {
             var reason = entry.RequiresEngine ? " (it needs a game engine adapter)" : string.Empty;
             var message = $"Garry's Mod API '{entry.Name}' is not implemented by PORTAL{reason}";
-            context.Register(entry.Name, _ => throw new LuaExecutionException(LuaErrorKind.UnsupportedApi, message));
+            HostFunction fail = _ => throw new LuaExecutionException(LuaErrorKind.UnsupportedApi, message);
+            if (entry.Name.Split(':') is [var typeName, var method])
+            {
+                RegisterMethod(context, typeName, method, fail);
+            }
+            else
+            {
+                context.Register(entry.Name, fail);
+            }
+        }
+    }
+
+    /// <summary>Adds a method to a type. The methods of types that do not exist yet cannot be called anyway.</summary>
+    private void RegisterMethod(ILuaExecutionContext context, string typeName, string method, HostFunction function)
+    {
+        if (metaTables.TryGet(typeName, out var table))
+        {
+            table[ScriptValue.FromText(method)] = ScriptValue.FromFunction(context.CreateFunction(method, function));
         }
     }
 }

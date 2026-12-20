@@ -26,5 +26,9 @@ internal sealed class GModFixture : IDisposable
         return fixture.Run(source).ThrowIfFailed().Output;
     }
 
+    /// <summary>Evaluates expressions and joins their values with spaces.</summary>
+    public static string Evaluate(string expressions) =>
+        Output($"print({expressions})").Single().Replace('\t', ' ');
+
     public void Dispose() => Runtime.Dispose();
 }

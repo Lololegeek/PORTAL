@@ -31,10 +31,29 @@ syntax only: most of these files call functions that PORTAL does not provide.
 
 - `setfenv`, `getfenv`, `module` and `loadstring` do not exist.
 - `goto` is a keyword. LuaJIT also accepts it as a name.
-- The `bit`, `jit` and `debug` libraries are missing.
+- The `jit` and `debug` libraries are missing.
+- The `..` operator writes numbers with up to 17 digits, where Garry's Mod writes 14: `0.1 + 0.2 .. ""` gives
+  `0.30000000000000004` instead of `0.3`. It is part of the engine. `tostring`, `print`, `string.format` and
+  `table.concat` give the same text as Garry's Mod.
 - The `SERVER` and `CLIENT` globals are not defined, so both read as `nil`. Code that depends on the realm takes the
   wrong branch without an error.
-- GMod's additions to `table`, `string` and `math`, and helpers such as `istable`, are missing.
+
+## Types
+
+`Vector` and `Angle` are userdata with 32-bit components, as in Garry's Mod. `Color` is a table with a metatable.
+Differences:
+
+- Writing an unknown component, such as `vector.speed = 1`, is an error.
+- `FindMetaTable` returns `nil` for types that do not exist yet, such as `Entity` and `Player`. A script that extends
+  them fails at that line.
+- `isentity`, `ispanel` and `ismatrix` always return `false`.
+
+## Utilities
+
+Most additions to `string`, `table` and `math`, the color functions and the iterators were run next to the Lua files of
+Garry's Mod on 87,608 generated calls, both on the PORTAL engine. All results were the same, except for the last digit
+of `math.ease.OutBounce`. Functions that Garry's Mod writes in C++, such as those of `Vector`, `Angle` and `bit`, were
+not part of it: they follow the wiki. Neither were those that return random results.
 
 ## Hooks
 

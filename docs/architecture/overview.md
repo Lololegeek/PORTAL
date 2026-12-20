@@ -10,6 +10,8 @@
 | `Portal.GMod.Syntax` | Translates GLua syntax to standard Lua |
 | `Portal.GMod.Hooks` | Hook registry, dispatch and the `hook` library |
 | `Portal.GMod.Timers` | Virtual clock, timer scheduler, the `timer` library and time functions |
+| `Portal.GMod.Types` | Metatable registry, `Vector` and `Angle` |
+| `Portal.GMod.Utilities` | `Color`, `bit`, console functions, additions to `string`, `table` and `math` |
 | `Portal.GMod.API` | Assembles the compatibility layer; API catalog, `IsValid`, `include`, unsupported functions |
 | `Portal.Core` | Use cases: run a script, run a directory of tests, check the installation |
 | `Portal.CLI` | Command line |
@@ -19,15 +21,20 @@
 ```
 Portal.CLI ──> Portal.Core ──> Portal.GMod.API ──> Portal.GMod.Hooks ───┐
     │               │                 ├──────────> Portal.GMod.Timers ──┤
+    │               │                 ├──────────> Portal.GMod.Types ───┤
+    │               │                 ├──────────> Portal.GMod.Utilities ┤
     │               │                 └──────────> Portal.GMod.Syntax ──┤
     │               └────────> Portal.Runtime.Sandbox ──────────────────┤
     └────────────────────────> Portal.Runtime.Lua ──────────────────────┴──> Portal.Runtime.Abstractions
 ```
 
+Libraries install in the order listed in `GModEnvironment`. Those in `Portal.GMod.Utilities/Scripts` are written in
+GLua, embedded in the assembly and compiled like any script. They can use everything installed before them.
+
 Two rules keep the engine and the game replaceable:
 
-- Only `Portal.Runtime.Lua` references the Lua engine. The Garry's Mod layer sees `ScriptValue`, `ILuaFunction` and
-  `ILuaTable`.
+- Only `Portal.Runtime.Lua` references the Lua engine. The Garry's Mod layer sees `ScriptValue`, `ILuaFunction`,
+  `ILuaTable` and `ILuaUserData`.
 - No project references s&box. Functions that need a game engine will go through interfaces, with s&box as one
   adapter.
 

@@ -3,6 +3,9 @@ using Portal.GMod.API.Libraries;
 using Portal.GMod.Hooks;
 using Portal.GMod.Syntax;
 using Portal.GMod.Timers;
+using Portal.GMod.Types;
+using Portal.GMod.Types.MetaTables;
+using Portal.GMod.Utilities;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.API;
@@ -20,14 +23,20 @@ public sealed class GModEnvironment
         ArgumentNullException.ThrowIfNull(options);
 
         Timers = new TimerScheduler(options.TickInterval);
+        var metaTables = new MetaTableRegistry();
         _libraries =
         [
-            new UnsupportedApiLibrary(ApiCatalog.Default),
+            new MetaTableLibrary(metaTables),
+            new GeometryLibrary(metaTables),
+            new BitLibrary(),
+            new ConsoleLibrary(),
             new ValidityLibrary(),
             new TimeLibrary(Timers),
             new TimerLibrary(Timers, options.AllowSimulation),
             _hooks,
             new IncludeLibrary(options.ModuleResolver),
+            new ScriptLibrary(),
+            new UnsupportedApiLibrary(ApiCatalog.Default, metaTables),
         ];
     }
 

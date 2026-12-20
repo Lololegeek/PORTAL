@@ -18,6 +18,8 @@ the first pieces of a Garry's Mod compatibility layer. That runtime is the base 
 | `timer` library on a deterministic virtual clock | Tested |
 | `CurTime`, `FrameTime`, `IsValid`, `include` | Working, see [status](docs/compatibility/status.md) |
 | GLua syntax (`!=`, `!`, `&&`, `\|\|`, `//`, `/* */`, `continue`) | Tested |
+| `Vector`, `Angle`, `Color` and custom metatables | Tested |
+| `bit`, GMod's additions to `string`, `table` and `math`, helpers such as `istable` | Tested |
 | Entities, players, networking, files | Not started: calls raise an explicit error |
 | Analyzer, scanner, DarkRP, maps, assets, s&box generation | Not started |
 

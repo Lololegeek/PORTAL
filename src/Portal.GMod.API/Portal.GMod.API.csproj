@@ -4,6 +4,8 @@
     <ProjectReference Include="../Portal.GMod.Hooks/Portal.GMod.Hooks.csproj" />
     <ProjectReference Include="../Portal.GMod.Syntax/Portal.GMod.Syntax.csproj" />
     <ProjectReference Include="../Portal.GMod.Timers/Portal.GMod.Timers.csproj" />
+    <ProjectReference Include="../Portal.GMod.Types/Portal.GMod.Types.csproj" />
+    <ProjectReference Include="../Portal.GMod.Utilities/Portal.GMod.Utilities.csproj" />
     <ProjectReference Include="../Portal.Runtime.Abstractions/Portal.Runtime.Abstractions.csproj" />
   </ItemGroup>
 </Project>

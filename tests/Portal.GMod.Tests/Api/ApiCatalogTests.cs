@@ -15,8 +15,9 @@ public sealed class ApiCatalogTests
         Assert.True(ApiCatalog.Default.TryGet(name, out var entry));
         using var fixture = new GModFixture();
 
-        Assert.Equal(["function"], fixture.Run($"print(type({name}))").Output);
-        var error = fixture.Run($"{name}()").Error;
+        var expression = name.Split(':') is [var type, var method] ? $"FindMetaTable('{type}').{method}" : name;
+        Assert.Equal(["function"], fixture.Run($"print(type({expression}))").Output);
+        var error = fixture.Run($"local f = {expression} f()").Error;
         Assert.Equal(entry.IsAvailable, error?.Kind != LuaErrorKind.UnsupportedApi);
     }
 

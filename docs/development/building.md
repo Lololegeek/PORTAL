@@ -23,8 +23,8 @@ Warnings are errors. Package versions are in `Directory.Packages.props`.
 
 | Project | Covers |
 | --- | --- |
-| `Portal.Runtime.Tests` | Execution, life cycle, limits, sandbox, host functions |
-| `Portal.GMod.Tests` | GLua syntax, hooks, timers, `include`, `IsValid`, API catalog |
+| `Portal.Runtime.Tests` | Execution, life cycle, limits, sandbox, host functions, corrections to the engine |
+| `Portal.GMod.Tests` | GLua syntax, types, utilities, hooks, timers, `include`, `IsValid`, API catalog |
 | `Portal.Integration.Tests` | The real command line and worker process |
 
 The scripts in `samples/lua` are also tests: `portal runtime test samples/lua` compares what each one prints with the

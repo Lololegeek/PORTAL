@@ -37,21 +37,6 @@ public sealed class ScriptLibrary : ILuaLibrary
     public void Install(ILuaExecutionContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
-        foreach (var name in _scripts)
-        {
-            context.Compile($"[portal]/{name}", ReadScript(name)).Invoke();
-        }
-    }
-
-    private static string ReadScript(string name)
-    {
-        var assembly = typeof(ScriptLibrary).Assembly;
-
-        // MSBuild writes the directory separator of the machine that built the assembly.
-        using var stream = assembly.GetManifestResourceStream(name)
-            ?? assembly.GetManifestResourceStream(name.Replace('/', '\\'))
-            ?? throw new InvalidOperationException($"The embedded script '{name}' is missing.");
-        using var reader = new StreamReader(stream);
-        return reader.ReadToEnd();
+        EmbeddedScripts.Run(context, typeof(ScriptLibrary).Assembly, _scripts);
     }
 }

@@ -1,3 +1,4 @@
+using Portal.GMod.Entities.Worlds;
 using Portal.GMod.Files.Mounts;
 using Portal.Runtime.Abstractions;
 
@@ -17,6 +18,9 @@ public sealed record GModEnvironmentOptions
 
     /// <summary>Finds the files requested by <c>include</c>. Without it, every <c>include</c> fails.</summary>
     public ILuaModuleResolver? ModuleResolver { get; init; }
+
+    /// <summary>The game behind the entities. By default, it is simulated.</summary>
+    public IWorld World { get; init; } = new SimulatedWorld();
 
     /// <summary>The files scripts can read with the <c>LUA</c> search path. There are none by default.</summary>
     public IFileMount LuaFiles { get; init; } = new EmptyFileMount();

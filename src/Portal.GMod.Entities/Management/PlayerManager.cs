@@ -1,0 +1,158 @@
+using System.Globalization;
+using Portal.GMod.Entities.Model;
+using Portal.GMod.Entities.Worlds;
+using Portal.Runtime.Abstractions;
+
+namespace Portal.GMod.Entities.Management;
+
+/// <summary>Connects players to the server and runs the hooks of their life. Call it while the runtime executes.</summary>
+public sealed class PlayerManager
+{
+    /// <summary>The team of a player that has not chosen one, <c>TEAM_UNASSIGNED</c>.</summary>
+    private const int UnassignedTeam = 1001;
+
+    private const int MaxUserId = 32766;
+    private const int DefaultHealth = 100;
+    private const string DefaultModel = "models/player.mdl";
+
+    private readonly IWorld _world;
+    private readonly EntityManager _entities;
+    private readonly EngineEvents _events;
+    private readonly bool _isServer;
+    private int _lastUserId;
+    private uint _nextBotAccount;
+
+    internal PlayerManager(IWorld world, EntityManager entities, EngineEvents events, ScriptRealm realm)
+    {
+        _world = world;
+        _entities = entities;
+        _events = events;
+        _isServer = realm == ScriptRealm.Server;
+    }
+
+    /// <summary>The connected players, ordered by index.</summary>
+    public IReadOnlyList<GamePlayer> All => _entities.Players;
+
+    /// <summary>Connects a player and spawns it.</summary>
+    /// <param name="profile">Who the player is.</param>
+    /// <returns>The player, or <see langword="null"/> if the server is full.</returns>
+    public GamePlayer? Connect(PlayerProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        if (All.Count == _world.MaxPlayers)
+        {
+            return null;
+        }
+
+        Fire(
+            "PlayerConnect",
+            ScriptValue.FromText(profile.Name),
+            ScriptValue.FromText(profile.IsBot ? "none" : profile.Address));
+
+        // A hook may have connected a bot in the last slot.
+        if (_entities.CreatePlayer(TakeUserId(), profile) is not { } player)
+        {
+            return null;
+        }
+
+        player.Body.Model = DefaultModel;
+        player.Team = UnassignedTeam;
+        if (!profile.IsBot)
+        {
+            Fire(
+                "PlayerAuthed",
+                player.Value,
+                ScriptValue.FromText(profile.SteamId.ToString()),
+                ScriptValue.FromText(LegacyUniqueId.Compute(player, _world).ToString(CultureInfo.InvariantCulture)));
+        }
+
+        Fire("PlayerInitialSpawn", player.Value, ScriptValue.FromBoolean(false));
+        Spawn(player);
+        return player;
+    }
+
+    /// <summary>Connects a player controlled by the server. A single player game has no room for one.</summary>
+    /// <param name="name">The displayed name.</param>
+    /// <returns>The player, or <see langword="null"/> if the server is full.</returns>
+    public GamePlayer? ConnectBot(string name)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        return _world.MaxPlayers == 1
+            ? null
+            : Connect(new PlayerProfile(name, new SteamId(_nextBotAccount++)) { IsBot = true });
+    }
+
+    /// <summary>Disconnects a player on the next tick.</summary>
+    /// <param name="player">The player.</param>
+    public void Disconnect(GamePlayer player)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        _entities.ScheduleRemoval(player, () => Fire("PlayerDisconnected", player.Value));
+    }
+
+    /// <summary>Spawns a player, or spawns it again.</summary>
+    /// <param name="player">The player.</param>
+    public void Spawn(GamePlayer player)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        player.IsAlive = true;
+        player.Health = DefaultHealth;
+        player.MaxHealth = DefaultHealth;
+        player.Armor = 0;
+        player.Body.Spawn();
+        Fire("PlayerSpawn", player.Value, ScriptValue.FromBoolean(false));
+    }
+
+    /// <summary>Kills a player, who then counts as its own killer.</summary>
+    /// <param name="player">The player.</param>
+    /// <param name="isSilent">Whether to run <c>PlayerSilentDeath</c> instead of <c>PlayerDeath</c>.</param>
+    public void Kill(GamePlayer player, bool isSilent)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        if (!player.IsAlive)
+        {
+            return;
+        }
+
+        if (isSilent)
+        {
+            // The player is still alive during this hook.
+            Fire("PlayerSilentDeath", player.Value);
+        }
+
+        player.IsAlive = false;
+        player.Health = 0;
+        if (!isSilent)
+        {
+            Fire("PlayerDeath", player.Value, player.Value, player.Value);
+        }
+
+        Fire("PostPlayerDeath", player.Value);
+    }
+
+    internal void Reset()
+    {
+        _lastUserId = 0;
+        _nextBotAccount = 0;
+    }
+
+    /// <summary>Runs one of the hooks that only exist on the server.</summary>
+    private void Fire(string eventName, params ScriptValue[] arguments)
+    {
+        if (_isServer)
+        {
+            _events.Fire(eventName, arguments);
+        }
+    }
+
+    private int TakeUserId()
+    {
+        do
+        {
+            _lastUserId = _lastUserId == MaxUserId ? 0 : _lastUserId + 1;
+        }
+        while (All.Any(player => player.UserId == _lastUserId));
+
+        return _lastUserId;
+    }
+}

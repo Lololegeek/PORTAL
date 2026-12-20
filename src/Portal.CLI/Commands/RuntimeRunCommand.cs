@@ -10,6 +10,9 @@ namespace Portal.CLI.Commands;
 /// <summary><c>portal runtime run</c></summary>
 internal static partial class RuntimeRunCommand
 {
+    /// <summary>The number of players the Source engine supports.</summary>
+    private const int MaxPlayers = 128;
+
     public static Command Create(CliServices services)
     {
         var script = new Argument<FileInfo>("script") { Description = "The Lua file to run." };
@@ -26,6 +29,10 @@ internal static partial class RuntimeRunCommand
             Description = "Directory that the file library may change. By default, files stay in memory.",
         };
         var realm = RealmOption.Create();
+        var players = new Option<string[]>("--player")
+        {
+            Description = "Name of a player who joins after the script. Repeat it for several players.",
+        };
         var inProcess = new Option<bool>("--in-process")
         {
             Description = "Run without process isolation. Only for scripts you trust.",
@@ -38,10 +45,18 @@ internal static partial class RuntimeRunCommand
             }
         });
 
+        players.Validators.Add(result =>
+        {
+            if (result.Tokens.Count > MaxPlayers)
+            {
+                result.AddError($"Option '--player' can be used {MaxPlayers} times at most.");
+            }
+        });
+
         var limits = new LimitOptions();
         var command = new Command("run", "Run a Lua script in an isolated process.")
         {
-            script, realm, advance, includeRoot, dataDirectory, inProcess,
+            script, realm, players, advance, includeRoot, dataDirectory, inProcess,
         };
         limits.AddTo(command);
 
@@ -56,6 +71,7 @@ internal static partial class RuntimeRunCommand
                 IncludeRoot = root,
                 DataDirectory = CreateDataDirectory(parseResult.GetValue(dataDirectory)),
                 Realm = parseResult.GetValue(realm),
+                Players = parseResult.GetValue(players) ?? [],
                 AdvanceSeconds = parseResult.GetValue(advance),
                 Limits = limits.GetLimits(parseResult),
             };

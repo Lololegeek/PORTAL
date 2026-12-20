@@ -79,7 +79,160 @@ them raises a standard "attempt to call a nil value" error.
 | `CurTime` | Tested | Virtual clock. |
 | `DeriveGamemode` | Not started | - |
 | `Either` | Tested | - |
-| `Entity` | Not started | - |
+| `Entity` | Tested | - |
+| `Entity:AddFlags` | Tested | - |
+| `Entity:AddSpawnFlags` | Tested | - |
+| `Entity:CallOnRemove` | Tested | - |
+| `Entity:DeleteOnRemove` | Not started | - |
+| `Entity:DispatchTraceAttack` | Not started | - |
+| `Entity:DrawModel` | Not started | - |
+| `Entity:DrawShadow` | Not started | - |
+| `Entity:DropToFloor` | Not started | - |
+| `Entity:EmitSound` | Not started | - |
+| `Entity:EntIndex` | Tested | - |
+| `Entity:Extinguish` | Not started | - |
+| `Entity:EyeAngles` | Tested | - |
+| `Entity:EyePos` | Tested | - |
+| `Entity:Fire` | Not started | - |
+| `Entity:FollowBone` | Not started | - |
+| `Entity:GetAngles` | Tested | - |
+| `Entity:GetAttachment` | Not started | - |
+| `Entity:GetBodygroup` | Not started | - |
+| `Entity:GetBonePosition` | Not started | - |
+| `Entity:GetChildren` | Tested | - |
+| `Entity:GetClass` | Tested | - |
+| `Entity:GetCollisionGroup` | Not started | - |
+| `Entity:GetColor` | Tested | - |
+| `Entity:GetColor4Part` | Tested | - |
+| `Entity:GetCreationID` | Tested | - |
+| `Entity:GetCreationTime` | Tested | - |
+| `Entity:GetCreator` | Tested | - |
+| `Entity:GetFlags` | Tested | - |
+| `Entity:GetForward` | Tested | - |
+| `Entity:GetKeyValues` | Tested | - |
+| `Entity:GetLocalAngles` | Tested | - |
+| `Entity:GetLocalPos` | Tested | - |
+| `Entity:GetMaterial` | Tested | - |
+| `Entity:GetMaxHealth` | Tested | - |
+| `Entity:GetModel` | Tested | - |
+| `Entity:GetMoveType` | Not started | - |
+| `Entity:GetNW2Angle` | Tested | - |
+| `Entity:GetNW2Bool` | Tested | - |
+| `Entity:GetNW2Entity` | Tested | - |
+| `Entity:GetNW2Float` | Tested | - |
+| `Entity:GetNW2Int` | Tested | - |
+| `Entity:GetNW2String` | Tested | - |
+| `Entity:GetNW2Var` | Tested | - |
+| `Entity:GetNW2VarProxy` | Tested | - |
+| `Entity:GetNW2VarTable` | Tested | - |
+| `Entity:GetNW2Vector` | Tested | - |
+| `Entity:GetNWAngle` | Tested | - |
+| `Entity:GetNWBool` | Tested | - |
+| `Entity:GetNWEntity` | Tested | - |
+| `Entity:GetNWFloat` | Tested | - |
+| `Entity:GetNWInt` | Tested | - |
+| `Entity:GetNWString` | Tested | - |
+| `Entity:GetNWVarProxy` | Tested | - |
+| `Entity:GetNWVarTable` | Tested | - |
+| `Entity:GetNWVector` | Tested | - |
+| `Entity:GetName` | Tested | - |
+| `Entity:GetNoDraw` | Not started | - |
+| `Entity:GetOwner` | Tested | - |
+| `Entity:GetParent` | Tested | - |
+| `Entity:GetPhysicsObject` | Not started | - |
+| `Entity:GetPos` | Tested | - |
+| `Entity:GetRight` | Tested | - |
+| `Entity:GetSkin` | Tested | - |
+| `Entity:GetSolid` | Not started | - |
+| `Entity:GetSpawnFlags` | Tested | - |
+| `Entity:GetTable` | Tested | - |
+| `Entity:GetUp` | Tested | - |
+| `Entity:GetVar` | Tested | - |
+| `Entity:GetVelocity` | Not started | - |
+| `Entity:Health` | Tested | - |
+| `Entity:Ignite` | Not started | - |
+| `Entity:IsFlagSet` | Tested | - |
+| `Entity:IsMarkedForDeletion` | Tested | - |
+| `Entity:IsNPC` | Partially implemented | Decided from the prefix of the class name. |
+| `Entity:IsPlayer` | Tested | - |
+| `Entity:IsRagdoll` | Partially implemented | Decided from the prefix of the class name. |
+| `Entity:IsValid` | Tested | - |
+| `Entity:IsVehicle` | Partially implemented | Decided from the prefix of the class name. |
+| `Entity:IsWeapon` | Partially implemented | Decided from the prefix of the class name. |
+| `Entity:IsWorld` | Tested | - |
+| `Entity:LocalToWorld` | Tested | - |
+| `Entity:LocalToWorldAngles` | Tested | - |
+| `Entity:LookupAttachment` | Not started | - |
+| `Entity:LookupBone` | Not started | - |
+| `Entity:LookupSequence` | Not started | - |
+| `Entity:NetworkVar` | Not started | - |
+| `Entity:NextThink` | Not started | - |
+| `Entity:OBBCenter` | Not started | - |
+| `Entity:OBBMaxs` | Not started | - |
+| `Entity:OBBMins` | Not started | - |
+| `Entity:PhysWake` | Not started | - |
+| `Entity:PhysicsInit` | Not started | - |
+| `Entity:Remove` | Partially implemented | Takes effect on the next tick of the virtual clock. |
+| `Entity:RemoveCallOnRemove` | Tested | - |
+| `Entity:RemoveFlags` | Tested | - |
+| `Entity:RemoveSpawnFlags` | Tested | - |
+| `Entity:ResetSequence` | Not started | - |
+| `Entity:SetAngles` | Tested | - |
+| `Entity:SetBodygroup` | Not started | - |
+| `Entity:SetCollisionGroup` | Not started | - |
+| `Entity:SetColor` | Tested | - |
+| `Entity:SetColor4Part` | Tested | - |
+| `Entity:SetCreator` | Tested | - |
+| `Entity:SetGravity` | Not started | - |
+| `Entity:SetHealth` | Tested | - |
+| `Entity:SetKeyValue` | Partially implemented | Values are stored, but only `targetname` and `spawnflags` have an effect. |
+| `Entity:SetLocalAngles` | Tested | - |
+| `Entity:SetLocalPos` | Tested | - |
+| `Entity:SetMaterial` | Tested | - |
+| `Entity:SetMaxHealth` | Tested | - |
+| `Entity:SetModel` | Tested | - |
+| `Entity:SetModelScale` | Not started | - |
+| `Entity:SetMoveType` | Not started | - |
+| `Entity:SetNW2Angle` | Tested | - |
+| `Entity:SetNW2Bool` | Tested | - |
+| `Entity:SetNW2Entity` | Tested | - |
+| `Entity:SetNW2Float` | Tested | - |
+| `Entity:SetNW2Int` | Tested | - |
+| `Entity:SetNW2String` | Tested | - |
+| `Entity:SetNW2Var` | Tested | - |
+| `Entity:SetNW2VarProxy` | Tested | - |
+| `Entity:SetNW2Vector` | Tested | - |
+| `Entity:SetNWAngle` | Tested | - |
+| `Entity:SetNWBool` | Tested | - |
+| `Entity:SetNWEntity` | Tested | - |
+| `Entity:SetNWFloat` | Tested | - |
+| `Entity:SetNWInt` | Tested | - |
+| `Entity:SetNWString` | Tested | - |
+| `Entity:SetNWVarProxy` | Tested | - |
+| `Entity:SetNWVector` | Tested | - |
+| `Entity:SetName` | Tested | - |
+| `Entity:SetNoDraw` | Not started | - |
+| `Entity:SetOwner` | Tested | - |
+| `Entity:SetParent` | Tested | - |
+| `Entity:SetPos` | Tested | - |
+| `Entity:SetRenderMode` | Not started | - |
+| `Entity:SetSkin` | Tested | - |
+| `Entity:SetSolid` | Not started | - |
+| `Entity:SetSpawnFlags` | Tested | - |
+| `Entity:SetTrigger` | Not started | - |
+| `Entity:SetUseType` | Not started | - |
+| `Entity:SetVar` | Tested | - |
+| `Entity:SetVelocity` | Not started | - |
+| `Entity:Spawn` | Tested | - |
+| `Entity:StopSound` | Not started | - |
+| `Entity:TakeDamage` | Not started | - |
+| `Entity:TakeDamageInfo` | Not started | - |
+| `Entity:TestPVS` | Not started | - |
+| `Entity:Use` | Not started | - |
+| `Entity:Visible` | Not started | - |
+| `Entity:WorldSpaceCenter` | Not started | - |
+| `Entity:WorldToLocal` | Tested | - |
+| `Entity:WorldToLocalAngles` | Tested | - |
 | `Error` | Tested | - |
 | `ErrorNoHalt` | Tested | - |
 | `ErrorNoHaltWithStack` | Tested | - |
@@ -115,23 +268,135 @@ them raises a standard "attempt to call a nil value" error.
 | `Format` | Tested | - |
 | `FrameTime` | Tested | Returns the configured tick interval. |
 | `GetConVar` | Not started | - |
+| `GetGlobal2Angle` | Tested | - |
+| `GetGlobal2Bool` | Tested | - |
+| `GetGlobal2Entity` | Tested | - |
+| `GetGlobal2Float` | Tested | - |
+| `GetGlobal2Int` | Tested | - |
+| `GetGlobal2String` | Tested | - |
+| `GetGlobal2Var` | Tested | - |
+| `GetGlobal2Vector` | Tested | - |
+| `GetGlobalAngle` | Tested | - |
+| `GetGlobalBool` | Tested | - |
+| `GetGlobalEntity` | Tested | - |
+| `GetGlobalFloat` | Tested | - |
+| `GetGlobalInt` | Tested | - |
+| `GetGlobalString` | Tested | - |
+| `GetGlobalVar` | Tested | - |
+| `GetGlobalVector` | Tested | - |
 | `HSLToColor` | Tested | - |
 | `HSVToColor` | Tested | - |
 | `HWBToColor` | Tested | - |
 | `HexToColor` | Tested | - |
 | `IsColor` | Tested | - |
-| `IsEntity` | Partially implemented | Always false, since entities do not exist yet. |
+| `IsEntity` | Tested | - |
 | `IsTableOfEntitiesValid` | Tested | - |
 | `IsValid` | Tested | - |
 | `Lerp` | Tested | - |
 | `LerpAngle` | Tested | - |
 | `LerpVector` | Tested | - |
+| `LocalPlayer` | Not started | - |
+| `LocalToWorld` | Tested | - |
 | `Msg` | Tested | - |
 | `MsgAll` | Not started | - |
 | `MsgC` | Partially implemented | Colors are dropped. |
 | `MsgN` | Tested | - |
-| `Player` | Not started | - |
-| `PrintMessage` | Not started | - |
+| `Player` | Tested | - |
+| `Player:AccountID` | Tested | - |
+| `Player:AddDeaths` | Tested | - |
+| `Player:AddFrags` | Tested | - |
+| `Player:Alive` | Tested | - |
+| `Player:Armor` | Tested | - |
+| `Player:Ban` | Not started | - |
+| `Player:ChatPrint` | Partially implemented | In the simulated world, the message goes to the script output. |
+| `Player:ConCommand` | Not started | - |
+| `Player:Crouching` | Not started | - |
+| `Player:Deaths` | Tested | - |
+| `Player:DropWeapon` | Not started | - |
+| `Player:EnterVehicle` | Not started | - |
+| `Player:ExitVehicle` | Not started | - |
+| `Player:Frags` | Tested | - |
+| `Player:Freeze` | Tested | - |
+| `Player:GetActiveWeapon` | Not started | - |
+| `Player:GetAimVector` | Tested | - |
+| `Player:GetAmmoCount` | Not started | - |
+| `Player:GetEyeTrace` | Not started | - |
+| `Player:GetEyeTraceNoCursor` | Not started | - |
+| `Player:GetInfo` | Not started | - |
+| `Player:GetInfoNum` | Not started | - |
+| `Player:GetMaxArmor` | Tested | - |
+| `Player:GetName` | Tested | - |
+| `Player:GetPData` | Not started | - |
+| `Player:GetRagdollEntity` | Not started | - |
+| `Player:GetRunSpeed` | Not started | - |
+| `Player:GetShootPos` | Tested | - |
+| `Player:GetUserGroup` | Tested | - |
+| `Player:GetVehicle` | Not started | - |
+| `Player:GetViewEntity` | Not started | - |
+| `Player:GetViewModel` | Not started | - |
+| `Player:GetWalkSpeed` | Not started | - |
+| `Player:GetWeapon` | Not started | - |
+| `Player:GetWeapons` | Not started | - |
+| `Player:Give` | Not started | - |
+| `Player:GiveAmmo` | Not started | - |
+| `Player:GodDisable` | Tested | - |
+| `Player:GodEnable` | Tested | - |
+| `Player:HasGodMode` | Tested | - |
+| `Player:HasWeapon` | Not started | - |
+| `Player:IPAddress` | Tested | - |
+| `Player:InVehicle` | Not started | - |
+| `Player:IsAdmin` | Tested | - |
+| `Player:IsBot` | Tested | - |
+| `Player:IsConnected` | Tested | - |
+| `Player:IsFrozen` | Tested | - |
+| `Player:IsFullyAuthenticated` | Tested | - |
+| `Player:IsListenServerHost` | Tested | - |
+| `Player:IsSuperAdmin` | Tested | - |
+| `Player:IsUserGroup` | Tested | - |
+| `Player:KeyDown` | Not started | - |
+| `Player:KeyPressed` | Not started | - |
+| `Player:Kick` | Partially implemented | The reason is ignored. |
+| `Player:Kill` | Partially implemented | `DoPlayerDeath` is not called, since it needs damage information. |
+| `Player:KillSilent` | Tested | - |
+| `Player:LagCompensation` | Not started | - |
+| `Player:Lock` | Not started | - |
+| `Player:Name` | Tested | - |
+| `Player:Nick` | Tested | - |
+| `Player:Ping` | Not started | - |
+| `Player:PrintMessage` | Partially implemented | In the simulated world, the message goes to the script output. |
+| `Player:RemoveAllAmmo` | Not started | - |
+| `Player:RemovePData` | Not started | - |
+| `Player:SelectWeapon` | Not started | - |
+| `Player:SendLua` | Not started | - |
+| `Player:SetAmmo` | Not started | - |
+| `Player:SetArmor` | Tested | - |
+| `Player:SetDeaths` | Tested | - |
+| `Player:SetEyeAngles` | Tested | - |
+| `Player:SetFrags` | Tested | - |
+| `Player:SetHands` | Not started | - |
+| `Player:SetJumpPower` | Not started | - |
+| `Player:SetMaxArmor` | Tested | - |
+| `Player:SetPData` | Not started | - |
+| `Player:SetRunSpeed` | Not started | - |
+| `Player:SetTeam` | Tested | - |
+| `Player:SetUserGroup` | Tested | - |
+| `Player:SetWalkSpeed` | Not started | - |
+| `Player:SetupHands` | Not started | - |
+| `Player:Spectate` | Not started | - |
+| `Player:SpectateEntity` | Not started | - |
+| `Player:SteamID` | Tested | - |
+| `Player:SteamID64` | Tested | - |
+| `Player:StripAmmo` | Not started | - |
+| `Player:StripWeapon` | Not started | - |
+| `Player:StripWeapons` | Not started | - |
+| `Player:Team` | Tested | - |
+| `Player:TimeConnected` | Tested | - |
+| `Player:UnLock` | Not started | - |
+| `Player:UnSpectate` | Not started | - |
+| `Player:UniqueID` | Tested | - |
+| `Player:UserID` | Tested | - |
+| `Player:ViewPunch` | Not started | - |
+| `PrintMessage` | Partially implemented | In the simulated world, the message goes to the script output. |
 | `PrintTable` | Tested | - |
 | `RandomPairs` | Tested | - |
 | `RealTime` | Partially implemented | Follows the virtual clock instead of real time. |
@@ -139,6 +404,24 @@ them raises a standard "attempt to call a nil value" error.
 | `RunConsoleCommand` | Not started | - |
 | `RunString` | Not started | - |
 | `STNDRD` | Tested | - |
+| `SafeRemoveEntity` | Tested | - |
+| `SafeRemoveEntityDelayed` | Tested | - |
+| `SetGlobal2Angle` | Tested | - |
+| `SetGlobal2Bool` | Tested | - |
+| `SetGlobal2Entity` | Tested | - |
+| `SetGlobal2Float` | Tested | - |
+| `SetGlobal2Int` | Tested | - |
+| `SetGlobal2String` | Tested | - |
+| `SetGlobal2Var` | Tested | - |
+| `SetGlobal2Vector` | Tested | - |
+| `SetGlobalAngle` | Tested | - |
+| `SetGlobalBool` | Tested | - |
+| `SetGlobalEntity` | Tested | - |
+| `SetGlobalFloat` | Tested | - |
+| `SetGlobalInt` | Tested | - |
+| `SetGlobalString` | Tested | - |
+| `SetGlobalVar` | Tested | - |
+| `SetGlobalVector` | Tested | - |
 | `SortedPairs` | Tested | - |
 | `SortedPairsByMemberValue` | Tested | - |
 | `SortedPairsByValue` | Tested | - |
@@ -182,6 +465,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Vector:WithinAABox` | Tested | - |
 | `Vector:Zero` | Tested | - |
 | `VectorRand` | Tested | - |
+| `WorldToLocal` | Tested | - |
 | `bit.arshift` | Tested | - |
 | `bit.band` | Tested | - |
 | `bit.bnot` | Tested | - |
@@ -195,13 +479,20 @@ them raises a standard "attempt to call a nil value" error.
 | `bit.tobit` | Tested | - |
 | `bit.tohex` | Tested | - |
 | `concommand.Add` | Not started | - |
-| `ents.Create` | Not started | - |
-| `ents.FindByClass` | Not started | - |
-| `ents.FindByName` | Not started | - |
-| `ents.FindInBox` | Not started | - |
-| `ents.FindInSphere` | Not started | - |
-| `ents.GetAll` | Not started | - |
-| `ents.GetByIndex` | Not started | - |
+| `ents.Create` | Partially implemented | In the simulated world, every class exists. |
+| `ents.FindAlongRay` | Not started | - |
+| `ents.FindByClass` | Tested | - |
+| `ents.FindByClassAndParent` | Tested | - |
+| `ents.FindByModel` | Tested | - |
+| `ents.FindByName` | Tested | - |
+| `ents.FindInBox` | Partially implemented | Compares the position of entities, not their size. |
+| `ents.FindInCone` | Not started | - |
+| `ents.FindInPVS` | Not started | - |
+| `ents.FindInSphere` | Partially implemented | Compares the position of entities, not their size. |
+| `ents.GetAll` | Tested | - |
+| `ents.GetByIndex` | Tested | - |
+| `ents.GetCount` | Tested | - |
+| `ents.Iterator` | Tested | - |
 | `file.Append` | Tested | - |
 | `file.AsyncRead` | Not started | - |
 | `file.CreateDir` | Tested | - |
@@ -215,9 +506,13 @@ them raises a standard "attempt to call a nil value" error.
 | `file.Size` | Tested | - |
 | `file.Time` | Tested | - |
 | `file.Write` | Tested | - |
+| `game.CleanUpMap` | Not started | - |
 | `game.ConsoleCommand` | Not started | - |
-| `game.GetMap` | Not started | - |
-| `game.MaxPlayers` | Not started | - |
+| `game.GetMap` | Tested | - |
+| `game.GetWorld` | Tested | - |
+| `game.IsDedicated` | Tested | - |
+| `game.MaxPlayers` | Tested | - |
+| `game.SinglePlayer` | Tested | - |
 | `hook.Add` | Tested | - |
 | `hook.Call` | Tested | Hooks run in insertion order. Garry's Mod does not define an order. |
 | `hook.GetTable` | Partially implemented | Returns a copy: changing the table does not change the hooks. |
@@ -228,7 +523,7 @@ them raises a standard "attempt to call a nil value" error.
 | `include` | Partially implemented | Searches next to the requesting file, then from the include root. |
 | `isangle` | Tested | - |
 | `isbool` | Tested | - |
-| `isentity` | Partially implemented | Always false, since entities do not exist yet. |
+| `isentity` | Tested | - |
 | `isfunction` | Tested | - |
 | `ismatrix` | Partially implemented | Always false, since matrices do not exist yet. |
 | `isnumber` | Tested | - |
@@ -312,9 +607,17 @@ them raises a standard "attempt to call a nil value" error.
 | `net.WriteString` | Not started | - |
 | `net.WriteTable` | Not started | - |
 | `net.WriteUInt` | Not started | - |
-| `player.GetAll` | Not started | - |
-| `player.GetByID` | Not started | - |
-| `player.GetCount` | Not started | - |
+| `player.CreateNextBot` | Tested | - |
+| `player.GetAll` | Tested | - |
+| `player.GetBots` | Tested | - |
+| `player.GetByAccountID` | Tested | - |
+| `player.GetByID` | Tested | - |
+| `player.GetBySteamID` | Tested | - |
+| `player.GetBySteamID64` | Tested | - |
+| `player.GetByUniqueID` | Tested | - |
+| `player.GetCount` | Tested | - |
+| `player.GetHumans` | Tested | - |
+| `player.Iterator` | Tested | - |
 | `resource.AddFile` | Not started | - |
 | `resource.AddWorkshop` | Not started | - |
 | `scripted_ents.Get` | Not started | - |
@@ -400,9 +703,26 @@ them raises a standard "attempt to call a nil value" error.
 | `table.getn` | Tested | - |
 | `table.maxn` | Tested | - |
 | `table.move` | Tested | - |
-| `team.GetName` | Not started | - |
-| `team.GetPlayers` | Not started | - |
-| `team.SetUp` | Not started | - |
+| `team.AddScore` | Tested | - |
+| `team.BestAutoJoinTeam` | Tested | - |
+| `team.GetAllTeams` | Tested | - |
+| `team.GetClass` | Tested | - |
+| `team.GetColor` | Tested | - |
+| `team.GetName` | Tested | - |
+| `team.GetPlayers` | Tested | - |
+| `team.GetScore` | Tested | - |
+| `team.GetSpawnPoint` | Tested | - |
+| `team.GetSpawnPoints` | Tested | - |
+| `team.Joinable` | Tested | - |
+| `team.NumPlayers` | Tested | - |
+| `team.SetClass` | Tested | - |
+| `team.SetColor` | Tested | - |
+| `team.SetScore` | Tested | - |
+| `team.SetSpawnPoint` | Tested | - |
+| `team.SetUp` | Tested | - |
+| `team.TotalDeaths` | Tested | - |
+| `team.TotalFrags` | Tested | - |
+| `team.Valid` | Tested | - |
 | `timer.Adjust` | Tested | - |
 | `timer.Create` | Tested | Runs on a virtual clock that only moves when the host advances it. A timer whose callback fails is removed. |
 | `timer.Destroy` | Tested | Deprecated alias of timer.Remove. |
@@ -424,6 +744,8 @@ them raises a standard "attempt to call a nil value" error.
 | `util.JSONToTable` | Tested | - |
 | `util.PrecacheModel` | Not started | - |
 | `util.PrecacheSound` | Not started | - |
+| `util.SteamIDFrom64` | Tested | - |
+| `util.SteamIDTo64` | Tested | - |
 | `util.TableToJSON` | Tested | - |
 | `util.TraceLine` | Not started | - |
 | `weapons.Get` | Not started | - |

@@ -68,7 +68,7 @@ Error objects such as tables cross host calls unchanged.
 ## Host objects
 
 `ILuaExecutionContext.CreateUserData` wraps a C# object in a Lua userdata with a metatable. Lua code can only use it
-through that metatable. `Vector` and `Angle` work this way, and entities are planned to.
+through that metatable. `Vector`, `Angle`, files and entities work this way.
 
 ## Host calls into Lua
 

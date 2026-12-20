@@ -27,6 +27,8 @@ public sealed class GeometryLibrary(MetaTableRegistry registry) : ILuaLibrary
         InstallAngleMethods();
         context.Register("LerpVector", LerpVector);
         context.Register("LerpAngle", LerpAngle);
+        context.Register("LocalToWorld", arguments => Convert(arguments, (space, value) => space.ToWorld(value)));
+        context.Register("WorldToLocal", arguments => Convert(arguments, (space, value) => space.ToLocal(value)));
     }
 
     /// <summary>Creates a <c>Vector</c>. The library must be installed.</summary>
@@ -36,6 +38,26 @@ public sealed class GeometryLibrary(MetaTableRegistry registry) : ILuaLibrary
     /// <summary>Creates an <c>Angle</c>. The library must be installed.</summary>
     /// <param name="components">The pitch, yaw and roll.</param>
     public ScriptValue CreateAngle(Vector3 components) => _angles.Create(components);
+
+    /// <summary>Gets a <c>Vector</c> argument.</summary>
+    /// <param name="arguments">The arguments.</param>
+    /// <param name="index">The zero-based position.</param>
+    /// <exception cref="LuaExecutionException">The argument is not a vector.</exception>
+    public Vector3 GetVector(HostCallArguments arguments, int index)
+    {
+        ArgumentNullException.ThrowIfNull(arguments);
+        return _vectors.Get(arguments, index).Components;
+    }
+
+    /// <summary>Gets an <c>Angle</c> argument.</summary>
+    /// <param name="arguments">The arguments.</param>
+    /// <param name="index">The zero-based position.</param>
+    /// <exception cref="LuaExecutionException">The argument is not an angle.</exception>
+    public Vector3 GetAngle(HostCallArguments arguments, int index)
+    {
+        ArgumentNullException.ThrowIfNull(arguments);
+        return _angles.Get(arguments, index).Components;
+    }
 
     private void InstallVectorMethods()
     {
@@ -77,6 +99,14 @@ public sealed class GeometryLibrary(MetaTableRegistry registry) : ILuaLibrary
             self.Components,
             _vectors.Get(arguments, 1).Components,
             arguments.GetNumber(2)));
+    }
+
+    /// <summary>Converts a position and angles between the map and the space given by the last two arguments.</summary>
+    private ScriptValue[] Convert(HostCallArguments arguments, Func<Transform, Transform, Transform> convert)
+    {
+        var value = new Transform(GetVector(arguments, 0), GetAngle(arguments, 1));
+        var result = convert(new Transform(GetVector(arguments, 2), GetAngle(arguments, 3)), value);
+        return [CreateVector(result.Position), CreateAngle(result.Angles)];
     }
 
     private void AddMeasure(string name, Func<Vector3, float> measure) =>

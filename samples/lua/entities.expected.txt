@@ -1,0 +1,7 @@
+Alice joined the Builders
+Entity [17][prop_physics]	Player [1][Alice]
+2 entities near Alice
+true	true
+[to Alice] You got 25 back
+false	[NULL Entity]
+525

@@ -27,7 +27,7 @@ public sealed class CommandTests
     {
         var result = await CliRunner.RunAsync("runtime", "test", CliRunner.Sample("lua"));
 
-        Assert.Contains("6 of 6 passed", result.Output, StringComparison.Ordinal);
+        Assert.Contains("7 of 7 passed", result.Output, StringComparison.Ordinal);
         Assert.Equal(0, result.ExitCode);
     }
 
@@ -49,7 +49,7 @@ public sealed class CommandTests
     [Fact]
     public async Task Compatibility_commands_read_the_catalog()
     {
-        var inspect = await CliRunner.RunAsync("compatibility", "inspect", "ents.Create");
+        var inspect = await CliRunner.RunAsync("compatibility", "inspect", "Entity:GetPhysicsObject");
         var list = await CliRunner.RunAsync("compatibility", "list", "--status", "tested", "--json");
 
         Assert.Contains("NotStarted", inspect.Output, StringComparison.Ordinal);

@@ -1,0 +1,26 @@
+namespace Portal.GMod.Entities.Worlds;
+
+/// <summary>The game behind the entities. A game engine adapter implements it.</summary>
+public interface IWorld
+{
+    /// <summary>The map name, without extension.</summary>
+    string MapName { get; }
+
+    /// <summary>The number of player slots, from 1 to 128.</summary>
+    int MaxPlayers { get; }
+
+    /// <summary>Whether the server has no local player.</summary>
+    bool IsDedicated { get; }
+
+    /// <summary>Creates what represents an entity in the game.</summary>
+    /// <param name="className">The entity class. The map is <c>worldspawn</c> and players are <c>player</c>.</param>
+    /// <returns>The body, or <see langword="null"/> if the class does not exist.</returns>
+    IEntityBody? CreateBody(string className);
+
+    /// <summary>Shows a message on the screen of a player.</summary>
+    /// <param name="player">The body of the player.</param>
+    /// <param name="destination">Where to show the message.</param>
+    /// <param name="text">The message.</param>
+    /// <returns>Whether the player has a screen. Otherwise the message goes to the script output.</returns>
+    bool TryShowMessage(IEntityBody player, MessageDestination destination, string text);
+}

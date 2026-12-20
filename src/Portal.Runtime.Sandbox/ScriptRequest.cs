@@ -22,6 +22,9 @@ public sealed record ScriptRequest
     /// <summary>The side the script runs on.</summary>
     public ScriptRealm Realm { get; init; } = ScriptRealm.Server;
 
+    /// <summary>The names of the players that join after the script, in order.</summary>
+    public IReadOnlyList<string> Players { get; init; } = [];
+
     /// <summary>The virtual time, in seconds, to let timers run after the script.</summary>
     public double AdvanceSeconds { get; init; }
 

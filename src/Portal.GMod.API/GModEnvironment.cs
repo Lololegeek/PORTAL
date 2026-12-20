@@ -1,6 +1,8 @@
 using Portal.GMod.API.Catalog;
 using Portal.GMod.API.Libraries;
 using Portal.GMod.API.Modules;
+using Portal.GMod.Entities;
+using Portal.GMod.Entities.Management;
 using Portal.GMod.Files.Libraries;
 using Portal.GMod.Hooks;
 using Portal.GMod.Json;
@@ -18,6 +20,7 @@ public sealed class GModEnvironment
 {
     private readonly HookLibrary _hooks = new();
     private readonly ClientFileLibrary _clientFiles;
+    private readonly EntityLibrary _entities;
     private readonly IReadOnlyList<ILuaLibrary> _libraries;
 
     /// <summary>Creates the compatibility layer.</summary>
@@ -31,6 +34,7 @@ public sealed class GModEnvironment
         var geometry = new GeometryLibrary(metaTables);
         var files = new FileTracker();
         _clientFiles = new ClientFileLibrary(options.Realm, options.ModuleResolver, files);
+        _entities = new EntityLibrary(options.World, Timers, geometry, metaTables, options.Realm);
         _libraries =
         [
             new RealmLibrary(options.Realm),
@@ -47,6 +51,7 @@ public sealed class GModEnvironment
             new IncludeLibrary(options.ModuleResolver, files),
             _clientFiles,
             new ScriptLibrary(),
+            _entities,
             new UnsupportedApiLibrary(ApiCatalog.Default, metaTables),
         ];
     }
@@ -56,6 +61,12 @@ public sealed class GModEnvironment
 
     /// <summary>The files that <c>AddCSLuaFile</c> marked for clients, in order.</summary>
     public IReadOnlyList<string> ClientFiles => _clientFiles.Names;
+
+    /// <summary>The entities.</summary>
+    public EntityManager Entities => _entities.Entities;
+
+    /// <summary>The players. Use it to make some join the server.</summary>
+    public PlayerManager Players => _entities.Players;
 
     /// <summary>The timers and the virtual clock.</summary>
     public TimerScheduler Timers { get; }

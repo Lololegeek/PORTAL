@@ -62,7 +62,7 @@ public sealed class HookLibrary : ILuaLibrary
         var isUsable = identifier.Kind switch
         {
             ScriptValueKind.String => true,
-            ScriptValueKind.Table or ScriptValueKind.Opaque => context.Index(identifier, "IsValid").IsTruthy,
+            ScriptValueKind.Table or ScriptValueKind.UserData or ScriptValueKind.Opaque => context.Index(identifier, "IsValid").IsTruthy,
             _ => false,
         };
         return isUsable ? identifier : throw arguments.BadArgument(1, "string");

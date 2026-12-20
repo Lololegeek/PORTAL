@@ -82,6 +82,26 @@ public sealed class RuntimeRunTests
         Assert.Equal("x", await File.ReadAllTextAsync(Path.Combine(data, "a.txt"), TestContext.Current.CancellationToken));
     }
 
+    [Theory]
+    [InlineData]
+    [InlineData("--in-process")]
+    public async Task Players_join_after_the_script_and_before_the_timers(params string[] options)
+    {
+        using var script = new TemporaryScript(
+            """
+            hook.Add('PlayerInitialSpawn', 'welcome', function(ply) print(ply:Nick(), ply:SteamID()) end)
+            timer.Simple(1, function() print(player.GetCount()) end)
+            """);
+
+        var result = await CliRunner.RunAsync(
+            [
+                "runtime", "run", script.FilePath,
+                "--player", "Zoé", "--player", "Max Power", "--advance", "1", .. options,
+            ]);
+
+        Assert.Equal(new CliResult(0, "Zoé\tSTEAM_0:1:0\nMax Power\tSTEAM_0:0:1\n2\n", string.Empty), result);
+    }
+
     [Fact]
     public async Task Verbose_logs_stay_out_of_the_output()
     {

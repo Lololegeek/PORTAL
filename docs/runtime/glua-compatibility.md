@@ -55,9 +55,9 @@ that is missing or empty is reported as a non-fatal error. On the client, the fu
 Differences:
 
 - Writing an unknown component, such as `vector.speed = 1`, is an error.
-- `FindMetaTable` returns `nil` for types that do not exist yet, such as `Entity` and `Player`. A script that extends
+- `FindMetaTable` returns `nil` for types that do not exist yet, such as `Weapon` and `Panel`. A script that extends
   them fails at that line.
-- `isentity`, `ispanel` and `ismatrix` always return `false`.
+- `ispanel` and `ismatrix` always return `false`.
 
 ## Utilities
 
@@ -102,6 +102,41 @@ Differences:
 - Reading past the end returns `nil`. Using a closed file, or writing to a file open for reading, is an error. The wiki
   does not describe these cases.
 - On Linux, the names in a directory of the disk are case-sensitive when reading, as in Garry's Mod.
+
+## Entities
+
+Entities and players live in an `IWorld`. The default one, `SimulatedWorld`, has no game: entities keep the position,
+model, color, health, owner and parent they are given, but nothing moves, collides or takes damage by itself. Functions
+that need a game, such as `Entity:GetPhysicsObject` and `Player:GetEyeTrace`, raise a compatibility error.
+
+As in Garry's Mod, index 0 is the map, the next ones are reserved for players, and an entity passed to `Remove` stays
+valid until the next tick. The tick comes from the virtual clock: without `--advance` or `timer.Advance`, entities are
+never removed. A removed entity is equal to `NULL`, and almost every method raises an error on it. Differences:
+
+- `ents.Create` accepts any class, since a simulated world cannot know which ones exist. Scripted entities do not exist
+  yet, so `Initialize` and `Think` do not run.
+- Weapons, vehicles and NPCs have the type `Entity`. `IsWeapon`, `IsVehicle` and `IsNPC` look at the prefix of the class.
+- `ents.FindInSphere` and `ents.FindInBox` compare positions, as entities have no size.
+- Attaching an entity to itself or to its descendants is an error.
+- `CallOnRemove` functions run after the `EntityRemoved` hooks, in the order they were added. They are not in the
+  `OnDieFunctions` field.
+- Network variables are stored but not sent. The limits on their number and length do not apply.
+- `Entity:GetNWString` and the similar functions return the default if the variable has another type.
+
+## Players
+
+`player.CreateNextBot` adds a bot. The host adds other players with `GModEnvironment.Players.Connect`, and the command
+line with `--player`. They join after the script, with the Steam accounts `STEAM_0:1:0`, `STEAM_0:0:1` and so on.
+
+A connection runs `PlayerConnect`, `OnEntityCreated`, `PlayerAuthed` (not for bots), `PlayerInitialSpawn` and
+`PlayerSpawn`. The host calls `hook.Call`, so a script that replaces it receives these events. A hook that fails is
+reported and the connection goes on. Differences:
+
+- There is no gamemode yet. `PlayerSpawn` gives no weapons or model, and death changes no score.
+- `PlayerAuthed` runs before `PlayerInitialSpawn`. The wiki does not give the order.
+- `Player:Kill` does not call `DoPlayerDeath`, and the player counts as both the weapon and the killer.
+- Messages go to the script output, after the name of the player.
+- User groups are not read from `settings/users.txt`.
 
 ## Hooks
 

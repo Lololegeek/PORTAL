@@ -1,0 +1,20 @@
+TEAM_CONNECTING = 0
+TEAM_UNASSIGNED = 1001
+TEAM_SPECTATOR = 1002
+
+HUD_PRINTNOTIFY = 1
+HUD_PRINTCONSOLE = 2
+HUD_PRINTTALK = 3
+HUD_PRINTCENTER = 4
+
+-- The documented entity flags, from the lowest bit to the highest.
+local flags = {
+    "ONGROUND", "DUCKING", "ANIMDUCKING", "WATERJUMP", "ONTRAIN", "INRAIN", "FROZEN", "ATCONTROLS",
+    "CLIENT", "FAKECLIENT", "INWATER", "FLY", "SWIM", "CONVEYOR", "NPC", "GODMODE",
+    "NOTARGET", "AIMTARGET", "PARTIALGROUND", "STATICPROP", "GRAPHED", "GRENADE", "STEPMOVEMENT", "DONTTOUCH",
+    "BASEVELOCITY", "WORLDBRUSH", "OBJECT", "KILLME",
+}
+
+for position, name in ipairs(flags) do
+    _G["FL_" .. name] = 2 ^ (position - 1)
+end

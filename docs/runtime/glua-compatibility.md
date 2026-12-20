@@ -15,6 +15,7 @@ so errors point to the original source.
 | `a && b`, `a \|\| b` | `a and b`, `a or b` |
 | `// comment`, `/* comment */` | Removed |
 | `continue` | `goto` to the end of the loop body |
+| `goto` used as a name, such as `ulx.goto` | `glua_goto` |
 | `DEFINE_BASECLASS(name)` | `local BaseClass = baseclass.Get(name)` |
 
 Limits:
@@ -22,6 +23,8 @@ Limits:
 - In a `repeat` loop, `continue` is refused when the `until` condition uses a local variable of the body. The error
   says so.
 - A variable cannot be named `continue`. Fields and Lua 5.2 labels can.
+- As in LuaJIT, `goto` followed by a label name is a jump; anywhere else it is a name, renamed in the whole file.
+  A name read from a string, such as `ulx["goto"]`, is not renamed.
 - Syntax errors found by the engine quote the translated code, such as `near 'and'` for `&&`.
 
 In December 2026, all 937 Lua files of the public [Garry's Mod](https://github.com/Facepunch/garrysmod) and
@@ -187,6 +190,23 @@ Still missing, each raising an explicit compatibility error:
 
 The `rive` self test does not finish yet: its checks on NPCs, weapons and vehicles fail, and it stops at a missing
 NPC that needs the traces above. It is not counted as passing.
+
+### Nova City RP
+
+A second DarkRP server with about twenty Workshop addons (ULib and ULX, FAdmin, ARC9, Glide and others) and its own
+`novacity` addon was run the same way in December 2026. That run needed `ProtectedCall`, `gameevent.Listen`,
+`sound.Add`, `game.AddAmmoType`, `Player:GetGravity`, `IMaterial:SetInt`, `Entity:WaterLevel`, `Entity:SetDSP`,
+`engine.GetAddons` and `goto` as a name. With them, all 76 files of `novacity` load and its 46 jobs are registered.
+
+It still fails:
+
+- `Al` stays in team 1001 "Unassigned" without money, so DarkRP's `PlayerSelectSpawn` finds no job table. The cause
+  is not found yet; a longer run does not change it.
+- ULib reads the `PlayerAuthSpawn` hook, which Garry's Mod adds in `includes/extensions/player_auth.lua`. PORTAL does
+  not load the `includes/extensions` files of the server yet.
+- `glide_wheel` reads the `PhysObj` metatable, which does not exist without physics.
+- `HTTP`, `util.Compress`, `Entity:GetSolid` and `Entity:GetInternalVariable` raise explicit compatibility errors.
+- The Glide tool `glide_bullet_proof_tires` is missing from the server's files.
 
 ## Network messages
 

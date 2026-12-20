@@ -51,6 +51,8 @@ public sealed class GamemodeLibrary : ILuaLibrary
             return [];
         });
         context.Register("engine.ActiveGamemode", _ => [ScriptValue.FromText(Session.GamemodeName)]);
+        // PORTAL does not list the mounted addons yet, so the list is empty.
+        context.Register("engine.GetAddons", _ => [ScriptValue.FromTable(context.CreateTable())]);
         if (_realm == ScriptRealm.Client)
         {
             // Demos are recorded and played by a game client; a simulated one does neither.

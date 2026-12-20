@@ -20,6 +20,16 @@ public sealed class MaterialLibrary(MetaTableRegistry registry) : ILuaLibrary
         metatable[ScriptValue.FromText("__index")] = ScriptValue.FromTable(metatable);
         AddMethod("GetName", material => material.Name);
         AddMethod("__tostring", material => $"Material [{material.Name}]");
+        metatable[ScriptValue.FromText("SetInt")] = ScriptValue.FromFunction(context.CreateFunction("SetInt", arguments =>
+        {
+            // Shader parameters are accepted but not kept: nothing draws them.
+            if (!arguments[0].TryGetHostObject<MaterialReference>(out _))
+            {
+                throw arguments.BadArgument(0, TypeName);
+            }
+
+            return [];
+        }));
 
         context.Register("Material", arguments =>
         {

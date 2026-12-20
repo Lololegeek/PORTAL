@@ -16,6 +16,10 @@ public sealed class GLuaTranslatorTests
     [InlineData("a --[[ b\n ]] c", "a  \n c")]
     [InlineData("a --[==[ ]] \n ]==] c", "a  \n c")]
     [InlineData("a/b", "a/b")]
+    [InlineData("function ulx.goto(p) return goto end", "function ulx.glua_goto(p) return glua_goto end")]
+    [InlineData("local t = {goto = 1}", "local t = {glua_goto = 1}")]
+    [InlineData("for i = 1, 2 do goto skip ::skip:: end", "for i = 1, 2 do goto skip ::skip:: end")]
+    [InlineData("t.goto = f(goto)", "t.glua_goto = f(glua_goto)")]
     [InlineData("#!/usr/bin/lua it's\nreturn 1", " \nreturn 1")]
     public void Operators_and_comments_become_standard_lua(string source, string expected)
     {

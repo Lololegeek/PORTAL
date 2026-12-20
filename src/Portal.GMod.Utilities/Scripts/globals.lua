@@ -17,6 +17,11 @@ function TimedCos(frequency, low, high, offset)
     return low + math.cos(frequency * math.tau * CurTime() + offset) * (high - low) / 2
 end
 
+-- Calls a function in protected mode: true and its results, or false and the error.
+function ProtectedCall(func, ...)
+    return pcall(func, ...)
+end
+
 function IsTableOfEntitiesValid(entities)
     if !entities then return false end
 

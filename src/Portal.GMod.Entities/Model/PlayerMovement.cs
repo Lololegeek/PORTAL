@@ -29,6 +29,9 @@ public sealed class PlayerMovement
     /// <summary>The strength of a jump.</summary>
     public double JumpPower { get; set; } = 200;
 
+    /// <summary>The gravity scale of the player. 1 is the default.</summary>
+    public double Gravity { get; set; } = 1;
+
     /// <summary>The speed on ladders.</summary>
     public double LadderClimbSpeed { get; set; } = 200;
 

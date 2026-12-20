@@ -271,6 +271,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:SetColor` | Tested | - |
 | `Entity:SetColor4Part` | Tested | - |
 | `Entity:SetCreator` | Tested | - |
+| `Entity:SetDSP` | Partially implemented | Accepted and not kept: no sound effect is played. |
 | `Entity:SetDTAngle` | Tested | - |
 | `Entity:SetDTBool` | Tested | - |
 | `Entity:SetDTEntity` | Tested | - |
@@ -329,6 +330,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:TestPVS` | Not started | - |
 | `Entity:Use` | Partially implemented | Only scripted entities react. Others raise a compatibility error. |
 | `Entity:Visible` | Not started | - |
+| `Entity:WaterLevel` | Partially implemented | Always 0: the simulated world has no water. |
 | `Entity:WorldSpaceCenter` | Not started | - |
 | `Entity:WorldToLocal` | Tested | - |
 | `Entity:WorldToLocalAngles` | Tested | - |
@@ -388,8 +390,10 @@ them raises a standard "attempt to call a nil value" error.
 | `GetHostName` | Tested | - |
 | `HSLToColor` | Tested | - |
 | `HSVToColor` | Tested | - |
+| `HTTP` | Not started | - |
 | `HWBToColor` | Tested | - |
 | `HexToColor` | Tested | - |
+| `IMaterial:SetInt` | Partially implemented | Accepted and not kept: nothing draws. |
 | `IncludeCS` | Tested | - |
 | `IsColor` | Tested | - |
 | `IsEntity` | Tested | - |
@@ -440,6 +444,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Player:GetDuckSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:GetEyeTrace` | Not started | - |
 | `Player:GetEyeTraceNoCursor` | Not started | - |
+| `Player:GetGravity` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:GetHands` | Tested | - |
 | `Player:GetHull` | Tested | - |
 | `Player:GetHullDuck` | Tested | - |
@@ -510,6 +515,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Player:SetDuckSpeed` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:SetEyeAngles` | Tested | - |
 | `Player:SetFrags` | Tested | - |
+| `Player:SetGravity` | Tested | Kept by the simulated world; movement is not simulated. |
 | `Player:SetHands` | Tested | - |
 | `Player:SetHull` | Tested | - |
 | `Player:SetHullDuck` | Tested | - |
@@ -547,6 +553,7 @@ them raises a standard "attempt to call a nil value" error.
 | `PrecacheParticleSystem` | Tested | Nothing is loaded without a game engine. |
 | `PrintMessage` | Partially implemented | In the simulated world, the message goes to the script output. |
 | `PrintTable` | Tested | - |
+| `ProtectedCall` | Tested | Same as pcall: returns true and the results, or false and the error. |
 | `RandomPairs` | Tested | - |
 | `RealTime` | Partially implemented | Follows the virtual clock instead of real time. |
 | `RecipientFilter` | Tested | - |
@@ -668,6 +675,7 @@ them raises a standard "attempt to call a nil value" error.
 | `debug.traceback` | Tested | - |
 | `derma.*` | Not started | The whole library draws or reads input on a game client. |
 | `engine.ActiveGamemode` | Tested | - |
+| `engine.GetAddons` | Partially implemented | Always empty: PORTAL does not list the mounted addons yet. |
 | `engine.GetGamemodes` | Tested | Read from the description files of the server. |
 | `engine.IsPlayingDemo` | Tested | A simulated client plays no demo. |
 | `engine.IsRecordingDemo` | Tested | A simulated client records no demo. |
@@ -699,6 +707,7 @@ them raises a standard "attempt to call a nil value" error.
 | `file.Size` | Tested | - |
 | `file.Time` | Tested | - |
 | `file.Write` | Tested | - |
+| `game.AddAmmoType` | Tested | Numbers the ammo type from 1; nothing fires a weapon. |
 | `game.AddParticles` | Tested | Nothing is loaded without a game engine. |
 | `game.CleanUpMap` | Not started | - |
 | `game.ConsoleCommand` | Tested | - |
@@ -886,6 +895,9 @@ them raises a standard "attempt to call a nil value" error.
 | `scripted_ents.IsBasedOn` | Tested | - |
 | `scripted_ents.OnLoaded` | Tested | - |
 | `scripted_ents.Register` | Tested | - |
+| `sound.Add` | Tested | Accepted and not kept: nothing plays without an audio device. |
+| `sound.Play` | Not started | - |
+| `sound.PlayFile` | Not started | - |
 | `sql.Begin` | Tested | - |
 | `sql.Commit` | Tested | - |
 | `sql.IndexExists` | Tested | - |

@@ -18,6 +18,7 @@ internal sealed class PlayerMovementMethods(EntityTypes types) : ILuaLibrary
         AddNumber("DuckSpeed", movement => movement.DuckSpeed, (movement, value) => movement.DuckSpeed = value);
         AddNumber("UnDuckSpeed", movement => movement.UnDuckSpeed, (movement, value) => movement.UnDuckSpeed = value);
         AddNumber("JumpPower", movement => movement.JumpPower, (movement, value) => movement.JumpPower = value);
+        AddNumber("Gravity", movement => movement.Gravity, (movement, value) => movement.Gravity = value);
         AddNumber(
             "LadderClimbSpeed",
             movement => movement.LadderClimbSpeed,

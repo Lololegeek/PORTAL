@@ -14,6 +14,9 @@ internal sealed class EngineStateMethods(EntityTypes types) : ILuaLibrary
 
     public void Install(ILuaExecutionContext context)
     {
+        // The simulated world has no water and plays no sound effects: the values are read or accepted, not kept.
+        types.AddMethod("WaterLevel", (_, _) => [ScriptValue.FromNumber(0)]);
+        types.AddMethod("SetDSP", (_, _) => []);
         AddFlags("Effects", "IsEffectActive", state => state.Effects, (state, value) => state.Effects = value);
         AddFlags("SolidFlags", null, state => state.SolidFlags, (state, value) => state.SolidFlags = value);
         types.AddMethod("SetSolidFlags", (entity, arguments) =>

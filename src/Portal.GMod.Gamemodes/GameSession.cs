@@ -39,9 +39,10 @@ public sealed class GameSession
 
     /// <summary>Starts the game. Call it once, while the runtime executes. Lua errors are reported.</summary>
     /// <param name="gamemodeName">The name of the directory of the gamemode.</param>
+    /// <param name="createEntities">Creates the entities of the map, which do not exist before.</param>
     /// <exception cref="InvalidOperationException">The game has already started.</exception>
     /// <exception cref="LuaExecutionException">The gamemode does not exist.</exception>
-    public void Start(string gamemodeName)
+    public void Start(string gamemodeName, Action? createEntities = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(gamemodeName);
         if (IsStarted)
@@ -66,6 +67,7 @@ public sealed class GameSession
         LoadClasses();
         _events.Fire("PostGamemodeLoaded");
         _events.Fire("Initialize");
+        createEntities?.Invoke();
         _events.Fire("InitPostEntity");
         ScheduleTick();
     }

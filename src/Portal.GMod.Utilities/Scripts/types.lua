@@ -28,6 +28,7 @@ TYPE_ENTITY = 9
 TYPE_VECTOR = 10
 TYPE_ANGLE = 11
 TYPE_FILE = 34
+TYPE_COLOR = 255
 
 local typeIds = {
     ["nil"] = TYPE_NIL,

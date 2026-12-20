@@ -37,9 +37,29 @@ public sealed class RuntimeServerTests : IDisposable
     }
 
     [Fact]
+    public async Task Starts_the_client_of_each_player()
+    {
+        Write("gamemodes/rp/gamemode/init.lua",
+            "util.AddNetworkString('hi') function GM:PlayerInitialSpawn(ply) net.Start('hi') net.Send(ply) end");
+        Write("gamemodes/rp/gamemode/cl_init.lua",
+            """
+            net.Receive("hi", function() print("hi", LocalPlayer()) end)
+            function GM:Initialize() print("initialize", IsValid(LocalPlayer())) end
+            function GM:InitPostEntity() print("entities", IsValid(LocalPlayer())) end
+            """);
+
+        var result = await CliRunner.RunAsync(
+            "runtime", "server", _server.FullName, "--gamemode", "rp", "--player", "Al", "--clients");
+
+        Assert.Equal(
+            new CliResult(0, "[Al] initialize\tfalse\n[Al] entities\ttrue\n[Al] hi\tPlayer [1][Al]\n", string.Empty),
+            result);
+    }
+
+    [Fact]
     public async Task Reports_what_fails()
     {
-        Write("gamemodes/rp/gamemode/init.lua", "net.Start('x')");
+        Write("gamemodes/rp/gamemode/init.lua", "sql.Query('x')");
 
         var result = await CliRunner.RunAsync("runtime", "server", _server.FullName, "--gamemode", "rp");
 

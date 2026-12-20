@@ -19,6 +19,11 @@ internal sealed class SimulationOptions
         Description = "Name of a player who joins after the script. Repeat it for several players.",
     };
 
+    private readonly Option<bool> _clients = new("--clients")
+    {
+        Description = "Also run the code of each player's client, and deliver net messages.",
+    };
+
     private readonly Option<double> _advance = new("--advance")
     {
         Description = "Virtual seconds to let timers run after the script.",
@@ -56,10 +61,18 @@ internal sealed class SimulationOptions
     {
         command.Options.Add(_realm);
         command.Options.Add(_players);
+        command.Options.Add(_clients);
         command.Options.Add(_advance);
         command.Options.Add(_dataDirectory);
         command.Options.Add(_inProcess);
         _limits.AddTo(command);
+        command.Validators.Add(result =>
+        {
+            if (result.GetValue(_clients) && result.GetValue(_realm) == ScriptRealm.Client)
+            {
+                result.AddError("Option '--clients' needs the server realm.");
+            }
+        });
     }
 
     /// <summary>Fills a request with the values of the options.</summary>
@@ -68,6 +81,7 @@ internal sealed class SimulationOptions
         DataDirectory = CreateDataDirectory(parseResult.GetValue(_dataDirectory)),
         Realm = parseResult.GetValue(_realm),
         Players = parseResult.GetValue(_players) ?? [],
+        SimulateClients = parseResult.GetValue(_clients),
         AdvanceSeconds = parseResult.GetValue(_advance),
         Limits = _limits.GetLimits(parseResult),
     };

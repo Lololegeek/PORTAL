@@ -1,3 +1,4 @@
+using Portal.GMod.API;
 using Portal.GMod.API.Catalog;
 using Portal.Runtime.Abstractions;
 
@@ -13,7 +14,11 @@ public sealed class ApiCatalogTests
     public void Catalog_matches_the_runtime(string name)
     {
         Assert.True(ApiCatalog.Default.TryGet(name, out var entry));
-        using var fixture = new GModFixture();
+        using var fixture = new GModFixture(new GModEnvironmentOptions
+        {
+            Realm = entry.Realm ?? ScriptRealm.Server,
+            AllowSimulation = true,
+        });
 
         var expression = name.Split(':') is [var type, var method] ? $"FindMetaTable('{type}').{method}" : name;
         Assert.Equal(["function"], fixture.Run($"print(type({expression}))").Output);

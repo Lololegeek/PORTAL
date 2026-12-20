@@ -1,5 +1,7 @@
 using Portal.GMod.Entities.Worlds;
 using Portal.GMod.Files.Mounts;
+using Portal.GMod.Networking;
+using Portal.GMod.Networking.Transport;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.API;
@@ -21,6 +23,12 @@ public sealed record GModEnvironmentOptions
 
     /// <summary>The game behind the entities. By default, it is simulated.</summary>
     public IWorld World { get; init; } = new SimulatedWorld();
+
+    /// <summary>Carries the messages of the <c>net</c> library. By default, they are lost.</summary>
+    public INetworkTransport NetworkTransport { get; init; } = new DisconnectedTransport();
+
+    /// <summary>The names of the messages. Give a client the same object as its server.</summary>
+    public NetworkStringTable NetworkStrings { get; init; } = new();
 
     /// <summary>The files scripts can read with the <c>LUA</c> search path. There are none by default.</summary>
     public IFileMount LuaFiles { get; init; } = new EmptyFileMount();

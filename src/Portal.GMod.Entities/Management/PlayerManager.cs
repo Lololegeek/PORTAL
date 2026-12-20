@@ -34,6 +34,9 @@ public sealed class PlayerManager
     /// <summary>The connected players, ordered by index.</summary>
     public IReadOnlyList<GamePlayer> All => _entities.Players;
 
+    /// <summary>The player who uses this client. A server has none.</summary>
+    public GamePlayer? Local { get; set; }
+
     /// <summary>Connects a player and spawns it.</summary>
     /// <param name="profile">Who the player is.</param>
     /// <returns>The player, or <see langword="null"/> if the server is full.</returns>
@@ -51,13 +54,12 @@ public sealed class PlayerManager
             ScriptValue.FromText(profile.IsBot ? "none" : profile.Address));
 
         // A hook may have connected a bot in the last slot.
-        if (_entities.CreatePlayer(TakeUserId(), profile) is not { } player)
+        if (_entities.FindFreePlayerIndex() is not { } index)
         {
             return null;
         }
 
-        player.Body.Model = DefaultModel;
-        player.Team = UnassignedTeam;
+        var player = Create(index, TakeUserId(), profile);
         if (!profile.IsBot)
         {
             Fire(
@@ -70,6 +72,39 @@ public sealed class PlayerManager
         Fire("PlayerInitialSpawn", player.Value, ScriptValue.FromBoolean(false));
         Spawn(player);
         return player;
+    }
+
+    /// <summary>Adds a player of the server to a client, with the same numbers.</summary>
+    /// <param name="index">The index of the entity.</param>
+    /// <param name="userId">The number of the connection.</param>
+    /// <param name="profile">Who the player is.</param>
+    /// <exception cref="InvalidOperationException">Another entity has this index.</exception>
+    public GamePlayer AddCopy(int index, int userId, PlayerProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        ArgumentOutOfRangeException.ThrowIfLessThan(index, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(index, _world.MaxPlayers);
+        if (_entities.Find(index) is not null)
+        {
+            throw new InvalidOperationException($"There is already a player at index {index}.");
+        }
+
+        var player = Create(index, userId, profile);
+        player.IsAlive = true;
+        player.Health = DefaultHealth;
+        player.MaxHealth = DefaultHealth;
+        return player;
+    }
+
+    /// <summary>Removes at once a player who left the server.</summary>
+    /// <param name="player">The player added with <see cref="AddCopy"/>.</param>
+    public void RemoveCopy(GamePlayer player)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        if (!player.IsRemoved)
+        {
+            _entities.RemoveTree(player);
+        }
     }
 
     /// <summary>Connects a player controlled by the server. A single player game has no room for one.</summary>
@@ -135,6 +170,15 @@ public sealed class PlayerManager
     {
         _lastUserId = 0;
         _nextBotAccount = 0;
+        Local = null;
+    }
+
+    private GamePlayer Create(int index, int userId, PlayerProfile profile)
+    {
+        var player = _entities.CreatePlayer(index, userId, profile);
+        player.Body.Model = DefaultModel;
+        player.Team = UnassignedTeam;
+        return player;
     }
 
     /// <summary>Runs one of the hooks that only exist on the server.</summary>

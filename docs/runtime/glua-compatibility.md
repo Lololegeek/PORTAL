@@ -47,8 +47,7 @@ with `--realm`. `SERVER` and `CLIENT` are `true` or `false` accordingly. `GAME_D
 On the server, `AddCSLuaFile` finds the file like `include` does and adds it to `GModEnvironment.ClientFiles`. A file
 that is missing or empty is reported as a non-fatal error. On the client, the function does nothing. Differences:
 
-- Nothing is sent, as there is no network yet. A client runtime can include any file below its root, even one that
-  the server did not add.
+- Files are not sent. A client can include any file below its root, even one that the server did not add.
 - Garry's Mod also sends some directories automatically, such as `lua/autorun/client`. They are not in the list.
 
 ## Types
@@ -170,8 +169,36 @@ In December 2026, PORTAL found and loaded the files of DarkRP 2.7.0 and of the g
 
 - `libraries/interfaceloader.lua` calls `module("DarkRP", package.seeall)`. The gamemode stops there, so the `DarkRP`
   table does not exist and 14 entities and weapons fail.
-- `Sound`, `Model` and `Material` do not exist, which stops 18 more files.
-- The `ACT_` constants, `numpad`, `cvars`, `cleanup`, `GetConVarString` and `util.AddNetworkString` do not exist.
+- `Sound`, `Model` and `Material` do not exist, which stops 19 more files.
+- The `ACT_` constants, `numpad`, `cvars`, `cleanup` and `GetConVarString` do not exist.
+
+With `--clients`, the client side stops for similar reasons: `module`, `killicon`, `Model` and console variables.
+
+## Network messages
+
+A script on the server and a script on a client only talk when a host connects their runtimes. `--clients` does it on the
+command line: each player of `--player` gets a separate Lua state, which runs the same script, or the client side of the
+same gamemode. What a client prints starts with the name of its player, such as `[Al]`.
+
+`GModEnvironmentOptions.NetworkTransport` connects a runtime to anything else. Without it, and without `--clients`,
+messages are lost, as if no player had finished loading.
+
+Values use the sizes given by the wiki. `Vector`, `Angle` and normals use the compression of the Source engine, so they
+lose the same precision: 1/32 of a unit for vectors and angles. Differences:
+
+- Messages always arrive, in order, even unreliable ones. The 256 KB buffer of each player is not simulated.
+- Messages arrive between two ticks, or at once while players connect. Ones sent by `timer.Advance` wait for the end
+  of the script.
+- `net.Write*` and the functions that send raise an error without `net.Start`.
+- `net.Send` ignores the values of a table that are not connected players. Bots receive nothing.
+- A client only knows the players and the entities it created itself. `net.ReadEntity` gives `NULL` for the other
+  entities of the server. The health, team, position and network variables of players are not copied either.
+- A client creates its players after it ran the script, or before `InitPostEntity` with a gamemode. Until then,
+  `LocalPlayer()` is `NULL`.
+- `net.SendPVS`, `net.SendPAS`, `RecipientFilter` and the matrix functions are missing.
+
+Not compared with a real server: whether message names ignore case in `net.Start` (they do in PORTAL), errors about
+missing messages, and the precision of angles.
 
 ## Players
 

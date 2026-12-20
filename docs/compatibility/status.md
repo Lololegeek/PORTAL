@@ -310,7 +310,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Lerp` | Tested | - |
 | `LerpAngle` | Tested | - |
 | `LerpVector` | Tested | - |
-| `LocalPlayer` | Not started | - |
+| `LocalPlayer` | Tested | Client only. |
 | `LocalToWorld` | Tested | - |
 | `Msg` | Tested | - |
 | `MsgAll` | Not started | - |
@@ -415,6 +415,7 @@ them raises a standard "attempt to call a nil value" error.
 | `PrintTable` | Tested | - |
 | `RandomPairs` | Tested | - |
 | `RealTime` | Partially implemented | Follows the virtual clock instead of real time. |
+| `RecipientFilter` | Not started | - |
 | `RegisterMetaTable` | Tested | - |
 | `RunConsoleCommand` | Not started | - |
 | `RunString` | Not started | - |
@@ -620,24 +621,55 @@ them raises a standard "attempt to call a nil value" error.
 | `math.ease.OutQuint` | Tested | - |
 | `math.ease.OutSine` | Tested | - |
 | `math.mod` | Tested | - |
-| `net.Broadcast` | Not started | - |
-| `net.ReadBool` | Not started | - |
-| `net.ReadEntity` | Not started | - |
-| `net.ReadFloat` | Not started | - |
-| `net.ReadInt` | Not started | - |
-| `net.ReadString` | Not started | - |
-| `net.ReadTable` | Not started | - |
-| `net.ReadUInt` | Not started | - |
-| `net.Receive` | Not started | - |
-| `net.Send` | Not started | - |
-| `net.Start` | Not started | - |
-| `net.WriteBool` | Not started | - |
-| `net.WriteEntity` | Not started | - |
-| `net.WriteFloat` | Not started | - |
-| `net.WriteInt` | Not started | - |
-| `net.WriteString` | Not started | - |
-| `net.WriteTable` | Not started | - |
-| `net.WriteUInt` | Not started | - |
+| `net.Abort` | Tested | - |
+| `net.Broadcast` | Tested | - |
+| `net.BytesLeft` | Tested | - |
+| `net.BytesWritten` | Tested | - |
+| `net.Incoming` | Tested | - |
+| `net.ReadAngle` | Tested | - |
+| `net.ReadBit` | Tested | - |
+| `net.ReadBool` | Tested | - |
+| `net.ReadColor` | Tested | - |
+| `net.ReadData` | Tested | - |
+| `net.ReadDouble` | Tested | - |
+| `net.ReadEntity` | Tested | - |
+| `net.ReadFloat` | Tested | - |
+| `net.ReadHeader` | Tested | - |
+| `net.ReadInt` | Tested | - |
+| `net.ReadMatrix` | Not started | - |
+| `net.ReadNormal` | Tested | - |
+| `net.ReadPlayer` | Tested | - |
+| `net.ReadString` | Tested | - |
+| `net.ReadTable` | Tested | - |
+| `net.ReadType` | Tested | - |
+| `net.ReadUInt` | Tested | - |
+| `net.ReadUInt64` | Tested | - |
+| `net.ReadVector` | Tested | - |
+| `net.Receive` | Tested | - |
+| `net.Send` | Tested | - |
+| `net.SendOmit` | Tested | - |
+| `net.SendPAS` | Not started | - |
+| `net.SendPVS` | Not started | - |
+| `net.SendToServer` | Tested | Client only. |
+| `net.Start` | Tested | - |
+| `net.WriteAngle` | Tested | - |
+| `net.WriteBit` | Tested | - |
+| `net.WriteBool` | Tested | - |
+| `net.WriteColor` | Tested | - |
+| `net.WriteData` | Tested | - |
+| `net.WriteDouble` | Tested | - |
+| `net.WriteEntity` | Tested | - |
+| `net.WriteFloat` | Tested | - |
+| `net.WriteInt` | Tested | - |
+| `net.WriteMatrix` | Not started | - |
+| `net.WriteNormal` | Tested | - |
+| `net.WritePlayer` | Tested | - |
+| `net.WriteString` | Tested | - |
+| `net.WriteTable` | Tested | - |
+| `net.WriteType` | Tested | - |
+| `net.WriteUInt` | Tested | - |
+| `net.WriteUInt64` | Tested | - |
+| `net.WriteVector` | Tested | - |
 | `player.CreateNextBot` | Tested | - |
 | `player.GetAll` | Tested | - |
 | `player.GetBots` | Tested | - |
@@ -776,11 +808,13 @@ them raises a standard "attempt to call a nil value" error.
 | `timer.Toggle` | Tested | - |
 | `timer.UnPause` | Tested | - |
 | `tobool` | Tested | - |
-| `util.AddNetworkString` | Not started | - |
+| `util.AddNetworkString` | Tested | - |
 | `util.Compress` | Not started | - |
 | `util.Decompress` | Not started | - |
 | `util.Effect` | Not started | - |
 | `util.JSONToTable` | Tested | - |
+| `util.NetworkIDToString` | Tested | - |
+| `util.NetworkStringToID` | Tested | - |
 | `util.PrecacheModel` | Not started | - |
 | `util.PrecacheSound` | Not started | - |
 | `util.SteamIDFrom64` | Tested | - |

@@ -11,6 +11,8 @@ Imported scripts are untrusted. Two layers contain them.
   replaced by versions that refuse every call, in case a library escapes the allowlist.
 - **Limits.** Instructions, time, allocated bytes and output are checked every 100 Lua instructions, in every
   coroutine. `pcall` cannot catch a violation.
+- **Simulated clients.** With `--clients`, the server and the clients have separate Lua states. They also share one
+  instruction limit and one time limit, so that they cannot send each other messages forever.
 - **Recursion.** Runaway recursion raises a Lua error before it can overflow the process stack.
 - **Reading files.** `include` and the `LUA` search path only show the `.lua` files under one root, which is the
   directory of the script unless `--include-root` says otherwise. For `runtime server`, it is the `lua` and `gamemodes`

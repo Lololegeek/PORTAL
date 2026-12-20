@@ -30,6 +30,12 @@ public sealed record ScriptRequest
     /// <summary>The names of the players that join after the script, in order.</summary>
     public IReadOnlyList<string> Players { get; init; } = [];
 
+    /// <summary>
+    /// Whether to run the client of each player too, and to deliver the messages of the <c>net</c> library. A client
+    /// runs the same script, or the same gamemode without the script.
+    /// </summary>
+    public bool SimulateClients { get; init; }
+
     /// <summary>The virtual time, in seconds, to let timers run after the script.</summary>
     public double AdvanceSeconds { get; init; }
 

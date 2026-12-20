@@ -23,7 +23,8 @@ the first pieces of a Garry's Mod compatibility layer. That runtime is the base 
 | `util.TableToJSON`, `util.JSONToTable`, the `file` library | Tested |
 | Entities, players, teams and network variables, in a simulated world | Working, see [status](docs/compatibility/status.md) |
 | Scripted entities, `NetworkVar`, gamemodes and the loading of a server directory | Tested |
-| Physics, firing weapons, `net`, console variables, `sql` | Not started: calls raise an explicit error |
+| `net` library, between a server and simulated clients | Tested |
+| Physics, firing weapons, console variables, `sql` | Not started: calls raise an explicit error |
 | Analyzer, scanner, DarkRP, maps, assets, s&box generation | Not started |
 
 Real addons compile, but few can run: most call functions of the Garry's Mod API that do not exist yet.
@@ -69,6 +70,11 @@ Files written by a script stay in memory and disappear with it. To keep them, ch
 `runtime run --data-dir <directory>`.
 
 Players can join after the script: `runtime run --player Alice --player Bob`. `--advance <seconds>` then lets timers run.
+`--clients` also runs the code of each player's client and delivers the messages of the `net` library:
+
+```shell
+dotnet run --project src/Portal.CLI -- runtime run samples/network/shop.lua --clients --player Al --player Bo --advance 0.1
+```
 
 `runtime server` takes the same options, `--gamemode <name>` (`sandbox` by default) and `--script <file>` to run a script
 once the server has started.

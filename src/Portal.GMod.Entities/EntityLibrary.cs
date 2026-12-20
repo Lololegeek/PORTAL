@@ -1,5 +1,6 @@
 using Portal.GMod.Entities.Libraries;
 using Portal.GMod.Entities.Management;
+using Portal.GMod.Entities.Model;
 using Portal.GMod.Entities.Networking;
 using Portal.GMod.Entities.Scripting;
 using Portal.GMod.Entities.Worlds;
@@ -86,6 +87,12 @@ public sealed class EntityLibrary : ILuaLibrary
 
     /// <summary>The players.</summary>
     public PlayerManager Players { get; }
+
+    /// <summary>Gets the player that a Lua value represents.</summary>
+    /// <param name="value">The value.</param>
+    /// <returns>The player, or <see langword="null"/> if the value is something else or the player left.</returns>
+    public static GamePlayer? FindPlayer(ScriptValue value) =>
+        value.TryGetHostObject<EntityReference>(out var reference) ? reference.Target as GamePlayer : null;
 
     /// <inheritdoc />
     public void Install(ILuaExecutionContext context)

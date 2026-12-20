@@ -6,6 +6,7 @@
     <ProjectReference Include="../Portal.GMod.Gamemodes/Portal.GMod.Gamemodes.csproj" />
     <ProjectReference Include="../Portal.GMod.Hooks/Portal.GMod.Hooks.csproj" />
     <ProjectReference Include="../Portal.GMod.Json/Portal.GMod.Json.csproj" />
+    <ProjectReference Include="../Portal.GMod.Networking/Portal.GMod.Networking.csproj" />
     <ProjectReference Include="../Portal.GMod.Syntax/Portal.GMod.Syntax.csproj" />
     <ProjectReference Include="../Portal.GMod.Timers/Portal.GMod.Timers.csproj" />
     <ProjectReference Include="../Portal.GMod.Types/Portal.GMod.Types.csproj" />

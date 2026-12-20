@@ -14,10 +14,11 @@
 | `Portal.GMod.Json` | `util.TableToJSON` and `util.JSONToTable` |
 | `Portal.GMod.Files` | The `file` library, search paths and the mounts that hold files, in memory or on the disk |
 | `Portal.GMod.Entities` | Entities, scripted classes, players, teams, network variables, and the interfaces of the game behind them |
+| `Portal.GMod.Networking` | The `net` library, message names, and the transport between a server and its clients |
 | `Portal.GMod.Gamemodes` | Gamemodes, the files of entities and weapons, and the start of a server |
 | `Portal.GMod.Utilities` | `Color`, `list`, `baseclass`, `bit`, console functions, additions to `string`, `table` and `math` |
 | `Portal.GMod.API` | Assembles the compatibility layer; API catalog, realms, `IsValid`, `include`, unsupported functions |
-| `Portal.Core` | Use cases: run a script, start a server directory, run a directory of tests, check the installation |
+| `Portal.Core` | Use cases: run a script, simulate a server with its clients, start a server directory, run a directory of tests, check the installation |
 | `Portal.CLI` | Command line |
 
 ## Dependencies
@@ -29,6 +30,7 @@ Portal.CLI ──> Portal.Core ──> Portal.GMod.API ──> Portal.GMod.Hooks
     │               │                 ├──────────> Portal.GMod.Json ────┤
     │               │                 ├──────────> Portal.GMod.Files ───┤
     │               │                 ├──────────> Portal.GMod.Entities ─┤
+    │               │                 ├──────────> Portal.GMod.Networking ┤
     │               │                 ├──────────> Portal.GMod.Gamemodes ┤
     │               │                 ├──────────> Portal.GMod.Utilities ┤
     │               │                 └──────────> Portal.GMod.Syntax ──┤
@@ -37,19 +39,21 @@ Portal.CLI ──> Portal.Core ──> Portal.GMod.API ──> Portal.GMod.Hooks
 ```
 
 `Portal.GMod.Json` and `Portal.GMod.Files` also use `Portal.GMod.Types`. `Portal.GMod.Entities` uses
-`Portal.GMod.Types`, `Portal.GMod.Timers`, `Portal.GMod.Hooks` and `Portal.GMod.Utilities`. `Portal.GMod.Gamemodes` uses
-the last three. It calls entity classes by the names of their Lua libraries, and reads files through `IScriptFiles`.
+`Portal.GMod.Types`, `Portal.GMod.Timers`, `Portal.GMod.Hooks` and `Portal.GMod.Utilities`. `Portal.GMod.Networking`
+uses `Portal.GMod.Entities`, `Portal.GMod.Hooks`, `Portal.GMod.Types` and `Portal.GMod.Utilities`. `Portal.GMod.Gamemodes`
+uses the timers, the hooks and the utilities. It calls entity classes by the names of their Lua
+libraries, and reads files through `IScriptFiles`.
 
 Libraries install in the order listed in `GModEnvironment`. Those in the `Scripts` directories of
-`Portal.GMod.Utilities`, `Portal.GMod.Entities` and `Portal.GMod.Gamemodes` are written in GLua, embedded in the assembly and compiled like any
-script. They can use everything installed before them.
+`Portal.GMod.Utilities`, `Portal.GMod.Entities`, `Portal.GMod.Networking` and `Portal.GMod.Gamemodes` are
+written in GLua, embedded in the assembly and compiled like any script. They can use everything installed before them.
 
 Two rules keep the engine and the game replaceable:
 
 - Only `Portal.Runtime.Lua` references the Lua engine. The Garry's Mod layer sees `ScriptValue`, `ILuaFunction`,
   `ILuaTable` and `ILuaUserData`.
 - No project references s&box. Entities reach the game through `IWorld` and `IEntityBody`. `SimulatedWorld`
-  implements them without a game, and an s&box adapter is planned.
+  implements them without a game, and an s&box adapter is planned. Messages leave through `INetworkTransport`.
 
 ## Adding projects
 

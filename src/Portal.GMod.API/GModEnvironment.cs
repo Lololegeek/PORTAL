@@ -7,6 +7,7 @@ using Portal.GMod.Files.Libraries;
 using Portal.GMod.Gamemodes;
 using Portal.GMod.Hooks;
 using Portal.GMod.Json;
+using Portal.GMod.Networking;
 using Portal.GMod.Syntax;
 using Portal.GMod.Timers;
 using Portal.GMod.Types;
@@ -22,6 +23,7 @@ public sealed class GModEnvironment
     private readonly HookLibrary _hooks = new();
     private readonly ClientFileLibrary _clientFiles;
     private readonly EntityLibrary _entities;
+    private readonly NetworkLibrary _network;
     private readonly GamemodeLibrary _gamemodes;
     private readonly IReadOnlyList<ILuaLibrary> _libraries;
 
@@ -37,6 +39,12 @@ public sealed class GModEnvironment
         var files = new FileTracker();
         _clientFiles = new ClientFileLibrary(options.Realm, options.ModuleResolver, files);
         _entities = new EntityLibrary(options.World, Timers, geometry, metaTables, options.Realm);
+        _network = new NetworkLibrary(
+            options.NetworkStrings,
+            options.NetworkTransport,
+            _entities.Players,
+            geometry,
+            options.Realm);
         _gamemodes = new GamemodeLibrary(
             new ScriptFiles(options.LuaFiles, options.ModuleResolver, files),
             Timers,
@@ -58,8 +66,9 @@ public sealed class GModEnvironment
             _clientFiles,
             new ScriptLibrary(),
             _entities,
+            _network,
             _gamemodes,
-            new UnsupportedApiLibrary(ApiCatalog.Default, metaTables),
+            new UnsupportedApiLibrary(ApiCatalog.Default, metaTables, options.Realm),
         ];
     }
 
@@ -74,6 +83,9 @@ public sealed class GModEnvironment
 
     /// <summary>The players. Use it to make some join the server.</summary>
     public PlayerManager Players => _entities.Players;
+
+    /// <summary>Receives the messages of the other side.</summary>
+    public NetworkEndpoint Network => _network.Endpoint;
 
     /// <summary>The game. Start it to load a gamemode and the addons.</summary>
     public GameSession Game => _gamemodes.Session;

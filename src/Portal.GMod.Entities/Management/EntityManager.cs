@@ -92,15 +92,12 @@ public sealed class EntityManager
         }
     }
 
-    /// <summary>Adds the body of a player to the world.</summary>
-    /// <returns>The player, or <see langword="null"/> if the server is full.</returns>
-    internal GamePlayer? CreatePlayer(int userId, PlayerProfile profile)
-    {
-        if (_registry.FindFreeIndex(isPlayer: true) is not { } index)
-        {
-            return null;
-        }
+    /// <summary>Finds a place for a player, or <see langword="null"/> if the server is full.</summary>
+    internal int? FindFreePlayerIndex() => _registry.FindFreeIndex(isPlayer: true);
 
+    /// <summary>Adds the body of a player to the world.</summary>
+    internal GamePlayer CreatePlayer(int index, int userId, PlayerProfile profile)
+    {
         var body = CreateRequiredBody(GamePlayer.PlayerClass);
         return Add(new GamePlayer(index, TakeCreationId(), _scheduler.CurrentTime, body, userId, profile));
     }
@@ -181,7 +178,7 @@ public sealed class EntityManager
     }
 
     /// <summary>Removes an entity and those attached to it, except players.</summary>
-    private void RemoveTree(GameEntity root)
+    internal void RemoveTree(GameEntity root)
     {
         foreach (var entity in root.GetDescendants().Where(entity => entity is not GamePlayer).Prepend(root))
         {

@@ -30,5 +30,9 @@ internal sealed class PlayerFunctions(EntityTypes types, PlayerManager players, 
             context.Register("player.CreateNextBot", arguments =>
                 [types.ToValue(players.ConnectBot(LuaText.Decode(arguments.GetString(0))))]);
         }
+        else
+        {
+            context.Register("LocalPlayer", _ => [types.ToValue(players.Local)]);
+        }
     }
 }

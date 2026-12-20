@@ -24,7 +24,7 @@ internal static class RuntimeInfoCommand
                 context.Output.WriteTable(
                 [
                     ["Engine", $"{engine.Name} {engine.Version}"],
-                    ["Language", $"{engine.Language} (GLua syntax extensions are not supported yet)"],
+                    ["Language", $"{engine.Language} with the GLua syntax"],
                     ["Max instructions", Format(limits.MaxInstructions)],
                     ["Max duration", $"{Format(limits.MaxDuration.TotalSeconds)} s"],
                     ["Max allocations", $"{Format(limits.MaxAllocatedBytes)} bytes"],

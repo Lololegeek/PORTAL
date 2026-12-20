@@ -19,5 +19,8 @@ public sealed class SimulatedWorld : IWorld
     public IEntityBody CreateBody(string className) => new SimulatedBody();
 
     /// <inheritdoc />
+    public IEntityBody CreateScriptedBody(string className) => new SimulatedBody();
+
+    /// <inheritdoc />
     public bool TryShowMessage(IEntityBody player, MessageDestination destination, string text) => false;
 }

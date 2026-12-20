@@ -17,6 +17,11 @@ internal sealed class GLuaLexer(string scriptName, string source)
     /// <summary>Symbols of several characters, longest first.</summary>
     private static readonly string[] _compoundSymbols = ["...", "..", "==", "~=", "<=", ">=", "::"];
 
+    /// <summary>The only macro of GLua, and what Garry's Mod replaces it with.</summary>
+    private const string BaseClassMacro = "DEFINE_BASECLASS";
+
+    private const string BaseClassDeclaration = "local BaseClass = baseclass.Get";
+
     private static readonly SearchValues<char> _lineBreak = SearchValues.Create("\n");
 
     private readonly List<Token> _tokens = [];
@@ -88,7 +93,14 @@ internal sealed class GLuaLexer(string scriptName, string source)
             end++;
         }
 
-        Emit(_keywords.Contains(source[_position..end]) ? TokenKind.Keyword : TokenKind.Name, end);
+        var name = source[_position..end];
+        if (name == BaseClassMacro)
+        {
+            Emit(TokenKind.Name, end, name, BaseClassDeclaration);
+            return;
+        }
+
+        Emit(_keywords.Contains(name) ? TokenKind.Keyword : TokenKind.Name, end);
     }
 
     private void ReadNumber()

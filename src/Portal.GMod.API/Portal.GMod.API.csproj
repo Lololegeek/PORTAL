@@ -3,6 +3,7 @@
     <EmbeddedResource Include="../../compatibility/gmod-api/catalog.json" LogicalName="gmod-api-catalog.json" />
     <ProjectReference Include="../Portal.GMod.Entities/Portal.GMod.Entities.csproj" />
     <ProjectReference Include="../Portal.GMod.Files/Portal.GMod.Files.csproj" />
+    <ProjectReference Include="../Portal.GMod.Gamemodes/Portal.GMod.Gamemodes.csproj" />
     <ProjectReference Include="../Portal.GMod.Hooks/Portal.GMod.Hooks.csproj" />
     <ProjectReference Include="../Portal.GMod.Json/Portal.GMod.Json.csproj" />
     <ProjectReference Include="../Portal.GMod.Syntax/Portal.GMod.Syntax.csproj" />

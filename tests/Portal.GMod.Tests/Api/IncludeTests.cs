@@ -1,5 +1,6 @@
 using Portal.GMod.API;
 using Portal.GMod.API.Modules;
+using Portal.GMod.Files.Mounts;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Tests.Api;
@@ -26,7 +27,7 @@ public sealed class IncludeTests : IDisposable
     {
         using var fixture = new GModFixture(new GModEnvironmentOptions
         {
-            ModuleResolver = new DirectoryModuleResolver(_root),
+            ModuleResolver = new MountModuleResolver(new DirectoryFileMount(_root, ".lua")),
         });
         return fixture.Run(source);
     }
@@ -70,6 +71,19 @@ public sealed class IncludeTests : IDisposable
 
         Assert.Equal(LuaErrorKind.Syntax, error?.Kind);
         Assert.StartsWith("broken.lua:1:", error?.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Error_without_a_position_names_the_included_file()
+    {
+        _temp.Write("lua/nil.lua", "local key\nlocal t = { [key] = 1 }");
+
+        _temp.Write("lua/outer.lua", "include('nil.lua')");
+
+        var error = Run("include('outer.lua')").Error;
+
+        Assert.Equal("nil.lua: the table index is nil", error?.Message);
+        Assert.Equal("nil.lua", error?.ScriptName);
     }
 
     [Fact]

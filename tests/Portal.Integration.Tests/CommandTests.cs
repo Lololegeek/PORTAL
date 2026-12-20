@@ -27,7 +27,7 @@ public sealed class CommandTests
     {
         var result = await CliRunner.RunAsync("runtime", "test", CliRunner.Sample("lua"));
 
-        Assert.Contains("7 of 7 passed", result.Output, StringComparison.Ordinal);
+        Assert.Contains("8 of 8 passed", result.Output, StringComparison.Ordinal);
         Assert.Equal(0, result.ExitCode);
     }
 

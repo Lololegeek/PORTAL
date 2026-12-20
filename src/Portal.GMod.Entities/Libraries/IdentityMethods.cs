@@ -1,4 +1,5 @@
 using Portal.GMod.Entities.Model;
+using Portal.GMod.Entities.Scripting;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Entities.Libraries;
@@ -11,7 +12,8 @@ internal sealed class IdentityMethods(EntityTypes types) : ILuaLibrary
         AddTest("IsValid", entity => !entity.IsWorld);
         AddTest("IsWorld", entity => entity.IsWorld);
         AddTest("IsPlayer", entity => entity is GamePlayer);
-        AddTest("IsWeapon", entity => EntityKind.IsWeapon(entity.ClassName));
+        AddTest("IsWeapon", entity =>
+            entity.ScriptedKind == ScriptedKind.Weapon || EntityKind.IsWeapon(entity.ClassName));
         AddTest("IsNPC", entity => EntityKind.IsNpc(entity.ClassName));
         AddTest("IsVehicle", entity => EntityKind.IsVehicle(entity.ClassName));
         AddTest("IsRagdoll", entity => EntityKind.IsRagdoll(entity.ClassName));

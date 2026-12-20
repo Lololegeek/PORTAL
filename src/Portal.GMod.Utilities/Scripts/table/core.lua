@@ -125,3 +125,10 @@ function table.foreachi(source, callback)
         if result != nil then return result end
     end
 end
+
+-- Unlike the Lua function, it returns the index of the new value.
+function table.insert(target, ...)
+    insert(target, ...)
+    if select("#", ...) == 1 then return #target end
+    return (...)
+end

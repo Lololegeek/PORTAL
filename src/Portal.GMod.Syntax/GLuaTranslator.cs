@@ -5,7 +5,7 @@ namespace Portal.GMod.Syntax;
 
 /// <summary>
 /// Translates the GLua syntax extensions to Lua 5.2: <c>!=</c>, <c>!</c>, <c>&amp;&amp;</c>, <c>||</c>,
-/// <c>//</c>, <c>/* */</c> and <c>continue</c>. Line numbers do not change. Anything else is left as is,
+/// <c>//</c>, <c>/* */</c>, <c>continue</c> and <c>DEFINE_BASECLASS</c>. Line numbers do not change. Anything else is left as is,
 /// so the engine reports the remaining syntax errors.
 /// </summary>
 public sealed class GLuaTranslator : ILuaSourceTransformer

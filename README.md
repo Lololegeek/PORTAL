@@ -17,15 +17,17 @@ the first pieces of a Garry's Mod compatibility layer. That runtime is the base 
 | `hook` library | Tested |
 | `timer` library on a deterministic virtual clock | Tested |
 | `SERVER`, `CLIENT`, `AddCSLuaFile`, `include`, `CurTime`, `FrameTime`, `IsValid` | Working, see [status](docs/compatibility/status.md) |
-| GLua syntax (`!=`, `!`, `&&`, `\|\|`, `//`, `/* */`, `continue`) | Tested |
+| GLua syntax (`!=`, `!`, `&&`, `\|\|`, `//`, `/* */`, `continue`, `DEFINE_BASECLASS`) | Tested |
 | `Vector`, `Angle`, `Color` and custom metatables | Tested |
 | `bit`, GMod's additions to `string`, `table` and `math`, helpers such as `istable` | Tested |
 | `util.TableToJSON`, `util.JSONToTable`, the `file` library | Tested |
 | Entities, players, teams and network variables, in a simulated world | Working, see [status](docs/compatibility/status.md) |
-| Physics, weapons, `net`, scripted entities, gamemodes | Not started: calls raise an explicit error |
+| Scripted entities, `NetworkVar`, gamemodes and the loading of a server directory | Tested |
+| Physics, firing weapons, `net`, console variables, `sql` | Not started: calls raise an explicit error |
 | Analyzer, scanner, DarkRP, maps, assets, s&box generation | Not started |
 
 Real addons compile, but few can run: most call functions of the Garry's Mod API that do not exist yet.
+DarkRP [does not start yet](docs/runtime/glua-compatibility.md#darkrp): most of its files load up to a missing function.
 
 ## Getting started
 
@@ -56,6 +58,7 @@ In the table, `portal` stands for `dotnet run --project src/Portal.CLI --`.
 | `portal doctor` | Check that PORTAL works on this machine |
 | `portal runtime info` | Show the Lua engine and the default limits |
 | `portal runtime run <script.lua>` | Run a script in an isolated process |
+| `portal runtime server <directory>` | Start the server of a `garrysmod` directory and report what fails |
 | `portal runtime test <directory>` | Run every Lua file of a directory as a test |
 | `portal compatibility list` | List the known Garry's Mod functions and their status |
 | `portal compatibility inspect <api>` | Show the status of one function |
@@ -66,6 +69,9 @@ Files written by a script stay in memory and disappear with it. To keep them, ch
 `runtime run --data-dir <directory>`.
 
 Players can join after the script: `runtime run --player Alice --player Bob`. `--advance <seconds>` then lets timers run.
+
+`runtime server` takes the same options, `--gamemode <name>` (`sandbox` by default) and `--script <file>` to run a script
+once the server has started.
 
 Every command accepts `--json`, `--verbose` and `--help`. Exit codes: `0` success, `1` the script or check failed,
 `2` invalid usage, `3` stopped by the sandbox, `4` internal error.

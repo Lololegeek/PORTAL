@@ -185,7 +185,7 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
             {
                 var results = Complete(thread.CallAsync(function, Array.ConvertAll(arguments, LuaValueConverter.ToEngine)));
                 return Array.ConvertAll(results, _values.ToScript);
-            });
+            }, function);
         }
         finally
         {
@@ -227,7 +227,9 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
     });
 
     /// <summary>Runs engine code and translates whatever it throws into PORTAL exceptions.</summary>
-    private T Translate<T>(Func<T> action)
+    /// <param name="action">The engine code.</param>
+    /// <param name="function">The function it calls, if any.</param>
+    private T Translate<T>(Func<T> action, LuaFunction? function = null)
     {
         try
         {
@@ -239,7 +241,7 @@ internal sealed class LuaSession : ILuaExecutionContext, IDisposable
         }
         catch (Exception exception) when (exception is not LuaExecutionException)
         {
-            throw new LuaExecutionException(LuaErrorMapper.MapRuntimeError(exception), exception);
+            throw new LuaExecutionException(LuaErrorMapper.MapRuntimeError(exception, function), exception);
         }
     }
 

@@ -1,5 +1,6 @@
 using System.Numerics;
 using Portal.GMod.Entities.Networking;
+using Portal.GMod.Entities.Scripting;
 using Portal.GMod.Entities.Worlds;
 using Portal.GMod.Types.Angles;
 using Portal.Runtime.Abstractions;
@@ -41,6 +42,9 @@ public class GameEntity
     /// <summary>Whether this is the map itself.</summary>
     public bool IsWorld => Index == 0;
 
+    /// <summary>Whether the class of the entity is written in Lua.</summary>
+    public bool IsScripted => ScriptedKind != ScriptedKind.None;
+
     /// <summary>Whether the entity no longer exists.</summary>
     public bool IsRemoved => Reference.Target is null;
 
@@ -78,6 +82,13 @@ public class GameEntity
     /// <summary>The position of the eyes.</summary>
     internal virtual Vector3 EyePosition => Body.Position;
 
+    internal ScriptedKind ScriptedKind { get; set; }
+
+    /// <summary>Whether a scripted entity was initialized.</summary>
+    internal bool HasSpawned { get; set; }
+
+    internal ThinkState Thinking { get; } = new();
+
     internal EntityReference Reference { get; }
 
     internal EntityFlags Flags { get; set; }
@@ -95,6 +106,9 @@ public class GameEntity
     internal NetworkVariables NetworkVariables { get; } = new();
 
     internal NetworkVariables NetworkVariables2 { get; } = new();
+
+    /// <summary>The variables that scripted entities declare, by type and slot.</summary>
+    internal NetworkVariables DataTable { get; } = new();
 
     internal void Bind(ScriptValue value, ILuaTable fields)
     {

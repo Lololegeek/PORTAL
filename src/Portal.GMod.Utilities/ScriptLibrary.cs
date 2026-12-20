@@ -31,6 +31,9 @@ public sealed class ScriptLibrary : ILuaLibrary
         "table/convert.lua",
         "geometry.lua",
         "globals.lua",
+        "util.lua",
+        "list.lua",
+        "baseclass.lua",
     ];
 
     /// <inheritdoc />

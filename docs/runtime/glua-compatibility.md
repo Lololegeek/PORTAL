@@ -15,6 +15,7 @@ so errors point to the original source.
 | `a && b`, `a \|\| b` | `a and b`, `a or b` |
 | `// comment`, `/* comment */` | Removed |
 | `continue` | `goto` to the end of the loop body |
+| `DEFINE_BASECLASS(name)` | `local BaseClass = baseclass.Get(name)` |
 
 Limits:
 
@@ -29,12 +30,13 @@ syntax only: most of these files call functions that PORTAL does not provide.
 
 ## Language
 
-- `setfenv`, `getfenv`, `module` and `loadstring` do not exist.
+- `setfenv`, `getfenv`, `module`, `package` and `loadstring` do not exist.
 - `goto` is a keyword. LuaJIT also accepts it as a name.
 - The `jit` and `debug` libraries are missing.
 - The `..` operator writes numbers with up to 17 digits, where Garry's Mod writes 14: `0.1 + 0.2 .. ""` gives
   `0.30000000000000004` instead of `0.3`. It is part of the engine. `tostring`, `print`, `string.format` and
   `table.concat` give the same text as Garry's Mod.
+- The engine gives no line for a few errors, such as a nil table index. The message then starts with the file only.
 
 ## Realms
 
@@ -113,8 +115,7 @@ As in Garry's Mod, index 0 is the map, the next ones are reserved for players, a
 valid until the next tick. The tick comes from the virtual clock: without `--advance` or `timer.Advance`, entities are
 never removed. A removed entity is equal to `NULL`, and almost every method raises an error on it. Differences:
 
-- `ents.Create` accepts any class, since a simulated world cannot know which ones exist. Scripted entities do not exist
-  yet, so `Initialize` and `Think` do not run.
+- `ents.Create` accepts any class, since a simulated world cannot know which ones exist.
 - Weapons, vehicles and NPCs have the type `Entity`. `IsWeapon`, `IsVehicle` and `IsNPC` look at the prefix of the class.
 - `ents.FindInSphere` and `ents.FindInBox` compare positions, as entities have no size.
 - Attaching an entity to itself or to its descendants is an error.
@@ -122,6 +123,55 @@ never removed. A removed entity is equal to `NULL`, and almost every method rais
   `OnDieFunctions` field.
 - Network variables are stored but not sent. The limits on their number and length do not apply.
 - `Entity:GetNWString` and the similar functions return the default if the variable has another type.
+
+## Scripted entities and weapons
+
+Classes registered with `scripted_ents.Register` or `weapons.Register` inherit from their base as in Garry's Mod.
+PORTAL calls `SetupDataTables`, `Initialize`, `Think`, `KeyValue`, `Use` and `OnRemove` on entities. The other functions
+of `ENT` need a game and are never called. Weapons only receive `SetupDataTables`, `Initialize`, `KeyValue`, `Use` and
+`OnRemove`: nothing can hold or fire them yet. Differences:
+
+- `base_entity`, `base_anim`, `base_point`, `base_brush`, `base_filter`, `base_ai` and `weapon_base` always exist, with
+  almost no behaviour. The files of a server replace them.
+- `Initialize` only runs the first time an entity spawns.
+- `OnRemove` runs after the `EntityRemoved` hooks and the `CallOnRemove` functions.
+- The first `Think` runs one tick after `Spawn`. On the server, the next ones run every 0.2 seconds unless the function
+  returns `true` after `NextThink`.
+- `Entity:Use` raises a compatibility error on entities that are not scripted.
+- A class that derives from itself is reported in the output instead of looping forever.
+- Variables declared with `NetworkVar` are stored but not sent. Strings can be longer than 512 characters.
+
+`SetupDataTables` runs before `OnEntityCreated` on the server and after it on the client, as the wiki describes. The
+other points were not compared with a real server.
+
+## Gamemodes
+
+`portal runtime server <garrysmod directory>` loads a server. The host can do the same with `GModEnvironment.Game`.
+`addons/*/gamemodes`, `addons/*/lua`, `gamemodes` and `lua` form one tree, in which addons come first. The order is:
+
+1. The `base` gamemode, then `autorun/` and `autorun/server/` (or `autorun/client/`), in alphabetical order.
+2. The `PreGamemodeLoaded` hook, the chosen gamemode and those it derives from, then `OnGamemodeLoaded`.
+3. Weapons and entities: those of each gamemode, starting with `base`, then those of `lua/`.
+4. `PostGamemodeLoaded`, `Initialize` and `InitPostEntity`. `Think` and `Tick` then run on every tick.
+
+Differences:
+
+- `lua/includes` and `lua/effects` are not loaded. PORTAL has its own version of the standard libraries.
+- A server without a `base` gamemode gets a minimal one.
+- A file that fails is reported and loading goes on. What the file did before the error remains, but an entity or
+  weapon whose file fails is not registered.
+- `duplicator.Allow` is not called for spawnable entities.
+- The position of step 3 between the events was not compared with a real server.
+
+### DarkRP
+
+In December 2026, PORTAL found and loaded the files of DarkRP 2.7.0 and of the gamemodes it derives from, `sandbox` and
+`base`. DarkRP starts without its features: 45 files stop at a missing function. The main reasons are:
+
+- `libraries/interfaceloader.lua` calls `module("DarkRP", package.seeall)`. The gamemode stops there, so the `DarkRP`
+  table does not exist and 14 entities and weapons fail.
+- `Sound`, `Model` and `Material` do not exist, which stops 18 more files.
+- The `ACT_` constants, `numpad`, `cvars`, `cleanup`, `GetConVarString` and `util.AddNetworkString` do not exist.
 
 ## Players
 
@@ -132,7 +182,7 @@ A connection runs `PlayerConnect`, `OnEntityCreated`, `PlayerAuthed` (not for bo
 `PlayerSpawn`. The host calls `hook.Call`, so a script that replaces it receives these events. A hook that fails is
 reported and the connection goes on. Differences:
 
-- There is no gamemode yet. `PlayerSpawn` gives no weapons or model, and death changes no score.
+- Without a gamemode, `PlayerSpawn` gives no weapons or model, and death changes no score.
 - `PlayerAuthed` runs before `PlayerInitialSpawn`. The wiki does not give the order.
 - `Player:Kill` does not call `DoPlayerDeath`, and the player counts as both the weapon and the killer.
 - Messages go to the script output, after the name of the player.
@@ -146,7 +196,7 @@ values are returned. Otherwise the gamemode function runs. Differences:
 - Hooks run in the order they were added. Garry's Mod iterates with `pairs`, which has no defined order.
 - A hook added during an event first runs at the next event.
 - `hook.GetTable` returns a copy.
-- `hook.Run` reads the `GAMEMODE` global on every call, since `gmod.GetGamemode` does not exist yet.
+- `hook.Run` reads the `GAMEMODE` global on every call.
 - Bad arguments to `hook.Add` and `hook.Remove` are reported as non-fatal errors, as in Garry's Mod.
 
 ## Timers

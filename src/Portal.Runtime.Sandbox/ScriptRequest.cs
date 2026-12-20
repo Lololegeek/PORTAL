@@ -19,6 +19,11 @@ public sealed record ScriptRequest
     /// </summary>
     public string? DataDirectory { get; init; }
 
+    /// <summary>
+    /// The server to start before the script, or <see langword="null"/>. Its files then replace the include root.
+    /// </summary>
+    public ServerRequest? Server { get; init; }
+
     /// <summary>The side the script runs on.</summary>
     public ScriptRealm Realm { get; init; } = ScriptRealm.Server;
 

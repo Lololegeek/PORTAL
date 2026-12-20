@@ -22,6 +22,7 @@ public sealed class TableFunctionTests
     [Theory]
     [InlineData("table.Count({ 1, 2, x = 3 })", "3")]
     [InlineData("table.IsEmpty({}), table.IsEmpty({ false })", "true false")]
+    [InlineData("table.insert({ 'a' }, 'b'), table.insert({ 'a', 'b' }, 1, 'c')", "2 1")]
     [InlineData("table.HasValue({ 'a', 'b' }, 'b'), table.HasValue({}, 'b')", "true false")]
     [InlineData("table.KeyFromValue({ x = 'a' }, 'a'), table.KeysFromValue({ 'a', 'b', 'a' }, 'a')", "x {1=1 2=3}")]
     [InlineData("table.GetKeys({ x = 1 }), table.GetWinningKey({ a = 1, b = 5, c = 3 })", "{1=x} b")]

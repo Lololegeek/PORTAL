@@ -80,7 +80,9 @@ public sealed class EntityRemovalTests
             """);
 
         Assert.Equal(["called", "false"], result.Output);
-        Assert.Equal(2, result.NonFatalErrors.Count);
+        Assert.Equal(
+            ["test.lua:1: hook", "test.lua:3: callback"],
+            result.NonFatalErrors.Select(error => error.Message));
     }
 
     [Fact]

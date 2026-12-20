@@ -13,7 +13,8 @@ Imported scripts are untrusted. Two layers contain them.
   coroutine. `pcall` cannot catch a violation.
 - **Recursion.** Runaway recursion raises a Lua error before it can overflow the process stack.
 - **Reading files.** `include` and the `LUA` search path only show the `.lua` files under one root, which is the
-  directory of the script unless `--include-root` says otherwise. Absolute paths, `..` escapes, links and alternate
+  directory of the script unless `--include-root` says otherwise. For `runtime server`, it is the `lua` and `gamemodes`
+  directories of the server and of its addons. Absolute paths, `..` escapes, links and alternate
   data streams are refused.
 - **Writing files.** The `file` library keeps files in memory. With `--data-dir`, it changes that directory and nothing
   else. Scripts can also read, replace and delete what is already there, so do not choose a directory with other uses.

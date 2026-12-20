@@ -1,5 +1,6 @@
 using Portal.GMod.API;
 using Portal.GMod.API.Modules;
+using Portal.GMod.Files.Mounts;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Tests.Api;
@@ -19,7 +20,7 @@ public sealed class RealmTests : IDisposable
     private GModFixture Create(ScriptRealm realm) => new(new GModEnvironmentOptions
     {
         Realm = realm,
-        ModuleResolver = new DirectoryModuleResolver(_directory.FullPath),
+        ModuleResolver = new MountModuleResolver(new DirectoryFileMount(_directory.FullPath, ".lua")),
     });
 
     [Theory]

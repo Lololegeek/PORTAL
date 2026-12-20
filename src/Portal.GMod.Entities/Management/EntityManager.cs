@@ -1,6 +1,8 @@
 using Portal.GMod.Entities.Libraries;
 using Portal.GMod.Entities.Model;
+using Portal.GMod.Entities.Scripting;
 using Portal.GMod.Entities.Worlds;
+using Portal.GMod.Hooks;
 using Portal.GMod.Timers;
 using Portal.Runtime.Abstractions;
 
@@ -19,14 +21,24 @@ public sealed class EntityManager
     private readonly EntityRegistry _registry;
     private readonly EntityTypes _types;
     private readonly EngineEvents _events;
+    private readonly ScriptedEntities _scripts;
+    private readonly bool _isServer;
     private int _nextCreationId;
 
-    internal EntityManager(IWorld world, TimerScheduler scheduler, EntityTypes types, EngineEvents events)
+    internal EntityManager(
+        IWorld world,
+        TimerScheduler scheduler,
+        EntityTypes types,
+        EngineEvents events,
+        ScriptedEntities scripts,
+        ScriptRealm realm)
     {
         _world = world;
         _scheduler = scheduler;
         _types = types;
         _events = events;
+        _scripts = scripts;
+        _isServer = realm == ScriptRealm.Server;
         _registry = new EntityRegistry(world.MaxPlayers);
     }
 
@@ -50,11 +62,21 @@ public sealed class EntityManager
     public GameEntity? Create(string className)
     {
         ArgumentException.ThrowIfNullOrEmpty(className);
-        return className is WorldClass or GamePlayer.PlayerClass
-            || _registry.FindFreeIndex(isPlayer: false) is not { } index
-            || _world.CreateBody(className) is not { } body
-                ? null
-                : Add(new GameEntity(index, TakeCreationId(), _scheduler.CurrentTime, className, body));
+        if (className is WorldClass or GamePlayer.PlayerClass)
+        {
+            return null;
+        }
+
+        var definition = _scripts.FindClass(className);
+        if (_registry.FindFreeIndex(isPlayer: false) is not { } index)
+        {
+            return null;
+        }
+
+        var body = definition is null ? _world.CreateBody(className) : _world.CreateScriptedBody(className);
+        return body is null
+            ? null
+            : Add(new GameEntity(index, TakeCreationId(), _scheduler.CurrentTime, className, body), definition);
     }
 
     /// <summary>
@@ -133,12 +155,28 @@ public sealed class EntityManager
         _registry.Add(map);
     }
 
-    private T Add<T>(T entity)
+    private T Add<T>(T entity, ScriptedClass? definition = null)
         where T : GameEntity
     {
         _types.Bind(entity);
         _registry.Add(entity);
+        if (definition is not null)
+        {
+            ScriptedEntities.Attach(entity, definition);
+        }
+
+        // The wiki documents this difference between the two sides.
+        if (_isServer)
+        {
+            _scripts.SetUpDataTables(entity);
+        }
+
         _events.Fire("OnEntityCreated", entity.Value);
+        if (!_isServer)
+        {
+            _scripts.SetUpDataTables(entity);
+        }
+
         return entity;
     }
 
@@ -164,6 +202,7 @@ public sealed class EntityManager
             _events.Invoke(callback.Function, callback.Owner, [entity.Value, .. callback.Arguments]);
         }
 
+        _scripts.Call(entity, "OnRemove", ScriptValue.FromBoolean(false));
         entity.TrySetParent(null);
         foreach (var child in entity.Children.ToArray())
         {

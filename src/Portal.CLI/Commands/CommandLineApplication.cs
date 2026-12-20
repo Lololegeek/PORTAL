@@ -14,6 +14,7 @@ internal sealed class CommandLineApplication
         {
             RuntimeInfoCommand.Create(services),
             RuntimeRunCommand.Create(services),
+            RuntimeServerCommand.Create(services),
             RuntimeTestCommand.Create(),
         };
         var compatibility = new Command("compatibility", "Explore the status of the Garry's Mod API.")

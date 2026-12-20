@@ -1,11 +1,16 @@
 using Portal.GMod.Entities.Management;
 using Portal.GMod.Entities.Model;
+using Portal.GMod.Entities.Scripting;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Entities.Libraries;
 
 /// <summary>Provides the methods that spawn and remove an entity.</summary>
-internal sealed class LifetimeMethods(EntityTypes types, EntityManager entities, PlayerManager players) : ILuaLibrary
+internal sealed class LifetimeMethods(
+    EntityTypes types,
+    EntityManager entities,
+    PlayerManager players,
+    ScriptedEntities scripts) : ILuaLibrary
 {
     public void Install(ILuaExecutionContext context)
     {
@@ -18,6 +23,7 @@ internal sealed class LifetimeMethods(EntityTypes types, EntityManager entities,
             else
             {
                 entity.Body.Spawn();
+                scripts.OnSpawned(entity);
             }
 
             return [];

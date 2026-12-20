@@ -1,3 +1,4 @@
+using Portal.Core.Servers;
 using Portal.GMod.API;
 using Portal.GMod.API.Modules;
 using Portal.GMod.Entities.Model;
@@ -25,18 +26,27 @@ public sealed class InProcessScriptExecutor(ILuaRuntimeFactory runtimeFactory) :
 
     private LuaExecutionResult Execute(ScriptRequest request)
     {
+        var files = CreateLuaMount(request);
         var environment = new GModEnvironment(new GModEnvironmentOptions
         {
             Realm = request.Realm,
             AllowSimulation = true,
             World = CreateWorld(request.Players.Count),
-            ModuleResolver = request.IncludeRoot is { } root ? new DirectoryModuleResolver(root) : null,
-            LuaFiles = request.IncludeRoot is { } lua ? new DirectoryFileMount(lua, ".lua") : new EmptyFileMount(),
+            ModuleResolver = new MountModuleResolver(files),
+            LuaFiles = files,
             DataFiles = request.DataDirectory is { } data ? new WritableDirectoryMount(data) : new MemoryFileMount(),
         });
         using var runtime = runtimeFactory.Create(environment.CreateRuntimeOptions(request.Limits));
 
-        var result = runtime.Run(request.Name, request.Source);
+        var result = request.Server is { } server
+            ? runtime.Execute(() => environment.Game.Start(server.Gamemode))
+            : null;
+        if (result is null or { Status: LuaExecutionStatus.Completed })
+        {
+            var script = runtime.Run(request.Name, request.Source);
+            result = result is null ? script : Merge(result, script);
+        }
+
         for (var i = 0; i < request.Players.Count && result.Status == LuaExecutionStatus.Completed; i++)
         {
             var profile = new PlayerProfile(request.Players[i], new SteamId((uint)i + 1));
@@ -48,6 +58,13 @@ public sealed class InProcessScriptExecutor(ILuaRuntimeFactory runtimeFactory) :
             : result;
     }
 
+    private static IFileMount CreateLuaMount(ScriptRequest request) => request switch
+    {
+        { Server: { } server } => ServerDirectory.CreateLuaMount(server.Directory),
+        { IncludeRoot: { } root } => new DirectoryFileMount(root, ".lua"),
+        _ => new EmptyFileMount(),
+    };
+
     /// <summary>Creates a world with enough slots for the players.</summary>
     private static SimulatedWorld CreateWorld(int playerCount)
     {
@@ -55,12 +72,12 @@ public sealed class InProcessScriptExecutor(ILuaRuntimeFactory runtimeFactory) :
         return playerCount > world.MaxPlayers ? new SimulatedWorld { MaxPlayers = playerCount } : world;
     }
 
-    private static LuaExecutionResult Merge(LuaExecutionResult script, LuaExecutionResult next) => next with
+    private static LuaExecutionResult Merge(LuaExecutionResult previous, LuaExecutionResult next) => next with
     {
-        Output = [.. script.Output, .. next.Output],
-        NonFatalErrors = [.. script.NonFatalErrors, .. next.NonFatalErrors],
-        ReturnValues = script.ReturnValues,
-        Duration = script.Duration + next.Duration,
-        InstructionsCharged = script.InstructionsCharged + next.InstructionsCharged,
+        Output = [.. previous.Output, .. next.Output],
+        NonFatalErrors = [.. previous.NonFatalErrors, .. next.NonFatalErrors],
+        ReturnValues = previous.ReturnValues,
+        Duration = previous.Duration + next.Duration,
+        InstructionsCharged = previous.InstructionsCharged + next.InstructionsCharged,
     };
 }

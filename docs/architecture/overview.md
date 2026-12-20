@@ -13,10 +13,11 @@
 | `Portal.GMod.Types` | Metatable registry, `Vector` and `Angle` |
 | `Portal.GMod.Json` | `util.TableToJSON` and `util.JSONToTable` |
 | `Portal.GMod.Files` | The `file` library, search paths and the mounts that hold files, in memory or on the disk |
-| `Portal.GMod.Entities` | Entities, players, teams, network variables, and the interfaces of the game behind them |
-| `Portal.GMod.Utilities` | `Color`, `bit`, console functions, additions to `string`, `table` and `math` |
+| `Portal.GMod.Entities` | Entities, scripted classes, players, teams, network variables, and the interfaces of the game behind them |
+| `Portal.GMod.Gamemodes` | Gamemodes, the files of entities and weapons, and the start of a server |
+| `Portal.GMod.Utilities` | `Color`, `list`, `baseclass`, `bit`, console functions, additions to `string`, `table` and `math` |
 | `Portal.GMod.API` | Assembles the compatibility layer; API catalog, realms, `IsValid`, `include`, unsupported functions |
-| `Portal.Core` | Use cases: run a script, run a directory of tests, check the installation |
+| `Portal.Core` | Use cases: run a script, start a server directory, run a directory of tests, check the installation |
 | `Portal.CLI` | Command line |
 
 ## Dependencies
@@ -28,6 +29,7 @@ Portal.CLI ──> Portal.Core ──> Portal.GMod.API ──> Portal.GMod.Hooks
     │               │                 ├──────────> Portal.GMod.Json ────┤
     │               │                 ├──────────> Portal.GMod.Files ───┤
     │               │                 ├──────────> Portal.GMod.Entities ─┤
+    │               │                 ├──────────> Portal.GMod.Gamemodes ┤
     │               │                 ├──────────> Portal.GMod.Utilities ┤
     │               │                 └──────────> Portal.GMod.Syntax ──┤
     │               └────────> Portal.Runtime.Sandbox ──────────────────┤
@@ -35,10 +37,11 @@ Portal.CLI ──> Portal.Core ──> Portal.GMod.API ──> Portal.GMod.Hooks
 ```
 
 `Portal.GMod.Json` and `Portal.GMod.Files` also use `Portal.GMod.Types`. `Portal.GMod.Entities` uses
-`Portal.GMod.Types`, `Portal.GMod.Timers` and `Portal.GMod.Utilities`.
+`Portal.GMod.Types`, `Portal.GMod.Timers`, `Portal.GMod.Hooks` and `Portal.GMod.Utilities`. `Portal.GMod.Gamemodes` uses
+the last three. It calls entity classes by the names of their Lua libraries, and reads files through `IScriptFiles`.
 
 Libraries install in the order listed in `GModEnvironment`. Those in the `Scripts` directories of
-`Portal.GMod.Utilities` and `Portal.GMod.Entities` are written in GLua, embedded in the assembly and compiled like any
+`Portal.GMod.Utilities`, `Portal.GMod.Entities` and `Portal.GMod.Gamemodes` are written in GLua, embedded in the assembly and compiled like any
 script. They can use everything installed before them.
 
 Two rules keep the engine and the game replaceable:

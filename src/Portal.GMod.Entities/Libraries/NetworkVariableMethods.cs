@@ -1,6 +1,7 @@
 using Portal.GMod.Entities.Management;
 using Portal.GMod.Entities.Model;
 using Portal.GMod.Entities.Networking;
+using Portal.GMod.Hooks;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.Entities.Libraries;

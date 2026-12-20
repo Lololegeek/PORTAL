@@ -17,6 +17,10 @@ public interface IWorld
     /// <returns>The body, or <see langword="null"/> if the class does not exist.</returns>
     IEntityBody? CreateBody(string className);
 
+    /// <summary>Creates what represents an entity whose class is written in Lua.</summary>
+    /// <param name="className">The entity class, which the game does not know.</param>
+    IEntityBody CreateScriptedBody(string className);
+
     /// <summary>Shows a message on the screen of a player.</summary>
     /// <param name="player">The body of the player.</param>
     /// <param name="destination">Where to show the message.</param>

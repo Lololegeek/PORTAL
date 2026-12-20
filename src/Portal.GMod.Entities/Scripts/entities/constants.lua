@@ -7,6 +7,15 @@ HUD_PRINTCONSOLE = 2
 HUD_PRINTTALK = 3
 HUD_PRINTCENTER = 4
 
+USE_OFF = 0
+USE_ON = 1
+USE_SET = 2
+USE_TOGGLE = 3
+
+TRANSMIT_ALWAYS = 0
+TRANSMIT_NEVER = 1
+TRANSMIT_PVS = 2
+
 -- The documented entity flags, from the lowest bit to the highest.
 local flags = {
     "ONGROUND", "DUCKING", "ANIMDUCKING", "WATERJUMP", "ONTRAIN", "INRAIN", "FROZEN", "ATCONTROLS",

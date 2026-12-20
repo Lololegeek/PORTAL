@@ -77,7 +77,7 @@ them raises a standard "attempt to call a nil value" error.
 | `CompileString` | Not started | - |
 | `CreateConVar` | Not started | - |
 | `CurTime` | Tested | Virtual clock. |
-| `DeriveGamemode` | Not started | - |
+| `DeriveGamemode` | Tested | - |
 | `Either` | Tested | - |
 | `Entity` | Tested | - |
 | `Entity:AddFlags` | Tested | - |
@@ -107,6 +107,13 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:GetCreationID` | Tested | - |
 | `Entity:GetCreationTime` | Tested | - |
 | `Entity:GetCreator` | Tested | - |
+| `Entity:GetDTAngle` | Tested | - |
+| `Entity:GetDTBool` | Tested | - |
+| `Entity:GetDTEntity` | Tested | - |
+| `Entity:GetDTFloat` | Tested | - |
+| `Entity:GetDTInt` | Tested | - |
+| `Entity:GetDTString` | Tested | - |
+| `Entity:GetDTVector` | Tested | - |
 | `Entity:GetFlags` | Tested | - |
 | `Entity:GetForward` | Tested | - |
 | `Entity:GetKeyValues` | Tested | - |
@@ -151,11 +158,13 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:GetVelocity` | Not started | - |
 | `Entity:Health` | Tested | - |
 | `Entity:Ignite` | Not started | - |
+| `Entity:InstallDataTable` | Tested | - |
 | `Entity:IsFlagSet` | Tested | - |
 | `Entity:IsMarkedForDeletion` | Tested | - |
 | `Entity:IsNPC` | Partially implemented | Decided from the prefix of the class name. |
 | `Entity:IsPlayer` | Tested | - |
 | `Entity:IsRagdoll` | Partially implemented | Decided from the prefix of the class name. |
+| `Entity:IsScripted` | Tested | - |
 | `Entity:IsValid` | Tested | - |
 | `Entity:IsVehicle` | Partially implemented | Decided from the prefix of the class name. |
 | `Entity:IsWeapon` | Partially implemented | Decided from the prefix of the class name. |
@@ -165,8 +174,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:LookupAttachment` | Not started | - |
 | `Entity:LookupBone` | Not started | - |
 | `Entity:LookupSequence` | Not started | - |
-| `Entity:NetworkVar` | Not started | - |
-| `Entity:NextThink` | Not started | - |
+| `Entity:NextThink` | Partially implemented | Only scripted entities think. |
 | `Entity:OBBCenter` | Not started | - |
 | `Entity:OBBMaxs` | Not started | - |
 | `Entity:OBBMins` | Not started | - |
@@ -183,9 +191,16 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:SetColor` | Tested | - |
 | `Entity:SetColor4Part` | Tested | - |
 | `Entity:SetCreator` | Tested | - |
+| `Entity:SetDTAngle` | Tested | - |
+| `Entity:SetDTBool` | Tested | - |
+| `Entity:SetDTEntity` | Tested | - |
+| `Entity:SetDTFloat` | Tested | - |
+| `Entity:SetDTInt` | Tested | - |
+| `Entity:SetDTString` | Tested | - |
+| `Entity:SetDTVector` | Tested | - |
 | `Entity:SetGravity` | Not started | - |
 | `Entity:SetHealth` | Tested | - |
-| `Entity:SetKeyValue` | Partially implemented | Values are stored, but only `targetname` and `spawnflags` have an effect. |
+| `Entity:SetKeyValue` | Partially implemented | Values are stored, but the game only reacts to `targetname` and `spawnflags`. |
 | `Entity:SetLocalAngles` | Tested | - |
 | `Entity:SetLocalPos` | Tested | - |
 | `Entity:SetMaterial` | Tested | - |
@@ -228,7 +243,7 @@ them raises a standard "attempt to call a nil value" error.
 | `Entity:TakeDamage` | Not started | - |
 | `Entity:TakeDamageInfo` | Not started | - |
 | `Entity:TestPVS` | Not started | - |
-| `Entity:Use` | Not started | - |
+| `Entity:Use` | Partially implemented | Only scripted entities react. Others raise a compatibility error. |
 | `Entity:Visible` | Not started | - |
 | `Entity:WorldSpaceCenter` | Not started | - |
 | `Entity:WorldToLocal` | Tested | - |
@@ -466,6 +481,8 @@ them raises a standard "attempt to call a nil value" error.
 | `Vector:Zero` | Tested | - |
 | `VectorRand` | Tested | - |
 | `WorldToLocal` | Tested | - |
+| `baseclass.Get` | Tested | - |
+| `baseclass.Set` | Tested | - |
 | `bit.arshift` | Tested | - |
 | `bit.band` | Tested | - |
 | `bit.bnot` | Tested | - |
@@ -479,6 +496,7 @@ them raises a standard "attempt to call a nil value" error.
 | `bit.tobit` | Tested | - |
 | `bit.tohex` | Tested | - |
 | `concommand.Add` | Not started | - |
+| `engine.ActiveGamemode` | Tested | - |
 | `ents.Create` | Partially implemented | In the simulated world, every class exists. |
 | `ents.FindAlongRay` | Not started | - |
 | `ents.FindByClass` | Tested | - |
@@ -513,6 +531,10 @@ them raises a standard "attempt to call a nil value" error.
 | `game.IsDedicated` | Tested | - |
 | `game.MaxPlayers` | Tested | - |
 | `game.SinglePlayer` | Tested | - |
+| `gamemode.Call` | Tested | - |
+| `gamemode.Get` | Tested | - |
+| `gamemode.Register` | Tested | - |
+| `gmod.GetGamemode` | Tested | - |
 | `hook.Add` | Tested | - |
 | `hook.Call` | Tested | Hooks run in insertion order. Garry's Mod does not define an order. |
 | `hook.GetTable` | Partially implemented | Returns a copy: changing the table does not change the hooks. |
@@ -531,6 +553,15 @@ them raises a standard "attempt to call a nil value" error.
 | `isstring` | Tested | - |
 | `istable` | Tested | - |
 | `isvector` | Tested | - |
+| `list.Add` | Tested | - |
+| `list.Contains` | Tested | - |
+| `list.Get` | Tested | - |
+| `list.GetEntry` | Tested | - |
+| `list.GetForEdit` | Tested | - |
+| `list.GetTable` | Tested | - |
+| `list.HasEntry` | Tested | - |
+| `list.RemoveEntry` | Tested | - |
+| `list.Set` | Tested | - |
 | `math.AngleDifference` | Tested | - |
 | `math.Approach` | Tested | - |
 | `math.ApproachAngle` | Tested | - |
@@ -620,8 +651,16 @@ them raises a standard "attempt to call a nil value" error.
 | `player.Iterator` | Tested | - |
 | `resource.AddFile` | Not started | - |
 | `resource.AddWorkshop` | Not started | - |
-| `scripted_ents.Get` | Not started | - |
-| `scripted_ents.Register` | Not started | - |
+| `scripted_ents.Alias` | Tested | - |
+| `scripted_ents.Get` | Tested | - |
+| `scripted_ents.GetList` | Tested | - |
+| `scripted_ents.GetMember` | Tested | - |
+| `scripted_ents.GetSpawnable` | Tested | - |
+| `scripted_ents.GetStored` | Tested | - |
+| `scripted_ents.GetType` | Tested | - |
+| `scripted_ents.IsBasedOn` | Tested | - |
+| `scripted_ents.OnLoaded` | Tested | - |
+| `scripted_ents.Register` | Tested | - |
 | `sql.Query` | Not started | - |
 | `sql.QueryRow` | Not started | - |
 | `sql.QueryValue` | Not started | - |
@@ -746,7 +785,12 @@ them raises a standard "attempt to call a nil value" error.
 | `util.PrecacheSound` | Not started | - |
 | `util.SteamIDFrom64` | Tested | - |
 | `util.SteamIDTo64` | Tested | - |
+| `util.StringToType` | Tested | - |
 | `util.TableToJSON` | Tested | - |
 | `util.TraceLine` | Not started | - |
-| `weapons.Get` | Not started | - |
-| `weapons.Register` | Not started | - |
+| `weapons.Get` | Tested | - |
+| `weapons.GetList` | Tested | - |
+| `weapons.GetStored` | Tested | - |
+| `weapons.IsBasedOn` | Tested | - |
+| `weapons.OnLoaded` | Tested | - |
+| `weapons.Register` | Tested | - |

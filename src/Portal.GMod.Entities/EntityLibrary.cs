@@ -1,7 +1,9 @@
 using Portal.GMod.Entities.Libraries;
 using Portal.GMod.Entities.Management;
 using Portal.GMod.Entities.Networking;
+using Portal.GMod.Entities.Scripting;
 using Portal.GMod.Entities.Worlds;
+using Portal.GMod.Hooks;
 using Portal.GMod.Timers;
 using Portal.GMod.Types;
 using Portal.GMod.Types.MetaTables;
@@ -20,9 +22,12 @@ public sealed class EntityLibrary : ILuaLibrary
     [
         "entities/constants.lua",
         "entities/entity.lua",
+        "entities/datatable.lua",
         "entities/player.lua",
         "entities/lookup.lua",
         "entities/team.lua",
+        "classes/registry.lua",
+        "classes/bases.lua",
     ];
 
     private readonly EntityTypes _types;
@@ -50,7 +55,9 @@ public sealed class EntityLibrary : ILuaLibrary
         ArgumentOutOfRangeException.ThrowIfGreaterThan(world.MaxPlayers, 128);
 
         _types = new EntityTypes(registry, realm);
-        Entities = new EntityManager(world, scheduler, _types, _events);
+        var thinking = new ThinkScheduler(_events, scheduler, realm);
+        var scripts = new ScriptedEntities(_events, thinking);
+        Entities = new EntityManager(world, scheduler, _types, _events, scripts, realm);
         Players = new PlayerManager(world, Entities, _events, realm);
         var networkTypes = new NetworkTypes(geometry, _types);
         _parts =
@@ -58,8 +65,10 @@ public sealed class EntityLibrary : ILuaLibrary
             new IdentityMethods(_types),
             new TransformMethods(_types, geometry),
             new AppearanceMethods(_types),
-            new StateMethods(_types),
-            new LifetimeMethods(_types, Entities, Players),
+            new StateMethods(_types, scripts),
+            new LifetimeMethods(_types, Entities, Players, scripts),
+            new ScriptedMethods(_types, scripts, thinking),
+            new DataTableMethods(_types, networkTypes),
             new NetworkVariableMethods(_types, networkTypes, _events),
             new GlobalVariableFunctions(networkTypes, _globals, _globals2),
             new PlayerIdentityMethods(_types, world, scheduler),

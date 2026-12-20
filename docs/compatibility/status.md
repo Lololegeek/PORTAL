@@ -83,6 +83,34 @@ them raises a standard "attempt to call a nil value" error.
 | `Error` | Tested | - |
 | `ErrorNoHalt` | Tested | - |
 | `ErrorNoHaltWithStack` | Tested | - |
+| `File:Close` | Tested | - |
+| `File:EndOfFile` | Tested | - |
+| `File:Flush` | Tested | - |
+| `File:Read` | Tested | - |
+| `File:ReadBool` | Tested | - |
+| `File:ReadByte` | Tested | - |
+| `File:ReadDouble` | Tested | - |
+| `File:ReadFloat` | Tested | - |
+| `File:ReadLine` | Tested | - |
+| `File:ReadLong` | Tested | - |
+| `File:ReadShort` | Tested | - |
+| `File:ReadUInt64` | Tested | - |
+| `File:ReadULong` | Tested | - |
+| `File:ReadUShort` | Tested | - |
+| `File:Seek` | Tested | - |
+| `File:Size` | Tested | - |
+| `File:Skip` | Tested | - |
+| `File:Tell` | Tested | - |
+| `File:Write` | Tested | - |
+| `File:WriteBool` | Tested | - |
+| `File:WriteByte` | Tested | - |
+| `File:WriteDouble` | Tested | - |
+| `File:WriteFloat` | Tested | - |
+| `File:WriteLong` | Tested | - |
+| `File:WriteShort` | Tested | - |
+| `File:WriteUInt64` | Tested | - |
+| `File:WriteULong` | Tested | - |
+| `File:WriteUShort` | Tested | - |
 | `FindMetaTable` | Partially implemented | Knows `Vector`, `Angle`, `Color` and registered types. |
 | `Format` | Tested | - |
 | `FrameTime` | Tested | Returns the configured tick interval. |
@@ -174,15 +202,19 @@ them raises a standard "attempt to call a nil value" error.
 | `ents.FindInSphere` | Not started | - |
 | `ents.GetAll` | Not started | - |
 | `ents.GetByIndex` | Not started | - |
-| `file.Append` | Not started | - |
-| `file.CreateDir` | Not started | - |
-| `file.Delete` | Not started | - |
-| `file.Exists` | Not started | - |
-| `file.Find` | Not started | - |
-| `file.IsDir` | Not started | - |
-| `file.Open` | Not started | - |
-| `file.Read` | Not started | - |
-| `file.Write` | Not started | - |
+| `file.Append` | Tested | - |
+| `file.AsyncRead` | Not started | - |
+| `file.CreateDir` | Tested | - |
+| `file.Delete` | Tested | - |
+| `file.Exists` | Tested | - |
+| `file.Find` | Tested | - |
+| `file.IsDir` | Tested | - |
+| `file.Open` | Tested | - |
+| `file.Read` | Tested | - |
+| `file.Rename` | Tested | - |
+| `file.Size` | Tested | - |
+| `file.Time` | Tested | - |
+| `file.Write` | Tested | - |
 | `game.ConsoleCommand` | Not started | - |
 | `game.GetMap` | Not started | - |
 | `game.MaxPlayers` | Not started | - |
@@ -389,10 +421,10 @@ them raises a standard "attempt to call a nil value" error.
 | `util.Compress` | Not started | - |
 | `util.Decompress` | Not started | - |
 | `util.Effect` | Not started | - |
-| `util.JSONToTable` | Not started | - |
+| `util.JSONToTable` | Tested | - |
 | `util.PrecacheModel` | Not started | - |
 | `util.PrecacheSound` | Not started | - |
-| `util.TableToJSON` | Not started | - |
+| `util.TableToJSON` | Tested | - |
 | `util.TraceLine` | Not started | - |
 | `weapons.Get` | Not started | - |
 | `weapons.Register` | Not started | - |

@@ -20,7 +20,8 @@ the first pieces of a Garry's Mod compatibility layer. That runtime is the base 
 | GLua syntax (`!=`, `!`, `&&`, `\|\|`, `//`, `/* */`, `continue`) | Tested |
 | `Vector`, `Angle`, `Color` and custom metatables | Tested |
 | `bit`, GMod's additions to `string`, `table` and `math`, helpers such as `istable` | Tested |
-| Entities, players, networking, files | Not started: calls raise an explicit error |
+| `util.TableToJSON`, `util.JSONToTable`, the `file` library | Tested |
+| Entities, players, networking | Not started: calls raise an explicit error |
 | Analyzer, scanner, DarkRP, maps, assets, s&box generation | Not started |
 
 Real addons compile, but few can run: most call functions of the Garry's Mod API that do not exist yet.
@@ -59,6 +60,9 @@ In the table, `portal` stands for `dotnet run --project src/Portal.CLI --`.
 | `portal compatibility inspect <api>` | Show the status of one function |
 
 `runtime run` and `runtime test` run scripts as a server. Use `--realm client` for client code.
+
+Files written by a script stay in memory and disappear with it. To keep them, choose a directory with
+`runtime run --data-dir <directory>`.
 
 Every command accepts `--json`, `--verbose` and `--help`. Exit codes: `0` success, `1` the script or check failed,
 `2` invalid usage, `3` stopped by the sandbox, `4` internal error.

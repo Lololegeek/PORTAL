@@ -12,8 +12,14 @@ Imported scripts are untrusted. Two layers contain them.
 - **Limits.** Instructions, time, allocated bytes and output are checked every 100 Lua instructions, in every
   coroutine. `pcall` cannot catch a violation.
 - **Recursion.** Runaway recursion raises a Lua error before it can overflow the process stack.
-- **Includes.** `include` only reads `.lua` files under one root. It refuses absolute paths, `..` escapes, links and
-  alternate data streams.
+- **Reading files.** `include` and the `LUA` search path only show the `.lua` files under one root, which is the
+  directory of the script unless `--include-root` says otherwise. Absolute paths, `..` escapes, links and alternate
+  data streams are refused.
+- **Writing files.** The `file` library keeps files in memory. With `--data-dir`, it changes that directory and nothing
+  else. Scripts can also read, replace and delete what is already there, so do not choose a directory with other uses.
+  Names must have one of the harmless extensions Garry's Mod allows, and Windows device names are refused.
+- **Storage limit.** A script can add 64 MB in memory or 256 MB on the disk. Each file or directory also counts for
+  4 KB, so that empty ones are limited too.
 
 This layer alone is not enough. Limits are checked between instructions, so one long engine call escapes them. For
 example, `string.find` with a hostile pattern can run for hours inside a single call.
@@ -31,9 +37,9 @@ example, `string.find` with a hostile pattern can run for hours inside a single 
 
 ## What is not covered
 
-- **The worker has the rights of the user who runs it.** Scripts have no function to reach files or the network, but a
-  bug in the engine or in .NET that gave them arbitrary code execution would not be contained. For hostile code, run
-  PORTAL in a container or a virtual machine, under an account with few rights.
+- **The worker has the rights of the user who runs it.** Scripts have no function to reach the network or
+  other files, but a bug in the engine or in .NET that gave them arbitrary code execution would not be contained.
+  For hostile code, run PORTAL in a container or a virtual machine, under an account with few rights.
 - The heap limit does not count native memory.
 - The processor is not throttled. A script can use one core until its time runs out.
 - On a crash of the parent process, a blocked worker can keep running.

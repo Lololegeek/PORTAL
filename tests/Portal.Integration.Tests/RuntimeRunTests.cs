@@ -70,6 +70,19 @@ public sealed class RuntimeRunTests
     }
 
     [Fact]
+    public async Task Data_files_only_reach_the_disk_with_the_data_directory_option()
+    {
+        using var script = new TemporaryScript("print(file.Write('a.txt', 'x'), file.Read('script.lua', 'LUA') ~= nil)");
+        var data = Path.Combine(script.DirectoryPath, "new", "data");
+
+        Assert.Equal("true\ttrue\n", (await CliRunner.RunAsync("runtime", "run", script.FilePath)).Output);
+        Assert.Equal([script.FilePath], Directory.GetFileSystemEntries(script.DirectoryPath));
+
+        await CliRunner.RunAsync("runtime", "run", script.FilePath, "--data-dir", data);
+        Assert.Equal("x", await File.ReadAllTextAsync(Path.Combine(data, "a.txt"), TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
     public async Task Verbose_logs_stay_out_of_the_output()
     {
         var result = await CliRunner.RunAsync("runtime", "run", CliRunner.Sample("lua/hello.lua"), "--verbose");

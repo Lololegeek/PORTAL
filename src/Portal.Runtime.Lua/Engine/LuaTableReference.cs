@@ -11,6 +11,20 @@ internal sealed class LuaTableReference(LuaTable table, LuaValueConverter values
 
     public int Length => Table.ArrayLength;
 
+    public IEnumerable<KeyValuePair<ScriptValue, ScriptValue>> Entries
+    {
+        get
+        {
+            foreach (var (key, value) in Table)
+            {
+                if (value.Type != LuaValueType.Nil)
+                {
+                    yield return new(values.ToScript(key), values.ToScript(value));
+                }
+            }
+        }
+    }
+
     public ScriptValue this[ScriptValue key]
     {
         get => values.ToScript(Table[LuaValueConverter.ToEngine(key)]);

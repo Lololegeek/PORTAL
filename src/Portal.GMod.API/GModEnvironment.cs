@@ -1,7 +1,9 @@
 using Portal.GMod.API.Catalog;
 using Portal.GMod.API.Libraries;
 using Portal.GMod.API.Modules;
+using Portal.GMod.Files.Libraries;
 using Portal.GMod.Hooks;
+using Portal.GMod.Json;
 using Portal.GMod.Syntax;
 using Portal.GMod.Timers;
 using Portal.GMod.Types;
@@ -26,13 +28,16 @@ public sealed class GModEnvironment
 
         Timers = new TimerScheduler(options.TickInterval);
         var metaTables = new MetaTableRegistry();
+        var geometry = new GeometryLibrary(metaTables);
         var files = new FileTracker();
         _clientFiles = new ClientFileLibrary(options.Realm, options.ModuleResolver, files);
         _libraries =
         [
             new RealmLibrary(options.Realm),
             new MetaTableLibrary(metaTables),
-            new GeometryLibrary(metaTables),
+            geometry,
+            new JsonLibrary(geometry),
+            new FileLibrary(options.LuaFiles, options.DataFiles, metaTables),
             new BitLibrary(),
             new ConsoleLibrary(),
             new ValidityLibrary(),

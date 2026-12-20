@@ -1,5 +1,6 @@
 using Portal.GMod.API;
 using Portal.GMod.API.Modules;
+using Portal.GMod.Files.Mounts;
 using Portal.Runtime.Abstractions;
 using Portal.Runtime.Sandbox;
 
@@ -27,6 +28,8 @@ public sealed class InProcessScriptExecutor(ILuaRuntimeFactory runtimeFactory) :
             Realm = request.Realm,
             AllowSimulation = true,
             ModuleResolver = request.IncludeRoot is { } root ? new DirectoryModuleResolver(root) : null,
+            LuaFiles = request.IncludeRoot is { } lua ? new DirectoryFileMount(lua, ".lua") : new EmptyFileMount(),
+            DataFiles = request.DataDirectory is { } data ? new WritableDirectoryMount(data) : new MemoryFileMount(),
         });
         using var runtime = runtimeFactory.Create(environment.CreateRuntimeOptions(request.Limits));
 

@@ -66,6 +66,43 @@ Garry's Mod on 87,608 generated calls, both on the PORTAL engine. All results we
 of `math.ease.OutBounce`. Functions that Garry's Mod writes in C++, such as those of `Vector`, `Angle` and `bit`, were
 not part of it: they follow the wiki. Neither were those that return random results.
 
+## JSON
+
+The wiki does not describe the output of `util.TableToJSON` in detail. PORTAL follows the results quoted by the wiki and
+by the [issues](https://github.com/Facepunch/garrysmod-issues) of Garry's Mod: numbers always have decimals (`5.0`),
+vectors are `"[x y z]"`, angles are `"{p y r}"`, and an empty table is `[]`. `util.JSONToTable` turns such strings back
+into vectors and angles, and keys that look like numbers or booleans into numbers or booleans. Differences:
+
+- Members are written in the order of `pairs`, which is not the same as in Garry's Mod.
+- Metamethods such as `__index` do not run.
+- Both functions stop at 512 nested tables. `ignoreLimits` only removes the limit of 15,000 keys. Beyond that limit,
+  keys are ignored without an error, as in Garry's Mod.
+
+Not yet compared with a real server: how values that JSON cannot hold, such as functions, affect an array. PORTAL
+skips them, and the array becomes an object with the remaining keys.
+
+## Files
+
+| Search path | Contents in PORTAL |
+| --- | --- |
+| `DATA` | The data directory: in memory, or the directory of `--data-dir` |
+| `LUA`, `lsv`, `lcl` | The `.lua` files below the include root |
+| `GAME`, `MOD`, `garrysmod` | Only `lua/` and `data/`. Maps, models, settings and gamemodes are not there. |
+| `WORKSHOP`, `BSP`, `DOWNLOAD` and the other documented paths | An explicit compatibility error |
+| Any other name, such as an addon title | Unknown path: `nil` or `false` |
+
+Differences:
+
+- `file.Write` accepts the extensions listed on the wiki. It refuses names with characters outside ASCII, names longer
+  than 200 characters and names that Windows reserves, such as `con.txt`. It then returns `false`.
+- `file.Write` returns `false` when the directory does not exist or the storage is full.
+- `File` objects write to the disk on `Flush` and `Close` only. A file that a script never closes keeps the contents of
+  the last `Flush`.
+- The modes `r` and `rb`, `w` and `wb`, `a` and `ab` are the same: line endings are never changed.
+- Reading past the end returns `nil`. Using a closed file, or writing to a file open for reading, is an error. The wiki
+  does not describe these cases.
+- On Linux, the names in a directory of the disk are case-sensitive when reading, as in Garry's Mod.
+
 ## Hooks
 
 `hook.Call` follows Garry's Mod: the first hook that returns a non-nil first value ends the event, and up to six

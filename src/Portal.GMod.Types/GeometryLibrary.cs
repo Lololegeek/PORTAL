@@ -29,6 +29,14 @@ public sealed class GeometryLibrary(MetaTableRegistry registry) : ILuaLibrary
         context.Register("LerpAngle", LerpAngle);
     }
 
+    /// <summary>Creates a <c>Vector</c>. The library must be installed.</summary>
+    /// <param name="components">The x, y and z components.</param>
+    public ScriptValue CreateVector(Vector3 components) => _vectors.Create(components);
+
+    /// <summary>Creates an <c>Angle</c>. The library must be installed.</summary>
+    /// <param name="components">The pitch, yaw and roll.</param>
+    public ScriptValue CreateAngle(Vector3 components) => _angles.Create(components);
+
     private void InstallVectorMethods()
     {
         AddMeasure("Length", vector => vector.Length());

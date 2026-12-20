@@ -1,3 +1,4 @@
+using Portal.GMod.Files.Mounts;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.API;
@@ -16,4 +17,10 @@ public sealed record GModEnvironmentOptions
 
     /// <summary>Finds the files requested by <c>include</c>. Without it, every <c>include</c> fails.</summary>
     public ILuaModuleResolver? ModuleResolver { get; init; }
+
+    /// <summary>The files scripts can read with the <c>LUA</c> search path. There are none by default.</summary>
+    public IFileMount LuaFiles { get; init; } = new EmptyFileMount();
+
+    /// <summary>The data directory of the <c>file</c> library. By default, it is empty and stays in memory.</summary>
+    public IWritableFileMount DataFiles { get; init; } = new MemoryFileMount();
 }

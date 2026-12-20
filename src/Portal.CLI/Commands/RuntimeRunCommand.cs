@@ -19,7 +19,11 @@ internal static partial class RuntimeRunCommand
         };
         var includeRoot = new Option<DirectoryInfo?>("--include-root")
         {
-            Description = "Directory that include() may read. Defaults to the directory of the script.",
+            Description = "Directory whose Lua files scripts may read. Defaults to the directory of the script.",
+        };
+        var dataDirectory = new Option<DirectoryInfo?>("--data-dir")
+        {
+            Description = "Directory that the file library may change. By default, files stay in memory.",
         };
         var realm = RealmOption.Create();
         var inProcess = new Option<bool>("--in-process")
@@ -37,7 +41,7 @@ internal static partial class RuntimeRunCommand
         var limits = new LimitOptions();
         var command = new Command("run", "Run a Lua script in an isolated process.")
         {
-            script, realm, advance, includeRoot, inProcess,
+            script, realm, advance, includeRoot, dataDirectory, inProcess,
         };
         limits.AddTo(command);
 
@@ -50,6 +54,7 @@ internal static partial class RuntimeRunCommand
                 Name = GetScriptName(file, root),
                 Source = await ReadSourceAsync(file, cancellationToken),
                 IncludeRoot = root,
+                DataDirectory = CreateDataDirectory(parseResult.GetValue(dataDirectory)),
                 Realm = parseResult.GetValue(realm),
                 AdvanceSeconds = parseResult.GetValue(advance),
                 Limits = limits.GetLimits(parseResult),
@@ -73,6 +78,19 @@ internal static partial class RuntimeRunCommand
         var relative = Path.GetRelativePath(root, file.FullName);
         var isInsideRoot = !relative.StartsWith("..", StringComparison.Ordinal) && !Path.IsPathRooted(relative);
         return isInsideRoot ? relative.Replace('\\', '/') : file.Name;
+    }
+
+    private static string? CreateDataDirectory(DirectoryInfo? directory)
+    {
+        try
+        {
+            directory?.Create();
+            return directory?.FullName;
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            throw new CliException($"cannot create data directory: {exception.Message}");
+        }
     }
 
     private static async Task<string> ReadSourceAsync(FileInfo file, CancellationToken cancellationToken)

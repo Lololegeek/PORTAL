@@ -11,6 +11,8 @@
 | `Portal.GMod.Hooks` | Hook registry, dispatch and the `hook` library |
 | `Portal.GMod.Timers` | Virtual clock, timer scheduler, the `timer` library and time functions |
 | `Portal.GMod.Types` | Metatable registry, `Vector` and `Angle` |
+| `Portal.GMod.Json` | `util.TableToJSON` and `util.JSONToTable` |
+| `Portal.GMod.Files` | The `file` library, search paths and the mounts that hold files, in memory or on the disk |
 | `Portal.GMod.Utilities` | `Color`, `bit`, console functions, additions to `string`, `table` and `math` |
 | `Portal.GMod.API` | Assembles the compatibility layer; API catalog, realms, `IsValid`, `include`, unsupported functions |
 | `Portal.Core` | Use cases: run a script, run a directory of tests, check the installation |
@@ -22,11 +24,15 @@
 Portal.CLI ──> Portal.Core ──> Portal.GMod.API ──> Portal.GMod.Hooks ───┐
     │               │                 ├──────────> Portal.GMod.Timers ──┤
     │               │                 ├──────────> Portal.GMod.Types ───┤
+    │               │                 ├──────────> Portal.GMod.Json ────┤
+    │               │                 ├──────────> Portal.GMod.Files ───┤
     │               │                 ├──────────> Portal.GMod.Utilities ┤
     │               │                 └──────────> Portal.GMod.Syntax ──┤
     │               └────────> Portal.Runtime.Sandbox ──────────────────┤
     └────────────────────────> Portal.Runtime.Lua ──────────────────────┴──> Portal.Runtime.Abstractions
 ```
+
+`Portal.GMod.Json` and `Portal.GMod.Files` also use `Portal.GMod.Types`.
 
 Libraries install in the order listed in `GModEnvironment`. Those in `Portal.GMod.Utilities/Scripts` are written in
 GLua, embedded in the assembly and compiled like any script. They can use everything installed before them.

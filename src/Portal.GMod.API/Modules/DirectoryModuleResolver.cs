@@ -1,3 +1,4 @@
+using Portal.GMod.Files.Mounts;
 using Portal.Runtime.Abstractions;
 
 namespace Portal.GMod.API.Modules;
@@ -5,19 +6,12 @@ namespace Portal.GMod.API.Modules;
 /// <summary>
 /// Reads Lua files below one directory. Requests that leave it, directly or through a link, are refused.
 /// </summary>
-public sealed class DirectoryModuleResolver : ILuaModuleResolver
+/// <param name="rootDirectory">The directory that contains the Lua files.</param>
+public sealed class DirectoryModuleResolver(string rootDirectory) : ILuaModuleResolver
 {
     private const long MaxFileBytes = 32L * 1024 * 1024;
 
-    private readonly string _root;
-
-    /// <summary>Creates a resolver.</summary>
-    /// <param name="rootDirectory">The directory that contains the Lua files.</param>
-    public DirectoryModuleResolver(string rootDirectory)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(rootDirectory);
-        _root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(rootDirectory));
-    }
+    private readonly RootedDirectory _root = new(rootDirectory);
 
     /// <inheritdoc />
     public LuaModuleSource? Resolve(string requestedPath, string? requestingModule)
@@ -34,38 +28,20 @@ public sealed class DirectoryModuleResolver : ILuaModuleResolver
 
     private LuaModuleSource? TryRead(string relativePath)
     {
-        // A colon would select a drive or an NTFS alternate data stream.
-        if (relativePath.AsSpan().IndexOfAny(':', '\0') >= 0 || Path.IsPathRooted(relativePath))
+        if (_root.Resolve(relativePath) is not { } path)
         {
             return null;
         }
 
-        var file = new FileInfo(Path.GetFullPath(relativePath, _root));
-        if (!file.FullName.StartsWith(_root + Path.DirectorySeparatorChar, StringComparison.Ordinal)
-            || !file.Extension.Equals(".lua", StringComparison.OrdinalIgnoreCase)
+        var file = new FileInfo(path);
+        if (!file.Extension.Equals(".lua", StringComparison.OrdinalIgnoreCase)
             || !file.Exists
-            || file.Length > MaxFileBytes
-            || CrossesLink(file))
+            || file.Length > MaxFileBytes)
         {
             return null;
         }
 
-        var name = Path.GetRelativePath(_root, file.FullName).Replace('\\', '/');
-        return new LuaModuleSource(name, File.ReadAllText(file.FullName));
-    }
-
-    private bool CrossesLink(FileInfo file)
-    {
-        for (FileSystemInfo? current = file;
-             current is not null && current.FullName.Length > _root.Length;
-             current = Directory.GetParent(current.FullName))
-        {
-            if (current.Attributes.HasFlag(FileAttributes.ReparsePoint))
-            {
-                return true;
-            }
-        }
-
-        return false;
+        var name = Path.GetRelativePath(_root.FullPath, path).Replace('\\', '/');
+        return new LuaModuleSource(name, File.ReadAllText(path));
     }
 }

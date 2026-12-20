@@ -27,6 +27,7 @@ TYPE_THREAD = 8
 TYPE_ENTITY = 9
 TYPE_VECTOR = 10
 TYPE_ANGLE = 11
+TYPE_FILE = 34
 
 local typeIds = {
     ["nil"] = TYPE_NIL,
